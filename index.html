@@ -2,7 +2,7 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>InstaLab • Practical Science Learning</title>
   <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="./manifest.json" />
@@ -90,7 +90,10 @@
       background: #ffffff !important;
       color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      touch-action: pan-y;
     }
 
     .hidden { display: none !important; }
@@ -297,6 +300,8 @@
     /* App Shell */
     #appView {
       min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
       background: #ffffff;
       padding-bottom: 84px;
     }
@@ -904,6 +909,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
     }
 
     .viewer-frame {
@@ -913,6 +919,7 @@
       background: #ffffff;
       transform-origin: center center;
       transition: transform 0.22s ease, width 0.22s ease, height 0.22s ease;
+      touch-action: auto;
     }
 
     @media (max-width: 639px) {
@@ -1428,6 +1435,16 @@
       function formatTime(d) {
         return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
       }
+
+      /* Prevent two-finger pinch zoom on main app shell while keeping Viewer interactive */
+      document.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 1) {
+          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+          if (!inViewer) {
+            e.preventDefault();
+          }
+        }
+      }, { passive: false });
 
       /* Deter Right-Click, F12, Ctrl+U, Ctrl+S, Ctrl+P, Ctrl+Shift+I/J/C */
       document.addEventListener("contextmenu", (e) => {

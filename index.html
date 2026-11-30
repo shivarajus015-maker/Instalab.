@@ -2,7 +2,7 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>InstaLab • Practical Science Learning</title>
   <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="./manifest.json" />
@@ -93,6 +93,14 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    #loginView,
+    #appView,
+    .bottom-nav,
+    .modal-card {
       touch-action: pan-y;
     }
 
@@ -471,6 +479,11 @@
     }
 
     .res-btn.see { background: var(--accent); color: #ffffff; }
+    .res-btn.feedback-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
     .res-btn.download { background: #111827; color: #ffffff; }
     .res-btn.locked {
       background: #f3f4f6;
@@ -1215,6 +1228,7 @@
   <div id="feedbackModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 style="font-size:17.5px;font-weight:800;margin-bottom:4px;" data-i18n="feedbackTitle">Feedback / ಸಲಹೆ</h3>
+      <p id="feedbackContextLabel" style="font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:4px;" class="hidden"></p>
       <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;" data-i18n="feedbackSub">ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ</p>
       <form id="feedbackForm">
         <div id="feedbackQuestionsContainer"></div>
@@ -1326,6 +1340,8 @@
           btnDownload: "ಡೌನ್‌ಲೋಡ್",
           btnNoAccess: "ಅನುಮತಿ ಇಲ್ಲ (No Access)",
           btnClose: "ಮುಚ್ಚಿ",
+          btnSpecialFeedback: "ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ",
+          feedbackEventPrefix: "ವಿಶೇಷ ಸಂದರ್ಭ:",
           feedbackTitle: "ಫೀಡ್‌ಬ್ಯಾಕ್ / ಸಲಹೆ",
           feedbackSub: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ",
           btnSubmitFeedback: "ಸಲ್ಲಿಸಿ (Submit)",
@@ -1391,6 +1407,8 @@
           btnDownload: "Download",
           btnNoAccess: "No Access",
           btnClose: "Close",
+          btnSpecialFeedback: "Give Feedback / ಸಲಹೆ",
+          feedbackEventPrefix: "Special Event:",
           feedbackTitle: "Feedback / ಸಲಹೆ",
           feedbackSub: "Share your response / suggestion",
           btnSubmitFeedback: "Submit",
@@ -1421,6 +1439,7 @@
         master: { topics: [], special_days: [], today_special: [] },
         masterFetchedAt: 0,
         feedbackQuestions: [],
+        feedbackEventContext: "",
         viewerRotated: false
       };
 
@@ -1436,13 +1455,48 @@
         return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
       }
 
-      /* Prevent two-finger pinch zoom on main app shell while keeping Viewer interactive */
+      /* Strictly block pinch-zoom and double-tap zoom on main app shell while keeping Viewer interactive */
+      let lastTouchEndTime = 0;
+
       document.addEventListener("touchstart", (e) => {
         if (e.touches && e.touches.length > 1) {
           const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
           if (!inViewer) {
             e.preventDefault();
           }
+        }
+      }, { passive: false });
+
+      document.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 1) {
+          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+          if (!inViewer) {
+            e.preventDefault();
+          }
+        }
+      }, { passive: false });
+
+      document.addEventListener("touchend", (e) => {
+        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+        if (inViewer) return;
+        const now = Date.now();
+        if (now - lastTouchEndTime <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEndTime = now;
+      }, { passive: false });
+
+      document.addEventListener("dblclick", (e) => {
+        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+        if (!inViewer) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener("gesturestart", (e) => {
+        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+        if (!inViewer) {
+          e.preventDefault();
         }
       }, { passive: false });
 
@@ -1673,6 +1727,19 @@
         renderTeacherPhoto();
       });
 
+      function isFeedbackTrigger(linkValue) {
+        const v = String(linkValue || "").trim().toLowerCase();
+        return v === "feedback" || v === "#feedback" || v.startsWith("feedback:");
+      }
+
+      function buildSpecialSlotHTML(label, link, access, eventTitle) {
+        const rawUrl = String(link || "").trim();
+        if (isFeedbackTrigger(rawUrl) && String(access || "").trim().toLowerCase() !== "no access") {
+          return `<button type="button" class="res-btn feedback-btn" data-special-feedback="${esc(eventTitle)}">📝 ${esc(t("btnSpecialFeedback"))}</button>`;
+        }
+        return buildResourceButtonHTML(label, rawUrl, access);
+      }
+
       function buildResourceButtonHTML(label, link, access) {
         const acc = String(access || "No Access").trim().toLowerCase();
         const url = String(link || "").trim();
@@ -1690,6 +1757,11 @@
         rootEl.querySelectorAll("[data-view-url]").forEach(btn => {
           btn.addEventListener("click", () => {
             openProtectedViewer(btn.getAttribute("data-view-url"), btn.getAttribute("data-view-title"));
+          });
+        });
+        rootEl.querySelectorAll("[data-special-feedback]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            openFeedbackModalWithContext(btn.getAttribute("data-special-feedback") || "");
           });
         });
       }
@@ -1733,8 +1805,8 @@
             const evTitle = state.lang === "kn" ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
             const evWish = state.lang === "kn" ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
             const btnsHTML = [
-              buildResourceButtonHTML("Simulation", sp.sim_link, sp.sim_access),
-              buildResourceButtonHTML("PDF / Guide", sp.pdf_link, sp.pdf_access)
+              buildSpecialSlotHTML("Simulation", sp.sim_link, sp.sim_access, evTitle),
+              buildSpecialSlotHTML("PDF / Guide", sp.pdf_link, sp.pdf_access, evTitle)
             ].join("");
 
             return `
@@ -1922,8 +1994,8 @@
         const title = state.lang === "kn" ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
         const wish = state.lang === "kn" ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
         const buttons = [
-          buildResourceButtonHTML("Simulation", sp.sim_link, sp.sim_access),
-          buildResourceButtonHTML("PDF / Guide", sp.pdf_link, sp.pdf_access)
+          buildSpecialSlotHTML("Simulation", sp.sim_link, sp.sim_access, title),
+          buildSpecialSlotHTML("PDF / Guide", sp.pdf_link, sp.pdf_access, title)
         ].join("");
 
         return `
@@ -2142,6 +2214,7 @@
       /* Dynamic Sheet-Driven Feedback / Suggestion (Unlimited Active Rows) */
       const feedbackModal = document.getElementById("feedbackModal");
       const feedbackAlert = document.getElementById("feedbackModalAlert");
+      const feedbackCtxEl = document.getElementById("feedbackContextLabel");
 
       function splitOptions(rawStr) {
         const s = String(rawStr || "").trim();
@@ -2247,12 +2320,24 @@
         });
       }
 
-      document.getElementById("openFeedbackBtn").addEventListener("click", async () => {
+      async function openFeedbackModalWithContext(eventTitle) {
         feedbackAlert.classList.add("hidden");
+        state.feedbackEventContext = String(eventTitle || "").trim();
+        if (state.feedbackEventContext) {
+          feedbackCtxEl.textContent = `${t("feedbackEventPrefix")} ${state.feedbackEventContext}`;
+          feedbackCtxEl.classList.remove("hidden");
+        } else {
+          feedbackCtxEl.textContent = "";
+          feedbackCtxEl.classList.add("hidden");
+        }
         const qs = await loadFeedbackQuestions();
         state.feedbackQuestions = qs;
         renderFeedbackForm(qs);
         feedbackModal.classList.remove("hidden");
+      }
+
+      document.getElementById("openFeedbackBtn").addEventListener("click", () => {
+        openFeedbackModalWithContext("");
       });
 
       document.getElementById("closeFeedbackBtn").addEventListener("click", () => {
@@ -2264,6 +2349,14 @@
         feedbackAlert.classList.add("hidden");
 
         const collected = [];
+        if (state.feedbackEventContext) {
+          collected.push({
+            question_id: "EVENT",
+            question: "Special Event / ಸಂದರ್ಭ",
+            answer: state.feedbackEventContext
+          });
+        }
+
         document.querySelectorAll("#feedbackQuestionsContainer .fb-q-item").forEach(item => {
           const qid = item.getAttribute("data-qid");
           const qtext = item.getAttribute("data-qtext");
@@ -2288,7 +2381,8 @@
           }
         });
 
-        if (!collected.length) {
+        const hasQuestionAnswer = collected.some(c => c.question_id !== "EVENT");
+        if (!hasQuestionAnswer) {
           feedbackAlert.textContent = t("feedbackNeedOne");
           feedbackAlert.classList.remove("hidden");
           return;
@@ -2304,11 +2398,13 @@
               email: state.session.email || "",
               name: state.session.name || "",
               school: getSchoolName(state.session) || "",
+              event_title: state.feedbackEventContext || "",
               answers: JSON.stringify(collected)
             });
             await fetch(`${API_URL}?${params.toString()}`);
           }
           feedbackModal.classList.add("hidden");
+          state.feedbackEventContext = "";
           pushChat({
             role: "bot",
             type: "text",

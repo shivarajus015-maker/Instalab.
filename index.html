@@ -95,6 +95,7 @@
       overflow-x: clip;
       touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
+      zoom: 1;
     }
 
     #loginView,
@@ -479,6 +480,7 @@
     }
 
     .res-btn.see { background: var(--accent); color: #ffffff; }
+    .res-btn.explore { background: #0f172a; color: #ffffff; }
     .res-btn.feedback-btn {
       background: var(--accent-soft);
       color: var(--accent);
@@ -629,8 +631,33 @@
       padding: 12px;
     }
 
-    .row-result-title { font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 2px; }
+    .row-result-title { font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
     .row-result-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+
+    .sci-section-block {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .sci-fact-box {
+      margin-top: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .sci-exp-title {
+      margin-top: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--accent);
+    }
 
     .type-suggestions-bar {
       display: flex;
@@ -1078,12 +1105,13 @@
           <div class="chat-quick-bar">
             <button type="button" class="quick-chip" data-quick-cmd="Today's Special" data-i18n="chipToday">Today's Special</button>
             <button type="button" class="quick-chip" data-quick-cmd="All Topics" data-i18n="chipAllTopics">All Topics</button>
+            <button type="button" class="quick-chip" data-quick-cmd="Scientists" data-i18n="chipScientists">🔬 ವಿಜ್ಞಾನಿಗಳು</button>
             <button type="button" id="openFeedbackBtn" class="quick-chip" data-i18n="chipFeedback">Feedback / ಸಲಹೆ</button>
           </div>
 
           <div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div>
 
-          <div id="typeSuggestionsBar" class="type-suggestions-bar hidden" aria-label="Topic Suggestions"></div>
+          <div id="typeSuggestionsBar" class="type-suggestions-bar hidden" aria-label="Topic & Scientist Suggestions"></div>
 
           <form id="chatForm" class="chat-composer">
             <input id="chatInput" type="text" autocomplete="off" required />
@@ -1325,16 +1353,25 @@
           clearConfirmTitle: "ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಬೇಕೇ?",
           clearConfirmBody: "ಈ ಡಿವೈಸ್‌ನಲ್ಲಿರುವ ಹಳೆಯ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಿದ ನಂತರ ಮತ್ತೆ ತರಲು ಸಾಧ್ಯವಿಲ್ಲ.",
           btnClearConfirm: "ಹೌದು, ಅಳಿಸಿ",
-          chatClearedMsg: "ಹಳೆಯ ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ವಿಷಯವನ್ನು ಹುಡುಕಿ!",
-          chatPlaceholder: "'today' ಅಥವಾ ವಿಷಯದ ಅಕ್ಷರ/ಪದ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: heat / ಉಷ್ಣ)...",
+          chatClearedMsg: "ಹಳೆಯ ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಹುಡುಕಿ!",
+          chatPlaceholder: "ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: heat, raman)...",
           chipToday: "ಇಂದಿನ ವಿಶೇಷ",
           chipAllTopics: "ಎಲ್ಲಾ ವಿಷಯಗಳು",
+          chipScientists: "🔬 ವಿಜ್ಞಾನಿಗಳು",
           chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ವಿಷಯದ ಯಾವುದೇ ಅಕ್ಷರ ಅಥವಾ ಪದ (ಉದಾ: heat / ಲೋಲಕ) ಟೈಪ್ ಮಾಡಿದರೆ ಆ ಸಾಲಿನ PPT, Simulation, Worksheet ಎಲ್ಲವೂ ಬರುತ್ತವೆ.",
+          chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ವಿಷಯದ ಪದ (ಉದಾ: heat) ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ (ಉದಾ: Raman, Newton) ಟೈಪ್ ಮಾಡಿದರೆ ಪೂರ್ಣ ಮಾಹಿತಿ ಮತ್ತು ಚಟುವಟಿಕೆಗಳು ಬರುತ್ತವೆ.",
           todayHeading: "ಇಂದಿನ ವಿಶೇಷ • Today's Special",
           noTodaySpecial: "ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ Special_Days ನಲ್ಲಿ ಯಾವುದೇ Active ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
           resultsHeading: "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
-          noMatch: "ನಿಮ್ಮ ಮಾಧ್ಯಮಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಸಿಕ್ಕಿಲ್ಲ.",
+          scientistsHeading: "ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ • Scientists",
+          noScientists: "ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ Active ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
+          sciBiodataLabel: "ಜೀವನ ಪರಿಚಯ (Biodata):",
+          sciFactLabel: "💡 ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ:",
+          sciExpLabel: "🧪 ಪ್ರಮುಖ ಪ್ರಯೋಗ:",
+          btnSciExperiment: "ಪ್ರಯೋಗ ನೋಡಿ",
+          btnSciPdf: "PDF / ಮಾಹಿತಿ",
+          btnSciExplore: "ಚಟುವಟಿಕೆ ಅನ್ವೇಷಿಸಿ",
+          noMatch: "ನಿಮ್ಮ ಮಾಧ್ಯಮಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಅಥವಾ ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
           backendError: "Google Sheet ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
           btnSee: "ನೋಡಿ (See)",
           btnDownload: "ಡೌನ್‌ಲೋಡ್",
@@ -1392,16 +1429,25 @@
           clearConfirmTitle: "Clear Chat History?",
           clearConfirmBody: "Are you sure you want to clear chat messages on this device?",
           btnClearConfirm: "Yes, Clear",
-          chatClearedMsg: "Chat history cleared. Type any topic to search!",
-          chatPlaceholder: "Type 'today' or any topic letter/word (e.g., heat, pendulum)...",
+          chatClearedMsg: "Chat history cleared. Search any topic or scientist!",
+          chatPlaceholder: "Type topic or scientist/experiment (e.g., heat, Raman, Newton)...",
           chipToday: "Today's Special",
           chipAllTopics: "All Topics",
+          chipScientists: "🔬 Scientists",
           chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "Hello Teacher! Type any topic word (e.g. heat, pendulum) to view all row resources (PPT, Simulation, Worksheet).",
+          chatWelcome: "Hello Teacher! Type a topic (e.g. heat) or a scientist/experiment name (e.g. Raman, Newton) to view biodata, interesting facts, and activities.",
           todayHeading: "Today's Special",
           noTodaySpecial: "No Active special day activity scheduled for today's date.",
           resultsHeading: "Matching Topics",
-          noMatch: "No matching Active topic found for your selected medium.",
+          scientistsHeading: "Scientists & Discoveries",
+          noScientists: "No Active scientist records found for today's date.",
+          sciBiodataLabel: "Biodata:",
+          sciFactLabel: "💡 Interesting Fact:",
+          sciExpLabel: "🧪 Experiment:",
+          btnSciExperiment: "Experiment",
+          btnSciPdf: "PDF / Guide",
+          btnSciExplore: "Explore Activity",
+          noMatch: "No matching Active topic or scientist found for your selected medium.",
           backendError: "Unable to connect to Google Sheet right now. Please try again.",
           btnSee: "See",
           btnDownload: "Download",
@@ -1436,7 +1482,7 @@
         isLoggingIn: false,
         isSendingChat: false,
         deferredPrompt: null,
-        master: { topics: [], special_days: [], today_special: [] },
+        master: { topics: [], special_days: [], today_special: [], scientists: [] },
         masterFetchedAt: 0,
         feedbackQuestions: [],
         feedbackEventContext: "",
@@ -1455,24 +1501,20 @@
         return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
       }
 
-      /* Strictly block pinch-zoom and double-tap zoom on main app shell while keeping Viewer interactive */
+      /* Strictly block pinch-zoom, double-tap zoom, and Ctrl+wheel/keyboard zoom on main app shell */
       let lastTouchEndTime = 0;
 
       document.addEventListener("touchstart", (e) => {
         if (e.touches && e.touches.length > 1) {
           const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
-          if (!inViewer) {
-            e.preventDefault();
-          }
+          if (!inViewer) e.preventDefault();
         }
       }, { passive: false });
 
       document.addEventListener("touchmove", (e) => {
         if (e.touches && e.touches.length > 1) {
           const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
-          if (!inViewer) {
-            e.preventDefault();
-          }
+          if (!inViewer) e.preventDefault();
         }
       }, { passive: false });
 
@@ -1480,27 +1522,28 @@
         const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
         if (inViewer) return;
         const now = Date.now();
-        if (now - lastTouchEndTime <= 300) {
-          e.preventDefault();
-        }
+        if (now - lastTouchEndTime <= 300) e.preventDefault();
         lastTouchEndTime = now;
       }, { passive: false });
 
       document.addEventListener("dblclick", (e) => {
         const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
-        if (!inViewer) {
-          e.preventDefault();
-        }
+        if (!inViewer) e.preventDefault();
       }, { passive: false });
 
       window.addEventListener("gesturestart", (e) => {
         const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
-        if (!inViewer) {
-          e.preventDefault();
+        if (!inViewer) e.preventDefault();
+      }, { passive: false });
+
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+          if (!inViewer) e.preventDefault();
         }
       }, { passive: false });
 
-      /* Deter Right-Click, F12, Ctrl+U, Ctrl+S, Ctrl+P, Ctrl+Shift+I/J/C */
+      /* Deter Right-Click, F12, Ctrl+U/S/P/+/-/0, Ctrl+Shift+I/J/C */
       document.addEventListener("contextmenu", (e) => {
         e.preventDefault();
       });
@@ -1509,7 +1552,7 @@
         const key = e.key.toLowerCase();
         if (
           e.key === "F12" ||
-          ((e.ctrlKey || e.metaKey) && ["u", "s", "p"].includes(key)) ||
+          ((e.ctrlKey || e.metaKey) && ["u", "s", "p", "+", "=", "-", "_", "0"].includes(key)) ||
           ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key))
         ) {
           e.preventDefault();
@@ -1740,7 +1783,7 @@
         return buildResourceButtonHTML(label, rawUrl, access);
       }
 
-      function buildResourceButtonHTML(label, link, access) {
+      function buildResourceButtonHTML(label, link, access, extraClass) {
         const acc = String(access || "No Access").trim().toLowerCase();
         const url = String(link || "").trim();
 
@@ -1750,7 +1793,8 @@
         if (acc === "download") {
           return `<a class="res-btn download" href="${esc(url)}" download target="_blank" rel="noopener noreferrer">⬇ ${esc(label)} (${esc(t("btnDownload"))})</a>`;
         }
-        return `<button type="button" class="res-btn see" data-view-url="${esc(url)}" data-view-title="${esc(label)}">👁 ${esc(label)} (${esc(t("btnSee"))})</button>`;
+        const cls = extraClass ? `res-btn ${extraClass}` : "res-btn see";
+        return `<button type="button" class="${cls}" data-view-url="${esc(url)}" data-view-title="${esc(label)}">👁 ${esc(label)} (${esc(t("btnSee"))})</button>`;
       }
 
       function bindViewerButtons(rootEl) {
@@ -1827,7 +1871,7 @@
         }
       }
 
-      /* Mobile-Friendly Viewer Layout + Rotate Button (Laptop behavior untouched) */
+      /* Mobile-Friendly Viewer Layout + Rotate Button */
       function applyViewerZoomFit() {
         const stage = document.getElementById("viewerStage");
         const iframe = document.getElementById("viewerIframe");
@@ -1943,7 +1987,8 @@
           today_date: data.today_date || "",
           topics: Array.isArray(data.topics) ? data.topics : [],
           special_days: Array.isArray(data.special_days) ? data.special_days : [],
-          today_special: Array.isArray(data.today_special) ? data.today_special : []
+          today_special: Array.isArray(data.today_special) ? data.today_special : [],
+          scientists: Array.isArray(data.scientists) ? data.scientists : []
         };
         state.masterFetchedAt = now;
         updateHomeView();
@@ -1985,6 +2030,29 @@
           <div class="row-result-card">
             <div class="row-result-title">${row.topic_id ? `[${esc(row.topic_id)}] ` : ""}${esc(title)}</div>
             ${grade ? `<div class="row-result-meta">${esc(grade)}</div>` : ""}
+            <div class="resource-btn-row">${buttons}</div>
+          </div>
+        `;
+      }
+
+      function renderScientistCardHTML(sci) {
+        const name = state.lang === "kn" ? (sci.name_kn || sci.name_en) : (sci.name_en || sci.name_kn);
+        const bio = state.lang === "kn" ? (sci.biodata_kn || sci.biodata_en) : (sci.biodata_en || sci.biodata_kn);
+        const fact = state.lang === "kn" ? (sci.interesting_fact_kn || sci.interesting_fact_en) : (sci.interesting_fact_en || sci.interesting_fact_kn);
+        const expTitle = state.lang === "kn" ? (sci.experiment_title_kn || sci.experiment_title_en) : (sci.experiment_title_en || sci.experiment_title_kn);
+
+        const buttons = [
+          buildResourceButtonHTML(t("btnSciExperiment"), sci.experiment_link, sci.experiment_access),
+          buildResourceButtonHTML(t("btnSciPdf"), sci.pdf_link, sci.pdf_access),
+          buildResourceButtonHTML(t("btnSciExplore"), sci.explore_link, sci.explore_access, "explore")
+        ].join("");
+
+        return `
+          <div class="row-result-card">
+            <div class="row-result-title">🔬 ${esc(name)}</div>
+            ${bio ? `<div class="sci-section-block"><strong>${esc(t("sciBiodataLabel"))}</strong> ${esc(bio)}</div>` : ""}
+            ${fact ? `<div class="sci-fact-box"><strong>${esc(t("sciFactLabel"))}</strong> ${esc(fact)}</div>` : ""}
+            ${expTitle ? `<div class="sci-exp-title">${esc(t("sciExpLabel"))} ${esc(expTitle)}</div>` : ""}
             <div class="resource-btn-row">${buttons}</div>
           </div>
         `;
@@ -2042,6 +2110,17 @@
           if (msg.type === "topic_rows" && Array.isArray(msg.rows)) {
             inner = `<div><strong>${esc(t("resultsHeading"))} (${msg.rows.length})</strong></div>` +
               msg.rows.map(renderTopicRowCardHTML).join("");
+          } else if (msg.type === "scientist_rows" && Array.isArray(msg.rows)) {
+            inner = `<div><strong>${esc(t("scientistsHeading"))} (${msg.rows.length})</strong></div>` +
+              msg.rows.map(renderScientistCardHTML).join("");
+          } else if (msg.type === "mixed_rows") {
+            const tPart = (Array.isArray(msg.topicRows) && msg.topicRows.length)
+              ? `<div><strong>${esc(t("resultsHeading"))} (${msg.topicRows.length})</strong></div>` + msg.topicRows.map(renderTopicRowCardHTML).join("")
+              : "";
+            const sPart = (Array.isArray(msg.sciRows) && msg.sciRows.length)
+              ? `<div style="${tPart ? "margin-top:12px;" : ""}"><strong>${esc(t("scientistsHeading"))} (${msg.sciRows.length})</strong></div>` + msg.sciRows.map(renderScientistCardHTML).join("")
+              : "";
+            inner = tPart + sPart;
           } else if (msg.type === "special_rows" && Array.isArray(msg.rows)) {
             inner = `<div><strong>${esc(t("todayHeading"))}</strong></div>` +
               msg.rows.map(renderSpecialCardHTML).join("");
@@ -2068,25 +2147,71 @@
         renderChatHistory();
       }
 
-      function searchTopicRows(rows, query) {
-        const q = String(query || "").trim().toLowerCase();
-        if (!q) return [];
-        const tokens = q.split(/\s+/).filter(Boolean);
+      /* Typo-tolerant token matcher (exact substring + 1-char edit distance for spelling mistakes) */
+      function isFuzzyWordMatch(word, hayWords, rawHay) {
+        if (!word) return true;
+        if (rawHay.includes(word)) return true;
+        if (word.length < 4) return false;
+        for (const hw of hayWords) {
+          if (Math.abs(hw.length - word.length) > 1) continue;
+          let diff = 0;
+          let i = 0, j = 0;
+          while (i < word.length && j < hw.length) {
+            if (word[i] === hw[j]) {
+              i++; j++;
+            } else {
+              diff++;
+              if (diff > 1) break;
+              if (word.length > hw.length) i++;
+              else if (hw.length > word.length) j++;
+              else { i++; j++; }
+            }
+          }
+          if (i < word.length || j < hw.length) diff++;
+          if (diff <= 1) return true;
+        }
+        return false;
+      }
 
+      function matchesQueryFuzzy(haystackText, query) {
+        const q = String(query || "").trim().toLowerCase();
+        if (!q) return false;
+        const rawHay = String(haystackText || "").toLowerCase();
+        if (rawHay.includes(q)) return true;
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const hayWords = rawHay.split(/[^a-z0-9\u0C80-\u0CFF]+/).filter(Boolean);
+        return tokens.every(tok => isFuzzyWordMatch(tok, hayWords, rawHay));
+      }
+
+      function searchTopicRows(rows, query) {
         return rows.filter(r => {
           if (!matchesUserMedium(r.medium)) return false;
           const hay = [
             r.topic_id, r.grade_kn, r.grade_en,
             r.topic_name_kn, r.topic_name_en, r.search_keywords
-          ].join(" ").toLowerCase();
-          return tokens.every(tok => hay.includes(tok));
+          ].join(" ");
+          return matchesQueryFuzzy(hay, query);
+        });
+      }
+
+      function searchScientistRows(rows, query) {
+        return rows.filter(s => {
+          if (!matchesUserMedium(s.medium)) return false;
+          const hay = [
+            s.scientist_id, s.name_kn, s.name_en,
+            s.experiment_title_kn, s.experiment_title_en,
+            s.biodata_kn, s.biodata_en,
+            s.interesting_fact_kn, s.interesting_fact_en,
+            s.search_keywords
+          ].join(" ");
+          return matchesQueryFuzzy(hay, query);
         });
       }
 
       function renderTypeSuggestions(rawQuery) {
         const bar = document.getElementById("typeSuggestionsBar");
         const q = String(rawQuery || "").trim().toLowerCase();
-        if (!q || !Array.isArray(state.master.topics) || !state.master.topics.length) {
+        if (!q) {
           bar.classList.add("hidden");
           bar.innerHTML = "";
           return;
@@ -2095,19 +2220,29 @@
         const seen = new Set();
         const suggestions = [];
 
-        for (const r of state.master.topics) {
+        for (const s of (state.master.scientists || [])) {
+          if (!matchesUserMedium(s.medium)) continue;
+          const label = state.lang === "kn"
+            ? (s.name_kn || s.name_en || "")
+            : (s.name_en || s.name_kn || "");
+          const hay = [s.scientist_id, s.name_kn, s.name_en, s.experiment_title_kn, s.experiment_title_en, s.search_keywords].join(" ");
+          if (label && matchesQueryFuzzy(hay, q) && !seen.has(label.toLowerCase())) {
+            seen.add(label.toLowerCase());
+            suggestions.push(`🔬 ${label}`);
+            if (suggestions.length >= 6) break;
+          }
+        }
+
+        for (const r of (state.master.topics || [])) {
+          if (suggestions.length >= 6) break;
           if (!matchesUserMedium(r.medium)) continue;
           const label = state.lang === "kn"
             ? (r.topic_name_kn || r.topic_name_en || "")
             : (r.topic_name_en || r.topic_name_kn || "");
-          const hay = [
-            r.topic_id, r.topic_name_kn, r.topic_name_en, r.search_keywords
-          ].join(" ").toLowerCase();
-
-          if (label && hay.includes(q) && !seen.has(label.toLowerCase())) {
+          const hay = [r.topic_id, r.topic_name_kn, r.topic_name_en, r.search_keywords].join(" ");
+          if (label && matchesQueryFuzzy(hay, q) && !seen.has(label.toLowerCase())) {
             seen.add(label.toLowerCase());
             suggestions.push(label);
-            if (suggestions.length >= 5) break;
           }
         }
 
@@ -2117,9 +2252,10 @@
           return;
         }
 
-        bar.innerHTML = suggestions.map(s =>
-          `<button type="button" class="suggestion-chip" data-suggest-val="${esc(s)}">${esc(s)}</button>`
-        ).join("");
+        bar.innerHTML = suggestions.map(s => {
+          const cleanQuery = s.replace(/^🔬\s*/, "");
+          return `<button type="button" class="suggestion-chip" data-suggest-val="${esc(cleanQuery)}">${esc(s)}</button>`;
+        }).join("");
         bar.classList.remove("hidden");
 
         bar.querySelectorAll("[data-suggest-val]").forEach(btn => {
@@ -2166,10 +2302,29 @@
             } else {
               pushChat({ role: "bot", type: "topic_rows", rows: visible, time: replyTime });
             }
+          } else if (cmd === "scientists" || cmd === "scientist" || cmd === "ವಿಜ್ಞಾನಿಗಳು" || cmd === "ವಿಜ್ಞಾನಿ") {
+            const visibleSci = (data.scientists || []).filter(s => matchesUserMedium(s.medium));
+            if (!visibleSci.length) {
+              pushChat({ role: "bot", type: "text", textKn: I18N.kn.noScientists, textEn: I18N.en.noScientists, time: replyTime });
+            } else {
+              pushChat({ role: "bot", type: "scientist_rows", rows: visibleSci, time: replyTime });
+            }
           } else {
-            const matched = searchTopicRows(data.topics || [], text);
-            if (matched.length > 0) {
-              pushChat({ role: "bot", type: "topic_rows", rows: matched, time: replyTime });
+            const matchedTopics = searchTopicRows(data.topics || [], text);
+            const matchedScientists = searchScientistRows(data.scientists || [], text);
+
+            if (matchedTopics.length > 0 && matchedScientists.length > 0) {
+              pushChat({
+                role: "bot",
+                type: "mixed_rows",
+                topicRows: matchedTopics,
+                sciRows: matchedScientists,
+                time: replyTime
+              });
+            } else if (matchedScientists.length > 0) {
+              pushChat({ role: "bot", type: "scientist_rows", rows: matchedScientists, time: replyTime });
+            } else if (matchedTopics.length > 0) {
+              pushChat({ role: "bot", type: "topic_rows", rows: matchedTopics, time: replyTime });
             } else {
               pushChat({
                 role: "bot",

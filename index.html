@@ -1158,7 +1158,7 @@
 
           <div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div>
 
-          <div id="typeSuggestionsBar" class="type-suggestions-bar hidden" aria-label="Topic & Scientist Suggestions"></div>
+          <div id="typeSuggestionsBar" class="type-suggestions-bar hidden" aria-label="Scientist & Topic Suggestions"></div>
 
           <form id="chatForm" class="chat-composer">
             <input id="chatInput" type="text" autocomplete="off" required />
@@ -1195,7 +1195,7 @@
             <div class="home-sci-icon" aria-hidden="true">🔬</div>
             <div style="min-width:0;">
               <div class="home-sci-title" data-i18n="homeSciTitle">ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು</div>
-              <div class="home-sci-sub" data-i18n="homeSciSub">ವಿಜ್ಞಾನಿಗಳ ಜೀವನ ಪರಿಚಯ, ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ ಮತ್ತು ಪ್ರಯೋಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.</div>
+              <div class="home-sci-sub" data-i18n="homeSciSub">ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು/ಪ್ರಯೋಗ ಹುಡುಕಿ.</div>
             </div>
           </div>
           <button type="button" id="homeExploreScientistsBtn" class="btn-primary" style="padding:10px 15px;font-size:13.5px;white-space:nowrap;" data-i18n="homeSciBtn">
@@ -1407,7 +1407,7 @@
           greetEvening: "ಶುಭ ಸಂಜೆ ಶಿಕ್ಷಕರೇ!",
           greetNight: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ!",
           homeSciTitle: "ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು",
-          homeSciSub: "ವಿಜ್ಞಾನಿಗಳ ಜೀವನ ಪರಿಚಯ, ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ ಮತ್ತು ಪ್ರಯೋಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
+          homeSciSub: "ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು/ಪ್ರಯೋಗ ಹುಡುಕಿ.",
           homeSciBtn: "ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ",
           navHome: "ಮುಖಪುಟ",
           navChat: "ಚಾಟ್",
@@ -1418,16 +1418,18 @@
           clearConfirmBody: "ಈ ಡಿವೈಸ್‌ನಲ್ಲಿರುವ ಹಳೆಯ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಿದ ನಂತರ ಮತ್ತೆ ತರಲು ಸಾಧ್ಯವಿಲ್ಲ.",
           btnClearConfirm: "ಹೌದು, ಅಳಿಸಿ",
           chatClearedMsg: "ಹಳೆಯ ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಹುಡುಕಿ!",
-          chatPlaceholder: "ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: heat, raman)...",
+          chatPlaceholder: "ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: raman, newton, gravity)...",
           chipToday: "ಇಂದಿನ ವಿಶೇಷ",
           chipAllTopics: "ಎಲ್ಲಾ ವಿಷಯಗಳು",
           chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ವಿಷಯದ ಪದ (ಉದಾ: heat) ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ (ಉದಾ: Raman, Newton) ಟೈಪ್ ಮಾಡಿದರೆ ಪೂರ್ಣ ಮಾಹಿತಿ ಮತ್ತು ಚಟುವಟಿಕೆಗಳು ಬರುತ್ತವೆ.",
+          chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ಚಾಟ್‌ನಲ್ಲಿ ವಿಜ್ಞಾನಿಯ ಹೆಸರು, ಪ್ರಯೋಗ ಅಥವಾ ಸಂಬಂಧಿತ ಪದ ಟೈಪ್ ಮಾಡಿ — ಸಲಹೆಗಳು ಮತ್ತು ಪೂರ್ಣ ಮಾಹಿತಿ ಬರುತ್ತವೆ.",
           todayHeading: "ಇಂದಿನ ವಿಶೇಷ • Today's Special",
           noTodaySpecial: "ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ Special_Days ನಲ್ಲಿ ಯಾವುದೇ Active ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
           resultsHeading: "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
-          scientistsHeading: "ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ • Scientists",
-          noScientists: "ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ Active ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
+          scientistsHeading: "ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳು",
+          scientistsSearchHeading: "ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ • Scientists",
+          scientistsMoreHint: "ಹೆಚ್ಚಿನ ವಿಜ್ಞಾನಿಗಳಿಗಾಗಿ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ.",
+          noScientists: "ಈ ತಿಂಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ Active ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
           sciBiodataLabel: "ಜೀವನ ಪರಿಚಯ (Biodata):",
           sciFactLabel: "💡 ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ:",
           sciExpLabel: "🧪 ಪ್ರಮುಖ ಪ್ರಯೋಗ:",
@@ -1485,7 +1487,7 @@
           greetEvening: "Good Evening",
           greetNight: "Welcome",
           homeSciTitle: "Scientists & Discoveries",
-          homeSciSub: "Explore scientist biodata, interesting facts, and hands-on experiments.",
+          homeSciSub: "See this month's birthday scientists or type a name/experiment in chat.",
           homeSciBtn: "Explore Scientists",
           navHome: "Home",
           navChat: "Chat",
@@ -1495,17 +1497,19 @@
           clearConfirmTitle: "Clear Chat History?",
           clearConfirmBody: "Are you sure you want to clear chat messages on this device?",
           btnClearConfirm: "Yes, Clear",
-          chatClearedMsg: "Chat history cleared. Search any topic or scientist!",
-          chatPlaceholder: "Type topic or scientist/experiment (e.g., heat, Raman, Newton)...",
+          chatClearedMsg: "Chat history cleared. Search any scientist or experiment!",
+          chatPlaceholder: "Type scientist name, experiment, or keyword (e.g., Raman, Newton)...",
           chipToday: "Today's Special",
           chipAllTopics: "All Topics",
           chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "Hello Teacher! Type a topic (e.g. heat) or a scientist/experiment name (e.g. Raman, Newton) to view biodata, interesting facts, and activities.",
+          chatWelcome: "Hello Teacher! Type a scientist name, experiment, or keyword in chat to see 3–4 suggestions and full details.",
           todayHeading: "Today's Special",
           noTodaySpecial: "No Active special day activity scheduled for today's date.",
           resultsHeading: "Matching Topics",
-          scientistsHeading: "Scientists & Discoveries",
-          noScientists: "No Active scientist records found for today's date.",
+          scientistsHeading: "This Month's Birthday Scientists",
+          scientistsSearchHeading: "Scientists & Discoveries",
+          scientistsMoreHint: "Type a scientist name or experiment in chat to explore more.",
+          noScientists: "No Active scientist records found for this month.",
           sciBiodataLabel: "Biodata:",
           sciFactLabel: "💡 Interesting Fact:",
           sciExpLabel: "🧪 Experiment:",
@@ -2078,6 +2082,49 @@
         } catch (e) {}
       }
 
+      function normalizeMonthValue(rawVal) {
+        const s = String(rawVal || "").trim().toLowerCase();
+        if (!s) return 0;
+        const num = Number(s);
+        if (!isNaN(num) && num >= 1 && num <= 12) return num;
+        const monthMap = {
+          jan: 1, january: 1, ಜನವರಿ: 1,
+          feb: 2, february: 2, ಫೆಬ್ರವರಿ: 2,
+          mar: 3, march: 3, ಮಾರ್ಚ್: 3,
+          apr: 4, april: 4, ಏಪ್ರಿಲ್: 4,
+          may: 5, ಮೇ: 5,
+          jun: 6, june: 6, ಜೂನ್: 6,
+          jul: 7, july: 7, ಜುಲೈ: 7,
+          aug: 8, august: 8, ಆಗಸ್ಟ್: 8,
+          sep: 9, sept: 9, september: 9, ಸೆಪ್ಟೆಂಬರ್: 9,
+          oct: 10, october: 10, ಅಕ್ಟೋಬರ್: 10,
+          nov: 11, november: 11, ನವೆಂಬರ್: 11,
+          dec: 12, december: 12, ಡಿಸೆಂಬರ್: 12
+        };
+        return monthMap[s] || 0;
+      }
+
+      function getCurrentMonthNumber() {
+        if (state.master && state.master.today_date) {
+          const parts = String(state.master.today_date).split("-");
+          if (parts.length >= 2) {
+            const m = Number(parts[1]);
+            if (m >= 1 && m <= 12) return m;
+          }
+        }
+        return new Date().getMonth() + 1;
+      }
+
+      function getBirthMonthScientists(allScientists, maxCount) {
+        const curMonth = getCurrentMonthNumber();
+        const eligible = (allScientists || []).filter(s => matchesUserMedium(s.medium));
+        const monthMatches = eligible.filter(s => normalizeMonthValue(s.birth_month) === curMonth);
+        if (monthMatches.length > 0) {
+          return { rows: monthMatches.slice(0, maxCount), isBirthdayMatch: true };
+        }
+        return { rows: eligible.slice(0, maxCount), isBirthdayMatch: false };
+      }
+
       function renderTopicRowCardHTML(row) {
         const title = state.lang === "kn" ? (row.topic_name_kn || row.topic_name_en) : (row.topic_name_en || row.topic_name_kn);
         const grade = state.lang === "kn" ? (row.grade_kn || row.grade_en) : (row.grade_en || row.grade_kn);
@@ -2176,14 +2223,16 @@
             inner = `<div><strong>${esc(t("resultsHeading"))} (${msg.rows.length})</strong></div>` +
               msg.rows.map(renderTopicRowCardHTML).join("");
           } else if (msg.type === "scientist_rows" && Array.isArray(msg.rows)) {
-            inner = `<div><strong>${esc(t("scientistsHeading"))} (${msg.rows.length})</strong></div>` +
-              msg.rows.map(renderScientistCardHTML).join("");
+            const heading = msg.isBirthdaySpotlight ? t("scientistsHeading") : t("scientistsSearchHeading");
+            const hint = msg.showMoreHint ? `<div style="margin-top:8px;font-size:12px;color:var(--text-muted);">${esc(t("scientistsMoreHint"))}</div>` : "";
+            inner = `<div><strong>${esc(heading)} (${msg.rows.length})</strong></div>` +
+              msg.rows.map(renderScientistCardHTML).join("") + hint;
           } else if (msg.type === "mixed_rows") {
             const tPart = (Array.isArray(msg.topicRows) && msg.topicRows.length)
               ? `<div><strong>${esc(t("resultsHeading"))} (${msg.topicRows.length})</strong></div>` + msg.topicRows.map(renderTopicRowCardHTML).join("")
               : "";
             const sPart = (Array.isArray(msg.sciRows) && msg.sciRows.length)
-              ? `<div style="${tPart ? "margin-top:12px;" : ""}"><strong>${esc(t("scientistsHeading"))} (${msg.sciRows.length})</strong></div>` + msg.sciRows.map(renderScientistCardHTML).join("")
+              ? `<div style="${tPart ? "margin-top:12px;" : ""}"><strong>${esc(t("scientistsSearchHeading"))} (${msg.sciRows.length})</strong></div>` + msg.sciRows.map(renderScientistCardHTML).join("")
               : "";
             inner = tPart + sPart;
           } else if (msg.type === "special_rows" && Array.isArray(msg.rows)) {
@@ -2212,28 +2261,29 @@
         renderChatHistory();
       }
 
-      /* Typo-tolerant token matcher (exact substring + 1-char edit distance for spelling mistakes) */
+      /* Typo-tolerant token matcher (exact substring + prefix/edit distance for spelling mistakes) */
       function isFuzzyWordMatch(word, hayWords, rawHay) {
         if (!word) return true;
         if (rawHay.includes(word)) return true;
-        if (word.length < 4) return false;
         for (const hw of hayWords) {
-          if (Math.abs(hw.length - word.length) > 1) continue;
-          let diff = 0;
-          let i = 0, j = 0;
-          while (i < word.length && j < hw.length) {
-            if (word[i] === hw[j]) {
-              i++; j++;
-            } else {
-              diff++;
-              if (diff > 1) break;
-              if (word.length > hw.length) i++;
-              else if (hw.length > word.length) j++;
-              else { i++; j++; }
+          if (word.length >= 2 && hw.startsWith(word)) return true;
+          if (word.length >= 3 && Math.abs(hw.length - word.length) <= 1) {
+            let diff = 0;
+            let i = 0, j = 0;
+            while (i < word.length && j < hw.length) {
+              if (word[i] === hw[j]) {
+                i++; j++;
+              } else {
+                diff++;
+                if (diff > 1) break;
+                if (word.length > hw.length) i++;
+                else if (hw.length > word.length) j++;
+                else { i++; j++; }
+              }
             }
+            if (i < word.length || j < hw.length) diff++;
+            if (diff <= 1) return true;
           }
-          if (i < word.length || j < hw.length) diff++;
-          if (diff <= 1) return true;
         }
         return false;
       }
@@ -2273,6 +2323,7 @@
         });
       }
 
+      /* Suggest 3 to 4 related scientists while typing in chat */
       function renderTypeSuggestions(rawQuery) {
         const bar = document.getElementById("typeSuggestionsBar");
         const q = String(rawQuery || "").trim().toLowerCase();
@@ -2282,45 +2333,52 @@
           return;
         }
 
+        const eligibleSci = (state.master.scientists || []).filter(s => matchesUserMedium(s.medium));
+        if (!eligibleSci.length) {
+          bar.classList.add("hidden");
+          bar.innerHTML = "";
+          return;
+        }
+
         const seen = new Set();
         const suggestions = [];
 
-        for (const s of (state.master.scientists || [])) {
-          if (!matchesUserMedium(s.medium)) continue;
+        for (const s of eligibleSci) {
           const label = state.lang === "kn"
             ? (s.name_kn || s.name_en || "")
             : (s.name_en || s.name_kn || "");
           const hay = [s.scientist_id, s.name_kn, s.name_en, s.experiment_title_kn, s.experiment_title_en, s.search_keywords].join(" ");
           if (label && matchesQueryFuzzy(hay, q) && !seen.has(label.toLowerCase())) {
             seen.add(label.toLowerCase());
-            suggestions.push(`🔬 ${label}`);
-            if (suggestions.length >= 6) break;
-          }
-        }
-
-        for (const r of (state.master.topics || [])) {
-          if (suggestions.length >= 6) break;
-          if (!matchesUserMedium(r.medium)) continue;
-          const label = state.lang === "kn"
-            ? (r.topic_name_kn || r.topic_name_en || "")
-            : (r.topic_name_en || r.topic_name_kn || "");
-          const hay = [r.topic_id, r.topic_name_kn, r.topic_name_en, r.search_keywords].join(" ");
-          if (label && matchesQueryFuzzy(hay, q) && !seen.has(label.toLowerCase())) {
-            seen.add(label.toLowerCase());
             suggestions.push(label);
+            if (suggestions.length >= 4) break;
           }
         }
 
-        if (!suggestions.length) {
+        /* Fill up to 3–4 related scientist choices so teachers always see related options */
+        if (suggestions.length < 3) {
+          for (const s of eligibleSci) {
+            if (suggestions.length >= 4) break;
+            const label = state.lang === "kn"
+              ? (s.name_kn || s.name_en || "")
+              : (s.name_en || s.name_kn || "");
+            if (label && !seen.has(label.toLowerCase())) {
+              seen.add(label.toLowerCase());
+              suggestions.push(label);
+            }
+          }
+        }
+
+        const finalList = suggestions.slice(0, 4);
+        if (!finalList.length) {
           bar.classList.add("hidden");
           bar.innerHTML = "";
           return;
         }
 
-        bar.innerHTML = suggestions.map(s => {
-          const cleanQuery = s.replace(/^🔬\s*/, "");
-          return `<button type="button" class="suggestion-chip" data-suggest-val="${esc(cleanQuery)}">${esc(s)}</button>`;
-        }).join("");
+        bar.innerHTML = finalList.map(name =>
+          `<button type="button" class="suggestion-chip" data-suggest-val="${esc(name)}">🔬 ${esc(name)}</button>`
+        ).join("");
         bar.classList.remove("hidden");
 
         bar.querySelectorAll("[data-suggest-val]").forEach(btn => {
@@ -2336,6 +2394,33 @@
       document.getElementById("chatInput").addEventListener("input", (e) => {
         renderTypeSuggestions(e.target.value);
       });
+
+      async function triggerBirthdayScientistsFromHome() {
+        switchTab("chat");
+        const labelText = state.lang === "kn" ? "ಈ ತಿಂಗಳ ವಿಜ್ಞಾನಿಗಳು" : "This Month's Scientists";
+        pushChat({ role: "user", type: "text", text: labelText, time: formatTime(new Date()) });
+
+        try {
+          const data = await fetchMasterContent(false);
+          const replyTime = formatTime(new Date());
+          const pick = getBirthMonthScientists(data.scientists || [], 2);
+          if (!pick.rows.length) {
+            pushChat({ role: "bot", type: "text", textKn: I18N.kn.noScientists, textEn: I18N.en.noScientists, time: replyTime });
+          } else {
+            pushChat({
+              role: "bot",
+              type: "scientist_rows",
+              rows: pick.rows,
+              isBirthdaySpotlight: pick.isBirthdayMatch,
+              showMoreHint: true,
+              time: replyTime
+            });
+          }
+        } catch (err) {
+          if (err && err.message === "UNAUTHORIZED") return;
+          pushChat({ role: "bot", type: "text", textKn: I18N.kn.backendError, textEn: I18N.en.backendError, time: formatTime(new Date()) });
+        }
+      }
 
       async function handleChatSend(rawText) {
         const text = String(rawText || "").trim();
@@ -2367,13 +2452,6 @@
             } else {
               pushChat({ role: "bot", type: "topic_rows", rows: visible, time: replyTime });
             }
-          } else if (cmd === "scientists" || cmd === "scientist" || cmd === "ವಿಜ್ಞಾನಿಗಳು" || cmd === "ವಿಜ್ಞಾನಿ") {
-            const visibleSci = (data.scientists || []).filter(s => matchesUserMedium(s.medium));
-            if (!visibleSci.length) {
-              pushChat({ role: "bot", type: "text", textKn: I18N.kn.noScientists, textEn: I18N.en.noScientists, time: replyTime });
-            } else {
-              pushChat({ role: "bot", type: "scientist_rows", rows: visibleSci, time: replyTime });
-            }
           } else {
             const matchedTopics = searchTopicRows(data.topics || [], text);
             const matchedScientists = searchScientistRows(data.scientists || [], text);
@@ -2387,7 +2465,7 @@
                 time: replyTime
               });
             } else if (matchedScientists.length > 0) {
-              pushChat({ role: "bot", type: "scientist_rows", rows: matchedScientists, time: replyTime });
+              pushChat({ role: "bot", type: "scientist_rows", rows: matchedScientists, isBirthdaySpotlight: false, time: replyTime });
             } else if (matchedTopics.length > 0) {
               pushChat({ role: "bot", type: "topic_rows", rows: matchedTopics, time: replyTime });
             } else {
@@ -2409,10 +2487,8 @@
         }
       }
 
-      /* Home Page Scientists Button -> Switch to Chat & Load Active Scientists */
       document.getElementById("homeExploreScientistsBtn").addEventListener("click", () => {
-        switchTab("chat");
-        handleChatSend(state.lang === "kn" ? "ವಿಜ್ಞಾನಿಗಳು" : "Scientists");
+        triggerBirthdayScientistsFromHome();
       });
 
       /* Clear Chat with Confirmation */

@@ -1940,6 +1940,28 @@
         }
       }
 
+      /* Convert Google Drive view/open URLs to /preview for clean in-app iframe rendering */
+      function normalizeViewerUrl(rawUrl) {
+        const url = String(rawUrl || "").trim();
+        if (!url) return "";
+
+        const fileMatch = url.match(/https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (fileMatch && fileMatch[1]) {
+          return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+        }
+
+        const openMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (url.includes("drive.google.com") && openMatch && openMatch[1]) {
+          return `https://drive.google.com/file/d/${openMatch[1]}/preview`;
+        }
+
+        if (url.toLowerCase().includes(".pdf") && !url.includes("#")) {
+          return `${url}#toolbar=0&navpanes=0&view=FitH`;
+        }
+
+        return url;
+      }
+
       /* Mobile-Friendly Viewer Layout + Rotate Button */
       function applyViewerZoomFit() {
         const stage = document.getElementById("viewerStage");
@@ -1966,10 +1988,7 @@
         const iframe = document.getElementById("viewerIframe");
         state.viewerRotated = false;
         document.getElementById("viewerModalTitle").textContent = title || "Activity Viewer";
-        const cleanUrl = url.toLowerCase().includes(".pdf") && !url.includes("#")
-          ? `${url}#toolbar=0&navpanes=0&view=FitH`
-          : url;
-        iframe.src = cleanUrl;
+        iframe.src = normalizeViewerUrl(url);
         modal.classList.remove("hidden");
         requestAnimationFrame(applyViewerZoomFit);
       }

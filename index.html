@@ -437,6 +437,54 @@
     .welcome-divider { width: 52px; height: 3px; background: rgba(255, 255, 255, 0.45); border-radius: 999px; margin: 0 auto 14px; }
     .welcome-wish-2line { font-size: 15px; font-weight: 600; line-height: 1.55; opacity: 0.98; max-width: 540px; margin: 0 auto; white-space: pre-line; }
 
+    /* Home Scientists Action Card */
+    .home-scientists-card {
+      background: #ffffff;
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .home-sci-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .home-sci-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .home-sci-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .home-sci-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
     .today-home-card {
       background: #ffffff;
       border: 1.5px solid var(--accent-border);
@@ -1083,7 +1131,7 @@
         </div>
       </div>
 
-      <!-- TAB 1: CHAT (#tabChat) -->
+      <!-- TAB 1: CHAT (#tabChat) — Clean 3 Quick Buttons -->
       <section id="tabChat" class="hidden" aria-label="Chat Assistant">
         <div class="chat-shell">
           <div class="chat-header">
@@ -1105,7 +1153,6 @@
           <div class="chat-quick-bar">
             <button type="button" class="quick-chip" data-quick-cmd="Today's Special" data-i18n="chipToday">Today's Special</button>
             <button type="button" class="quick-chip" data-quick-cmd="All Topics" data-i18n="chipAllTopics">All Topics</button>
-            <button type="button" class="quick-chip" data-quick-cmd="Scientists" data-i18n="chipScientists">🔬 ವಿಜ್ಞಾನಿಗಳು</button>
             <button type="button" id="openFeedbackBtn" class="quick-chip" data-i18n="chipFeedback">Feedback / ಸಲಹೆ</button>
           </div>
 
@@ -1140,6 +1187,20 @@
             ವಿಜ್ಞಾನವನ್ನು ನೋಡಿ, ಮಾಡಿ, ಅನುಭವಿಸಿ ಕಲಿಯೋಣ!
             ಪ್ರತಿ ಪ್ರಯೋಗವೂ ಮಕ್ಕಳಲ್ಲಿ ಹೊಸ ಕುತೂಹಲವನ್ನು ಬೆಳೆಸುತ್ತದೆ.
           </p>
+        </div>
+
+        <!-- Scientists & Discoveries Card on Home Page -->
+        <div class="home-scientists-card">
+          <div class="home-sci-left">
+            <div class="home-sci-icon" aria-hidden="true">🔬</div>
+            <div style="min-width:0;">
+              <div class="home-sci-title" data-i18n="homeSciTitle">ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು</div>
+              <div class="home-sci-sub" data-i18n="homeSciSub">ವಿಜ್ಞಾನಿಗಳ ಜೀವನ ಪರಿಚಯ, ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ ಮತ್ತು ಪ್ರಯೋಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.</div>
+            </div>
+          </div>
+          <button type="button" id="homeExploreScientistsBtn" class="btn-primary" style="padding:10px 15px;font-size:13.5px;white-space:nowrap;" data-i18n="homeSciBtn">
+            ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ
+          </button>
         </div>
 
         <div id="homeTodayCard" class="today-home-card hidden"></div>
@@ -1345,6 +1406,9 @@
           greetAfternoon: "ಶುಭ ಮಧ್ಯಾಹ್ನ ಶಿಕ್ಷಕರೇ!",
           greetEvening: "ಶುಭ ಸಂಜೆ ಶಿಕ್ಷಕರೇ!",
           greetNight: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ!",
+          homeSciTitle: "ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು",
+          homeSciSub: "ವಿಜ್ಞಾನಿಗಳ ಜೀವನ ಪರಿಚಯ, ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ ಮತ್ತು ಪ್ರಯೋಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
+          homeSciBtn: "ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ",
           navHome: "ಮುಖಪುಟ",
           navChat: "ಚಾಟ್",
           navProfile: "ಪ್ರೊಫೈಲ್",
@@ -1357,7 +1421,6 @@
           chatPlaceholder: "ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: heat, raman)...",
           chipToday: "ಇಂದಿನ ವಿಶೇಷ",
           chipAllTopics: "ಎಲ್ಲಾ ವಿಷಯಗಳು",
-          chipScientists: "🔬 ವಿಜ್ಞಾನಿಗಳು",
           chipFeedback: "Feedback / ಸಲಹೆ",
           chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ವಿಷಯದ ಪದ (ಉದಾ: heat) ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು/ಪ್ರಯೋಗ (ಉದಾ: Raman, Newton) ಟೈಪ್ ಮಾಡಿದರೆ ಪೂರ್ಣ ಮಾಹಿತಿ ಮತ್ತು ಚಟುವಟಿಕೆಗಳು ಬರುತ್ತವೆ.",
           todayHeading: "ಇಂದಿನ ವಿಶೇಷ • Today's Special",
@@ -1421,6 +1484,9 @@
           greetAfternoon: "Good Afternoon",
           greetEvening: "Good Evening",
           greetNight: "Welcome",
+          homeSciTitle: "Scientists & Discoveries",
+          homeSciSub: "Explore scientist biodata, interesting facts, and hands-on experiments.",
+          homeSciBtn: "Explore Scientists",
           navHome: "Home",
           navChat: "Chat",
           navProfile: "Profile",
@@ -1433,7 +1499,6 @@
           chatPlaceholder: "Type topic or scientist/experiment (e.g., heat, Raman, Newton)...",
           chipToday: "Today's Special",
           chipAllTopics: "All Topics",
-          chipScientists: "🔬 Scientists",
           chipFeedback: "Feedback / ಸಲಹೆ",
           chatWelcome: "Hello Teacher! Type a topic (e.g. heat) or a scientist/experiment name (e.g. Raman, Newton) to view biodata, interesting facts, and activities.",
           todayHeading: "Today's Special",
@@ -2343,6 +2408,12 @@
           sendBtn.disabled = false;
         }
       }
+
+      /* Home Page Scientists Button -> Switch to Chat & Load Active Scientists */
+      document.getElementById("homeExploreScientistsBtn").addEventListener("click", () => {
+        switchTab("chat");
+        handleChatSend(state.lang === "kn" ? "ವಿಜ್ಞಾನಿಗಳು" : "Scientists");
+      });
 
       /* Clear Chat with Confirmation */
       const clearChatModal = document.getElementById("clearChatModal");

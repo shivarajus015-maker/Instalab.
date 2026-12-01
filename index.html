@@ -1,2890 +1,5791 @@
-<!DOCTYPE html>
-<html lang="kn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>InstaLab • Practical Science Learning</title>
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
-  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <script src="./app-config.js"></script>
-  <style>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;kn&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover&quot; /&gt;
+
+  &lt;title&gt;InstaLab • Practical Science Learning&lt;/title&gt;
+
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#ffffff&quot; /&gt;
+
+  &lt;link rel=&quot;manifest&quot; href=&quot;./manifest.json&quot; /&gt;
+
+  &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;./assets/icon-192.png&quot; /&gt;
+
+  &lt;link rel=&quot;apple-touch-icon&quot; href=&quot;./assets/icon-192.png&quot; /&gt;
+
+  &lt;script src=&quot;./app-config.js&quot;&gt;&lt;/script&gt;
+
+  &lt;style&gt;
+
     :root {
+
       --bg-page: #ffffff;
+
       --surface: #ffffff;
+
       --surface-subtle: #f8fafb;
+
       --border: #e2e8f0;
+
       --text-primary: #111827;
+
       --text-secondary: #4b5563;
+
       --text-muted: #6b7280;
+
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+
       --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+
       --radius-md: 12px;
+
       --radius-lg: 18px;
+
       --radius-xl: 24px;
 
+
+
       /* 1. Teal (#078B82) */
+
       --accent: #078B82;
+
       --accent-hover: #06736b;
+
       --accent-soft: rgba(7, 139, 130, 0.10);
+
       --accent-border: rgba(7, 139, 130, 0.30);
+
       --welcome-grad: linear-gradient(135deg, #05665f 0%, #078B82 55%, #0ea59b 100%);
+
       --chat-in-bg: #f1f8f7;
+
     }
+
+
 
     body[data-theme="blue"] {
+
       --accent: #2878D0;
+
       --accent-hover: #1f63ad;
+
       --accent-soft: rgba(40, 120, 208, 0.10);
+
       --accent-border: rgba(40, 120, 208, 0.30);
+
       --welcome-grad: linear-gradient(135deg, #1b5494 0%, #2878D0 55%, #4692e5 100%);
+
       --chat-in-bg: #f1f6fc;
+
     }
+
+
 
     body[data-theme="purple"] {
+
       --accent: #8054C7;
+
       --accent-hover: #6941aa;
+
       --accent-soft: rgba(128, 84, 199, 0.10);
+
       --accent-border: rgba(128, 84, 199, 0.30);
+
       --welcome-grad: linear-gradient(135deg, #56348c 0%, #8054C7 55%, #9b74dc 100%);
+
       --chat-in-bg: #f5f2fb;
+
     }
+
+
 
     body[data-theme="orange"] {
+
       --accent: #F29A35;
+
       --accent-hover: #d88322;
+
       --accent-soft: rgba(242, 154, 53, 0.12);
+
       --accent-border: rgba(242, 154, 53, 0.35);
+
       --welcome-grad: linear-gradient(135deg, #b86b14 0%, #F29A35 55%, #f6b05c 100%);
+
       --chat-in-bg: #fdf7ef;
+
     }
+
+
 
     body[data-theme="pink"] {
+
       --accent: #E75A91;
+
       --accent-hover: #cc467a;
+
       --accent-soft: rgba(231, 90, 145, 0.10);
+
       --accent-border: rgba(231, 90, 145, 0.30);
+
       --welcome-grad: linear-gradient(135deg, #a83361 0%, #E75A91 55%, #f07da9 100%);
+
       --chat-in-bg: #fdf2f6;
+
     }
+
+
 
     body[data-theme="bw"] {
+
       --accent: #202124;
+
       --accent-hover: #000000;
+
       --accent-soft: rgba(32, 33, 36, 0.08);
+
       --accent-border: rgba(32, 33, 36, 0.35);
+
       --welcome-grad: linear-gradient(135deg, #111214 0%, #202124 60%, #3c4043 100%);
+
       --chat-in-bg: #f3f4f6;
+
     }
+
+
 
     * {
+
       box-sizing: border-box;
+
       margin: 0;
+
       padding: 0;
+
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif;
+
       -webkit-tap-highlight-color: transparent;
+
     }
+
+
 
     html, body {
+
       background: #ffffff !important;
+
       color: var(--text-primary);
+
       min-height: 100vh;
+
       width: 100%;
+
       max-width: 100%;
+
       overflow-x: clip;
+
       touch-action: pan-y;
+
       -webkit-text-size-adjust: 100%;
+
       zoom: 1;
+
     }
 
+
+
     #loginView,
+
     #appView,
+
     .bottom-nav,
+
     .modal-card {
+
       touch-action: pan-y;
+
     }
+
+
 
     .hidden { display: none !important; }
 
+
+
     #appView #installBanner,
+
     #appView .install-banner {
+
       display: none !important;
+
     }
+
+
 
     .theme-dots {
+
       display: inline-flex;
+
       align-items: center;
+
       gap: 8px;
+
       flex-wrap: wrap;
+
     }
+
+
 
     .theme-dot {
+
       width: 22px;
+
       height: 22px;
+
       border-radius: 50%;
+
       border: 2px solid #ffffff;
+
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+
       cursor: pointer;
+
       transition: transform 0.18s ease, box-shadow 0.18s ease;
+
     }
+
+
 
     .theme-dot:hover { transform: scale(1.1); }
+
     .theme-dot.active {
+
       transform: scale(1.12);
+
       box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+
     }
+
+
 
     .lang-switch {
+
       display: inline-flex;
+
       background: var(--surface-subtle);
+
       border: 1px solid var(--border);
+
       border-radius: 999px;
+
       padding: 3px;
+
     }
+
+
 
     .lang-switch button {
+
       background: transparent;
+
       border: none;
+
       color: var(--text-secondary);
+
       padding: 5px 12px;
+
       border-radius: 999px;
+
       font-size: 12.5px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
+
 
     .lang-switch button.active {
+
       background: var(--accent);
+
       color: #ffffff;
+
     }
+
+
 
     .btn-primary {
+
       background: var(--accent);
+
       color: #ffffff;
+
       border: none;
+
       border-radius: var(--radius-md);
+
       padding: 12px 18px;
+
       font-size: 14.5px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       display: inline-flex;
+
       align-items: center;
+
       justify-content: center;
+
       gap: 8px;
+
     }
+
+
 
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
     .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
+
+
     .btn-secondary {
+
       background: #ffffff;
+
       color: var(--text-primary);
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-md);
+
       padding: 11px 16px;
+
       font-size: 14px;
+
       font-weight: 600;
+
       cursor: pointer;
+
     }
+
+
 
     .btn-danger-outline {
+
       background: #ffffff;
+
       color: #dc2626;
+
       border: 1px solid #fecaca;
+
       border-radius: var(--radius-md);
+
       padding: 12px 16px;
+
       font-size: 14px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       width: 100%;
+
     }
+
+
 
     .form-group { margin-bottom: 14px; }
+
     .form-group label {
+
       display: block;
+
       font-size: 13px;
+
       font-weight: 600;
+
       color: var(--text-secondary);
+
       margin-bottom: 6px;
+
     }
+
+
 
     .form-control {
+
       width: 100%;
+
       background: #ffffff;
+
       border: 1.5px solid var(--border);
+
       color: var(--text-primary);
+
       border-radius: var(--radius-md);
+
       padding: 12px 14px;
+
       font-size: 15px;
+
       outline: none;
+
     }
+
+
 
     .form-control:focus {
+
       border-color: var(--accent);
+
       box-shadow: 0 0 0 3px var(--accent-soft);
+
     }
+
+
 
     .form-control:disabled,
+
     .form-control[readonly] {
+
       background: var(--surface-subtle);
+
       color: var(--text-muted);
+
     }
+
+
 
     /* Login */
+
     #loginView {
+
       min-height: 100vh;
+
       background: #ffffff;
+
       display: flex;
+
       flex-direction: column;
+
       align-items: center;
+
       justify-content: space-between;
+
       padding: 18px 16px 28px;
+
     }
+
+
 
     .login-topbar {
+
       width: 100%;
+
       max-width: 460px;
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 10px;
+
     }
+
+
 
     .login-center {
+
       width: 100%;
+
       max-width: 440px;
+
       margin: auto 0;
+
       padding: 18px 0;
+
     }
+
+
 
     .brand-block { text-align: center; margin-bottom: 18px; }
+
     .brand-logo-wrap {
+
       width: 170px;
+
       height: 82px;
+
       margin: 0 auto 10px;
+
       border-radius: 14px;
+
       background: #ffffff;
+
       border: 1px solid var(--border);
+
       box-shadow: var(--shadow-sm);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       padding: 8px 12px;
+
     }
+
     .brand-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
     .brand-tagline { font-size: 15.5px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
     .brand-intro { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
+
+
     .install-banner {
+
       background: var(--accent-soft);
+
       border: 1px solid var(--accent-border);
+
       border-radius: var(--radius-lg);
+
       padding: 12px 14px;
+
       margin-bottom: 16px;
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 12px;
+
     }
+
+
 
     .login-card {
+
       background: #ffffff;
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-xl);
+
       padding: 24px 20px;
+
       box-shadow: var(--shadow-md);
+
     }
+
+
 
     .alert-box {
+
       margin-top: 12px;
+
       padding: 10px 12px;
+
       border-radius: 10px;
+
       font-size: 13px;
+
       line-height: 1.4;
+
     }
+
     .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+
     .alert-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
 
+
+
     /* App Shell */
+
     #appView {
+
       min-height: 100vh;
+
       width: 100%;
+
       max-width: 100%;
+
       background: #ffffff;
+
       padding-bottom: 84px;
+
     }
+
+
 
     .app-container {
+
       width: 100%;
+
       max-width: 720px;
+
       margin: 0 auto;
+
       padding: 14px 16px;
+
     }
+
+
 
     .app-header {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 10px;
+
       padding-bottom: 12px;
+
       border-bottom: 1px solid var(--border);
+
     }
+
+
 
     .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+
     .header-logo {
+
       width: 96px;
+
       height: 44px;
+
       border-radius: 12px;
+
       border: 1px solid var(--border);
+
       padding: 4px 8px;
+
       object-fit: contain;
+
       background: #ffffff;
+
       flex-shrink: 0;
+
     }
+
+
 
     body[data-theme="bw"] .brand-logo-wrap,
+
     body[data-theme="bw"] .header-logo {
+
       background: #111214;
+
       border-color: #202124;
+
       border-radius: 12px;
+
     }
+
+
 
     .header-school {
+
       font-size: 14px;
+
       font-weight: 800;
+
       color: var(--text-primary);
+
       white-space: nowrap;
+
       overflow: hidden;
+
       text-overflow: ellipsis;
+
       max-width: 240px;
+
     }
+
     .header-tagline-sub {
+
       font-size: 11.5px;
+
       font-weight: 600;
+
       color: var(--accent);
+
       white-space: nowrap;
+
       overflow: hidden;
+
       text-overflow: ellipsis;
+
       max-width: 240px;
+
     }
+
+
 
     .header-controls {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 10px;
+
       padding: 12px 0;
+
       flex-wrap: wrap;
+
     }
+
+
 
     /* Home */
+
     #tabHome {
+
       padding: 8px 0 16px;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 16px;
+
     }
+
+
 
     .welcome-card {
+
       width: 100%;
+
       background: var(--welcome-grad);
+
       color: #ffffff;
+
       border-radius: var(--radius-xl);
+
       padding: 26px 22px;
+
       text-align: center;
+
       box-shadow: var(--shadow-md);
+
     }
+
+
 
     .welcome-badge {
+
       display: inline-block;
+
       background: rgba(255, 255, 255, 0.18);
+
       border: 1px solid rgba(255, 255, 255, 0.28);
+
       padding: 4px 14px;
+
       border-radius: 999px;
+
       font-size: 12px;
+
       font-weight: 700;
+
       margin-bottom: 12px;
+
     }
+
+
 
     .welcome-photo-wrap {
+
       width: 72px;
+
       height: 72px;
+
       border-radius: 50%;
+
       margin: 0 auto 10px;
+
       border: 3px solid rgba(255, 255, 255, 0.88);
+
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+
       background: rgba(255, 255, 255, 0.20);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       overflow: hidden;
+
       font-size: 26px;
+
       font-weight: 800;
+
       color: #ffffff;
+
     }
+
+
 
     .welcome-photo-wrap img {
+
       width: 100%;
+
       height: 100%;
+
       object-fit: cover;
+
       border-radius: 50%;
+
       display: block;
+
     }
+
+
 
     .welcome-greeting { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+
     .welcome-school-line { font-size: 14px; font-weight: 600; opacity: 0.94; margin-bottom: 14px; }
+
     .welcome-divider { width: 52px; height: 3px; background: rgba(255, 255, 255, 0.45); border-radius: 999px; margin: 0 auto 14px; }
+
     .welcome-wish-2line { font-size: 15px; font-weight: 600; line-height: 1.55; opacity: 0.98; max-width: 540px; margin: 0 auto; white-space: pre-line; }
 
+
+
     /* Home Scientists Action Card */
+
     .home-scientists-card {
+
       background: #ffffff;
+
       border: 1.5px solid var(--accent-border);
+
       border-radius: var(--radius-xl);
+
       padding: 16px 18px;
+
       box-shadow: var(--shadow-sm);
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       gap: 14px;
+
       flex-wrap: wrap;
+
     }
+
+
 
     .home-sci-left {
+
       display: flex;
+
       align-items: center;
+
       gap: 12px;
+
       min-width: 0;
+
       flex: 1;
+
     }
+
+
 
     .home-sci-icon {
+
       width: 48px;
+
       height: 48px;
+
       border-radius: 14px;
+
       background: var(--accent-soft);
+
       border: 1px solid var(--accent-border);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       font-size: 24px;
+
       flex-shrink: 0;
+
     }
+
+
 
     .home-sci-title {
+
       font-size: 15.5px;
+
       font-weight: 800;
+
       color: var(--text-primary);
+
       margin-bottom: 3px;
+
     }
+
+
 
     .home-sci-sub {
+
       font-size: 12.5px;
+
       color: var(--text-secondary);
+
       line-height: 1.4;
+
     }
+
+
 
     .today-home-card {
+
       background: #ffffff;
+
       border: 1.5px solid var(--accent-border);
+
       border-radius: var(--radius-xl);
+
       padding: 18px;
+
       box-shadow: var(--shadow-sm);
+
     }
+
+
 
     .today-home-title {
+
       font-size: 16.5px;
+
       font-weight: 800;
+
       color: var(--accent);
+
       margin-bottom: 6px;
+
     }
+
+
 
     .today-home-wish {
+
       font-size: 13.5px;
+
       color: var(--text-secondary);
+
       line-height: 1.55;
+
       margin-bottom: 12px;
+
     }
+
+
 
     .resource-btn-row {
+
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 8px;
+
       margin-top: 8px;
+
     }
+
+
 
     .res-btn {
+
       display: inline-flex;
+
       align-items: center;
+
       gap: 6px;
+
       border-radius: 10px;
+
       padding: 8px 13px;
+
       font-size: 12.5px;
+
       font-weight: 700;
+
       text-decoration: none;
+
       border: none;
+
       cursor: pointer;
+
     }
+
+
 
     .res-btn.see { background: var(--accent); color: #ffffff; }
+
     .res-btn.explore { background: #0f172a; color: #ffffff; }
+
     .res-btn.feedback-btn {
+
       background: var(--accent-soft);
+
       color: var(--accent);
+
       border: 1px solid var(--accent-border);
+
     }
+
     .res-btn.download { background: #111827; color: #ffffff; }
+
     .res-btn.locked {
+
       background: #f3f4f6;
+
       color: #9ca3af;
+
       border: 1px solid #e5e7eb;
+
       cursor: not-allowed;
+
     }
+
+
 
     /* Chat Tab */
+
     .chat-shell {
+
       background: #ffffff;
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-xl);
+
       box-shadow: var(--shadow-sm);
+
       display: flex;
+
       flex-direction: column;
+
       height: calc(100vh - 205px);
+
       min-height: 450px;
+
       overflow: hidden;
+
     }
+
+
 
     .chat-header {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       padding: 12px 16px;
+
       background: #ffffff;
+
       border-bottom: 1px solid var(--border);
+
       gap: 8px;
+
     }
+
+
 
     .chat-assistant-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
     .chat-avatar {
+
       width: 44px;
+
       height: 44px;
+
       border-radius: 50%;
+
       background: #ffffff;
+
       border: 1.5px solid var(--accent-border);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       overflow: hidden;
+
       flex-shrink: 0;
+
       padding: 0;
+
     }
+
     .chat-avatar img {
+
       width: 100%;
+
       height: 100%;
+
       object-fit: cover;
+
       border-radius: 50%;
+
       display: block;
+
     }
+
     .chat-name { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
     .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; }
+
     .chat-subtitle { font-size: 12px; color: var(--text-muted); }
 
+
+
     .clear-chat-btn {
+
       background: #ffffff;
+
       color: #dc2626;
+
       border: 1px solid #fecaca;
+
       border-radius: 999px;
+
       padding: 6px 12px;
+
       font-size: 12px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       white-space: nowrap;
+
       flex-shrink: 0;
+
     }
+
     .clear-chat-btn:hover { background: #fef2f2; }
 
+
+
     .chat-quick-bar {
+
       display: flex;
+
       gap: 8px;
+
       padding: 8px 14px;
+
       background: var(--surface-subtle);
+
       border-bottom: 1px solid var(--border);
+
       overflow-x: auto;
+
     }
 
+
+
     .quick-chip {
+
       background: #ffffff;
+
       border: 1px solid var(--accent-border);
+
       color: var(--accent);
+
       border-radius: 999px;
+
       padding: 5px 12px;
+
       font-size: 12px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       white-space: nowrap;
+
     }
+
+
 
     .quick-chip:hover { background: var(--accent); color: #ffffff; }
 
+
+
     .chat-messages {
+
       flex: 1;
+
       overflow-y: auto;
+
       padding: 14px;
+
       display: flex;
+
       flex-direction: column;
+
       gap: 12px;
+
       background: #ffffff;
+
     }
+
+
 
     .msg-row { display: flex; flex-direction: column; max-width: 92%; }
+
     .msg-row.user { align-self: flex-end; }
+
     .msg-row.bot { align-self: flex-start; }
 
+
+
     .msg-bubble {
+
       padding: 12px 14px;
+
       border-radius: 16px;
+
       font-size: 14px;
+
       line-height: 1.5;
+
       word-break: break-word;
+
     }
+
+
 
     .msg-row.user .msg-bubble {
+
       background: var(--accent);
+
       color: #ffffff;
+
       border-bottom-right-radius: 4px;
+
     }
+
+
 
     .msg-row.bot .msg-bubble {
+
       background: var(--chat-in-bg);
+
       color: var(--text-primary);
+
       border: 1px solid var(--border);
+
       border-bottom-left-radius: 4px;
+
     }
+
+
 
     .msg-time {
+
       font-size: 11px;
+
       color: var(--text-muted);
+
       margin-top: 4px;
+
       padding: 0 4px;
+
     }
+
     .msg-row.user .msg-time { text-align: right; }
 
+
+
     .row-result-card {
+
       margin-top: 10px;
+
       background: #ffffff;
+
       border: 1px solid var(--border);
+
       border-left: 4px solid var(--accent);
+
       border-radius: 13px;
+
       padding: 12px;
+
     }
+
+
 
     .row-result-title { font-size: 14.5px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+
     .row-result-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
 
+
+
     .sci-section-block {
+
       font-size: 12.8px;
+
       color: var(--text-secondary);
+
       line-height: 1.5;
+
       margin-top: 6px;
+
     }
+
+
 
     .sci-fact-box {
+
       margin-top: 8px;
+
       background: var(--accent-soft);
+
       border: 1px solid var(--accent-border);
+
       border-radius: 10px;
+
       padding: 8px 10px;
+
       font-size: 12.5px;
+
       color: var(--text-primary);
+
       line-height: 1.45;
+
     }
+
+
 
     .sci-exp-title {
+
       margin-top: 8px;
+
       font-size: 12.8px;
+
       font-weight: 700;
+
       color: var(--accent);
+
     }
+
+
 
     .type-suggestions-bar {
+
       display: flex;
+
       align-items: center;
+
       gap: 6px;
+
       padding: 7px 12px;
+
       background: var(--surface-subtle);
+
       border-top: 1px solid var(--border);
+
       overflow-x: auto;
+
     }
+
+
 
     .suggestion-chip {
+
       background: #ffffff;
+
       color: var(--text-primary);
+
       border: 1px solid var(--accent-border);
+
       border-radius: 999px;
+
       padding: 4px 11px;
+
       font-size: 12px;
+
       font-weight: 600;
+
       cursor: pointer;
+
       white-space: nowrap;
+
     }
+
     .suggestion-chip:hover {
+
       background: var(--accent-soft);
+
       color: var(--accent);
+
     }
+
+
 
     .chat-composer {
+
       display: flex;
+
       align-items: center;
+
       gap: 8px;
+
       padding: 10px 12px;
+
       background: #ffffff;
+
       border-top: 1px solid var(--border);
+
     }
+
+
 
     .chat-composer input {
+
       flex: 1;
+
       background: var(--surface-subtle);
+
       border: 1.5px solid var(--border);
+
       border-radius: 999px;
+
       padding: 11px 16px;
+
       font-size: 14.5px;
+
       color: var(--text-primary);
+
       outline: none;
+
     }
+
+
 
     .chat-composer input:focus { background: #ffffff; border-color: var(--accent); }
+
     .chat-send-btn { width: 44px; height: 44px; border-radius: 50%; padding: 0; flex-shrink: 0; }
 
+
+
     /* Feedback Form inside Modal */
+
     .fb-q-item {
+
       margin-bottom: 14px;
+
       padding-bottom: 12px;
+
       border-bottom: 1px solid var(--border);
+
     }
+
     .fb-q-item:last-of-type { border-bottom: none; margin-bottom: 6px; }
+
     .fb-q-label {
+
       display: block;
+
       font-size: 13.5px;
+
       font-weight: 700;
+
       color: var(--text-primary);
+
       margin-bottom: 8px;
+
       line-height: 1.4;
+
     }
+
     .fb-rating-row {
+
       display: flex;
+
       gap: 6px;
+
       flex-wrap: wrap;
+
     }
+
     .fb-choice-pill {
+
       border: 1.5px solid var(--border);
+
       background: #ffffff;
+
       color: var(--text-secondary);
+
       border-radius: 9px;
+
       padding: 6px 11px;
+
       font-size: 12.5px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
     .fb-choice-pill.active {
+
       border-color: var(--accent);
+
       background: var(--accent-soft);
+
       color: var(--accent);
+
     }
+
+
 
     /* Profile Tab */
+
     .profile-card {
+
       background: #ffffff;
+
       border: 1px solid var(--border);
+
       border-radius: var(--radius-xl);
+
       padding: 24px 20px;
+
       box-shadow: var(--shadow-sm);
+
     }
+
+
 
     .profile-header {
+
       display: flex;
+
       align-items: center;
+
       gap: 14px;
+
       padding-bottom: 18px;
+
       margin-bottom: 18px;
+
       border-bottom: 1px solid var(--border);
+
     }
+
+
 
     .profile-avatar-wrap {
+
       position: relative;
+
       width: 68px;
+
       height: 68px;
+
       flex-shrink: 0;
+
     }
+
+
 
     .profile-avatar {
+
       width: 68px;
+
       height: 68px;
+
       border-radius: 50%;
+
       background: var(--accent-soft);
+
       color: var(--accent);
+
       border: 2px solid var(--accent-border);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       overflow: hidden;
+
       cursor: pointer;
+
     }
+
+
 
     .profile-avatar img {
+
       width: 100%;
+
       height: 100%;
+
       object-fit: cover;
+
       border-radius: 50%;
+
       display: block;
+
     }
+
+
 
     .profile-photo-badge {
+
       position: absolute;
+
       bottom: -2px;
+
       right: -2px;
+
       width: 24px;
+
       height: 24px;
+
       border-radius: 50%;
+
       background: var(--accent);
+
       color: #ffffff;
+
       border: 2px solid #ffffff;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       cursor: pointer;
+
       box-shadow: var(--shadow-sm);
+
     }
+
+
 
     .photo-btn-row {
+
       display: flex;
+
       align-items: center;
+
       gap: 8px;
+
       margin-top: 6px;
+
       flex-wrap: wrap;
+
     }
+
+
 
     .photo-mini-btn {
+
       background: var(--surface-subtle);
+
       color: var(--text-primary);
+
       border: 1px solid var(--border);
+
       border-radius: 8px;
+
       padding: 4px 10px;
+
       font-size: 11.5px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
+
 
     .photo-mini-btn.danger {
+
       color: #dc2626;
+
       border-color: #fecaca;
+
       background: #fef2f2;
+
     }
+
+
 
     .profile-actions { display: flex; gap: 10px; margin-top: 16px; margin-bottom: 14px; }
+
     .profile-actions > button { flex: 1; }
 
+
+
     /* Bottom Nav */
+
     .bottom-nav {
+
       position: fixed;
+
       bottom: 0;
+
       left: 0;
+
       right: 0;
+
       background: #ffffff;
+
       border-top: 1px solid var(--border);
+
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04);
+
       z-index: 100;
+
       padding-bottom: env(safe-area-inset-bottom, 0px);
+
     }
+
+
 
     .bottom-nav-inner {
+
       max-width: 720px;
+
       margin: 0 auto;
+
       display: grid;
+
       grid-template-columns: repeat(3, 1fr);
+
       padding: 6px 10px;
+
       gap: 6px;
+
     }
+
+
 
     .nav-item {
+
       background: transparent;
+
       border: none;
+
       border-radius: 14px;
+
       padding: 8px 4px;
+
       display: flex;
+
       flex-direction: column;
+
       align-items: center;
+
       justify-content: center;
+
       gap: 4px;
+
       color: var(--text-muted);
+
       font-size: 12px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
+
 
     .nav-item svg {
+
       width: 22px;
+
       height: 22px;
+
       stroke: currentColor;
+
       fill: none;
+
       stroke-width: 2;
+
       stroke-linecap: round;
+
       stroke-linejoin: round;
+
     }
 
+
+
     .nav-photo-thumb {
+
       width: 24px;
+
       height: 24px;
+
       border-radius: 50%;
+
       object-fit: cover;
+
       border: 1.5px solid currentColor;
+
       display: block;
+
     }
+
+
 
     .nav-item.active { background: var(--accent-soft); color: var(--accent); }
 
+
+
     /* Modals */
+
     .modal-backdrop {
+
       position: fixed;
+
       inset: 0;
+
       background: rgba(15, 23, 42, 0.72);
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       padding: 8px;
+
       z-index: 250;
+
     }
+
+
 
     .viewer-card {
+
       background: #ffffff;
+
       border-radius: var(--radius-lg);
+
       width: 96vw;
+
       max-width: 1180px;
+
       height: 92vh;
+
       display: flex;
+
       flex-direction: column;
+
       overflow: hidden;
+
       box-shadow: var(--shadow-md);
+
       border: 1px solid var(--border);
+
       user-select: none;
+
     }
+
+
 
     .viewer-bar {
+
       display: flex;
+
       align-items: center;
+
       justify-content: space-between;
+
       padding: 9px 14px;
+
       background: #ffffff;
+
       border-bottom: 1px solid var(--border);
+
       gap: 8px;
+
       flex-shrink: 0;
+
     }
+
+
 
     .viewer-controls {
+
       display: inline-flex;
+
       align-items: center;
+
       gap: 6px;
+
       flex-shrink: 0;
+
     }
+
+
 
     .viewer-stage {
+
       flex: 1;
+
       width: 100%;
+
       height: 100%;
+
       overflow: hidden;
+
       position: relative;
+
       background: #f8fafc;
+
       display: flex;
+
       align-items: center;
+
       justify-content: center;
+
       touch-action: manipulation;
+
     }
+
+
 
     .viewer-frame {
+
       width: 100%;
+
       height: 100%;
+
       border: none;
+
       background: #ffffff;
+
       transform-origin: center center;
+
       transition: transform 0.22s ease, width 0.22s ease, height 0.22s ease;
+
       touch-action: auto;
+
     }
+
+
 
     @media (max-width: 639px) {
+
       .viewer-card {
+
         width: 100vw;
+
         height: 100vh;
+
         max-width: none;
+
         border-radius: 0;
+
       }
+
       .viewer-bar {
+
         padding: 8px 10px;
+
         gap: 6px;
+
       }
+
       .viewer-controls {
+
         gap: 4px;
+
       }
+
       .viewer-controls .btn-secondary {
+
         padding: 5px 8px;
+
         font-size: 11.5px;
+
       }
+
     }
+
+
 
     .modal-card {
+
       background: #ffffff;
+
       border-radius: var(--radius-lg);
+
       max-width: 440px;
+
       width: 100%;
+
       max-height: 88vh;
+
       overflow-y: auto;
+
       padding: 22px 20px;
+
       box-shadow: var(--shadow-md);
+
       border: 1px solid var(--border);
+
     }
 
-    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
-    .modal-actions button { flex: 1; }
-  </style>
-</head>
-<body>
 
-  <!-- ==================== 1. LOGIN VIEW (#loginView) ==================== -->
-  <main id="loginView">
-    <div class="login-topbar">
-      <div class="theme-dots" role="group" aria-label="Theme Colour Selector">
-        <button type="button" class="theme-dot active" data-theme-choice="teal" style="background:#078B82;" aria-label="Teal"></button>
-        <button type="button" class="theme-dot" data-theme-choice="blue" style="background:#2878D0;" aria-label="Blue"></button>
-        <button type="button" class="theme-dot" data-theme-choice="purple" style="background:#8054C7;" aria-label="Purple"></button>
-        <button type="button" class="theme-dot" data-theme-choice="orange" style="background:#F29A35;" aria-label="Orange"></button>
-        <button type="button" class="theme-dot" data-theme-choice="pink" style="background:#E75A91;" aria-label="Pink"></button>
-        <button type="button" class="theme-dot" data-theme-choice="bw" style="background:#202124;" aria-label="Black and White"></button>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language Selector">
-        <button type="button" data-lang-choice="kn" class="active">ಕನ್ನಡ</button>
-        <button type="button" data-lang-choice="en">EN</button>
-      </div>
-    </div>
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+
+    .modal-actions button { flex: 1; }
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+
+
+  &lt;!-- ==================== 1. LOGIN VIEW (#loginView) ==================== --&gt;
+
+  &lt;main id=&quot;loginView&quot;&gt;
+
+    &lt;div class=&quot;login-topbar&quot;&gt;
+
+      &lt;div class=&quot;theme-dots&quot; role=&quot;group&quot; aria-label=&quot;Theme Colour Selector&quot;&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot active&quot; data-theme-choice=&quot;teal&quot; style=&quot;background:#078B82;&quot; aria-label=&quot;Teal&quot;&gt;&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot&quot; data-theme-choice=&quot;blue&quot; style=&quot;background:#2878D0;&quot; aria-label=&quot;Blue&quot;&gt;&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot&quot; data-theme-choice=&quot;purple&quot; style=&quot;background:#8054C7;&quot; aria-label=&quot;Purple&quot;&gt;&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot&quot; data-theme-choice=&quot;orange&quot; style=&quot;background:#F29A35;&quot; aria-label=&quot;Orange&quot;&gt;&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot&quot; data-theme-choice=&quot;pink&quot; style=&quot;background:#E75A91;&quot; aria-label=&quot;Pink&quot;&gt;&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;theme-dot&quot; data-theme-choice=&quot;bw&quot; style=&quot;background:#202124;&quot; aria-label=&quot;Black and White&quot;&gt;&lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;lang-switch&quot; role=&quot;group&quot; aria-label=&quot;Language Selector&quot;&gt;
+
+        &lt;button type=&quot;button&quot; data-lang-choice=&quot;kn&quot; class=&quot;active&quot;&gt;ಕನ್ನಡ&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; data-lang-choice=&quot;en&quot;&gt;EN&lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+
 
     <div class="login-center">
+
       <div class="brand-block">
+
         <div class="brand-logo-wrap">
+
           <img id="loginBrandLogo" src="./assets/logo-kn.png" alt="InstaLab Logo" onerror="this.src='./assets/icon-192.png'" />
+
         </div>
+
         <p class="brand-tagline" data-i18n="tagline">ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ</p>
+
         <p class="brand-intro" data-i18n="intro">ಅನ್ವೇಷಿಸಿ • ಪ್ರಯೋಗಿಸಿ • ಅನುಭವಿಸಿ • ಕಲಿಯಿರಿ</p>
+
       </div>
+
+
 
       <div id="installBanner" class="install-banner hidden" role="region" aria-label="Install InstaLab">
+
         <div style="font-size:12.5px;line-height:1.4;" id="installBannerMsg"></div>
+
         <button type="button" id="installAppBtn" class="btn-primary" style="padding:8px 14px;font-size:12.5px;white-space:nowrap;"></button>
+
       </div>
+
+
 
       <section class="login-card">
+
         <h2 style="font-size:19px;font-weight:800;margin-bottom:4px;" data-i18n="loginTitle">ಶಿಕ್ಷಕರ ಪ್ರವೇಶ</h2>
+
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;" data-i18n="loginSub">ನೋಂದಾಯಿತ Email ID ಮೂಲಕ ಪ್ರವೇಶಿಸಿ</p>
 
+
+
         <form id="loginForm" novalidate>
+
           <div class="form-group">
+
             <label for="loginEmail" data-i18n="labelEmail">Email ID</label>
+
             <input id="loginEmail" class="form-control" type="email" autocomplete="email" required />
+
           </div>
+
+
 
           <button type="submit" id="loginSubmitBtn" class="btn-primary" style="width:100%;" data-i18n="btnUnlock">
+
             Unlock / ಪ್ರವೇಶಿಸಿ
+
           </button>
 
+
+
           <div id="loginFeedback" class="alert-box alert-error hidden" role="alert"></div>
+
         </form>
+
       </section>
+
     </div>
 
-    <footer style="font-size:12px;color:var(--text-muted);text-align:center;">
-      Simple for Teachers. Powerful for Science Learning.
-    </footer>
-  </main>
 
-  <!-- ==================== 2. APPLICATION DASHBOARD (#appView) ==================== -->
-  <div id="appView" class="hidden">
-    <div class="app-container">
-      <header class="app-header">
-        <div class="header-brand">
-          <img id="dashBrandLogo" class="header-logo" src="./assets/logo-kn.png" alt="InstaLab" onerror="this.src='./assets/icon-192.png'" />
-          <div style="min-width:0;">
-            <div class="header-school" id="headerSchoolName">School Name</div>
-            <div class="header-tagline-sub" data-i18n="tagline">ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ</div>
-          </div>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language Selector">
-          <button type="button" data-lang-choice="kn" class="active">ಕನ್ನಡ</button>
-          <button type="button" data-lang-choice="en">EN</button>
-        </div>
-      </header>
+
+    <footer style="font-size:12px;color:var(--text-muted);text-align:center;">
+
+      Simple for Teachers. Powerful for Science Learning.
+
+    </footer>
+
+  &lt;/main&gt;
+
+
+
+  &lt;!-- ==================== 2. APPLICATION DASHBOARD (#appView) ==================== --&gt;
+
+  &lt;div id=&quot;appView&quot; class=&quot;hidden&quot;&gt;
+
+    &lt;div class=&quot;app-container&quot;&gt;
+
+      &lt;header class=&quot;app-header&quot;&gt;
+
+        &lt;div class=&quot;header-brand&quot;&gt;
+
+          &lt;img id=&quot;dashBrandLogo&quot; class=&quot;header-logo&quot; src=&quot;./assets/logo-kn.png&quot; alt=&quot;InstaLab&quot; onerror=&quot;this.src=&#39;./assets/icon-192.png&#39;&quot; /&gt;
+
+          &lt;div style=&quot;min-width:0;&quot;&gt;
+
+            &lt;div class=&quot;header-school&quot; id=&quot;headerSchoolName&quot;&gt;School Name&lt;/div&gt;
+
+            &lt;div class=&quot;header-tagline-sub&quot; data-i18n=&quot;tagline&quot;&gt;ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ&lt;/div&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;lang-switch&quot; role=&quot;group&quot; aria-label=&quot;Language Selector&quot;&gt;
+
+          &lt;button type=&quot;button&quot; data-lang-choice=&quot;kn&quot; class=&quot;active&quot;&gt;ಕನ್ನಡ&lt;/button&gt;
+
+          &lt;button type=&quot;button&quot; data-lang-choice=&quot;en&quot;&gt;EN&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/header&gt;
+
+
 
       <div class="header-controls">
+
         <div class="theme-dots" role="group" aria-label="Theme Colour Selector">
+
           <button type="button" class="theme-dot active" data-theme-choice="teal" style="background:#078B82;" aria-label="Teal"></button>
+
           <button type="button" class="theme-dot" data-theme-choice="blue" style="background:#2878D0;" aria-label="Blue"></button>
+
           <button type="button" class="theme-dot" data-theme-choice="purple" style="background:#8054C7;" aria-label="Purple"></button>
+
           <button type="button" class="theme-dot" data-theme-choice="orange" style="background:#F29A35;" aria-label="Orange"></button>
+
           <button type="button" class="theme-dot" data-theme-choice="pink" style="background:#E75A91;" aria-label="Pink"></button>
+
           <button type="button" class="theme-dot" data-theme-choice="bw" style="background:#202124;" aria-label="Black and White"></button>
+
         </div>
+
       </div>
 
+
+
       <!-- TAB 1: CHAT (#tabChat) — Clean 3 Quick Buttons -->
+
       <section id="tabChat" class="hidden" aria-label="Chat Assistant">
+
         <div class="chat-shell">
+
           <div class="chat-header">
+
             <div class="chat-assistant-meta">
+
               <div class="chat-avatar">
+
                 <img src="./assets/icon-192.png" alt="InstaLab Assistant" />
+
               </div>
+
               <div style="min-width:0;">
+
                 <div class="chat-name">
+
                   <span>Science Assistant</span>
+
                   <span class="online-dot"></span>
+
                 </div>
+
                 <div class="chat-subtitle" data-i18n="assistantSub">Your Science Learning Assistant</div>
+
               </div>
+
             </div>
+
             <button type="button" id="clearChatBtn" class="clear-chat-btn" data-i18n="btnClearChat">Clear</button>
+
           </div>
 
+
+
           <div class="chat-quick-bar">
+
             <button type="button" class="quick-chip" data-quick-cmd="Today's Special" data-i18n="chipToday">Today's Special</button>
+
             <button type="button" class="quick-chip" data-quick-cmd="All Topics" data-i18n="chipAllTopics">All Topics</button>
+
             <button type="button" id="openFeedbackBtn" class="quick-chip" data-i18n="chipFeedback">Feedback / ಸಲಹೆ</button>
+
           </div>
+
+
 
           <div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div>
 
+
+
           <div id="typeSuggestionsBar" class="type-suggestions-bar hidden" aria-label="Scientist & Topic Suggestions"></div>
 
+
+
           <form id="chatForm" class="chat-composer">
+
             <input id="chatInput" type="text" autocomplete="off" required />
+
             <button type="submit" id="chatSendBtn" class="btn-primary chat-send-btn" aria-label="Send">
+
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
                 <line x1="22" y1="2" x2="11" y2="13"></line>
+
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+
               </svg>
+
             </button>
+
           </form>
+
         </div>
+
       </section>
+
+
 
       <!-- TAB 2: HOME (#tabHome - Middle Tab, Opens First) -->
+
       <section id="tabHome" aria-label="Home">
+
         <div class="welcome-card">
+
           <div class="welcome-badge" data-i18n="tagline">ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ</div>
+
           <div id="homeWelcomePhotoBox" class="welcome-photo-wrap" aria-hidden="true">
+
             <img id="homeWelcomePhotoImg" class="hidden" alt="Teacher Photo" />
+
             <span id="homeWelcomeInitial">S</span>
+
           </div>
+
           <h2 class="welcome-greeting" id="dynamicGreeting">ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ!</h2>
+
           <p class="welcome-school-line" id="welcomeSchoolLine"></p>
+
           <div class="welcome-divider"></div>
+
           <p class="welcome-wish-2line" id="welcome2LineWish">
+
             ವಿಜ್ಞಾನವನ್ನು ನೋಡಿ, ಮಾಡಿ, ಅನುಭವಿಸಿ ಕಲಿಯೋಣ!
+
             ಪ್ರತಿ ಪ್ರಯೋಗವೂ ಮಕ್ಕಳಲ್ಲಿ ಹೊಸ ಕುತೂಹಲವನ್ನು ಬೆಳೆಸುತ್ತದೆ.
+
           </p>
+
         </div>
+
+
 
         <!-- Scientists & Discoveries Card on Home Page -->
+
         <div class="home-scientists-card">
+
           <div class="home-sci-left">
+
             <div class="home-sci-icon" aria-hidden="true">🔬</div>
+
             <div style="min-width:0;">
+
               <div class="home-sci-title" data-i18n="homeSciTitle">ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು</div>
+
               <div class="home-sci-sub" data-i18n="homeSciSub">ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು/ಪ್ರಯೋಗ ಹುಡುಕಿ.</div>
+
             </div>
+
           </div>
+
           <button type="button" id="homeExploreScientistsBtn" class="btn-primary" style="padding:10px 15px;font-size:13.5px;white-space:nowrap;" data-i18n="homeSciBtn">
+
             ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ
+
           </button>
+
         </div>
 
+
+
         <div id="homeTodayCard" class="today-home-card hidden"></div>
+
       </section>
 
+
+
       <!-- TAB 3: PROFILE (#tabProfile) -->
+
       <section id="tabProfile" class="hidden" aria-label="Teacher Profile">
+
         <div class="profile-card">
+
           <div class="profile-header">
+
             <div class="profile-avatar-wrap">
+
               <div id="profileAvatarBox" class="profile-avatar" title="Upload Teacher Photo">
+
                 <svg id="profileAvatarDefaultSvg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
                   <circle cx="12" cy="8" r="5"></circle>
+
                   <path d="M20 21a8 8 0 0 0-16 0"></path>
+
                 </svg>
+
                 <img id="profileAvatarImg" class="hidden" alt="Teacher Photo" />
+
               </div>
+
               <button type="button" id="profilePhotoCameraBtn" class="profile-photo-badge" aria-label="Change Photo">
+
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+
                   <circle cx="12" cy="13" r="4"></circle>
+
                 </svg>
+
               </button>
+
               <input id="profPhotoFileInput" type="file" accept="image/*" class="hidden" />
+
             </div>
+
+
 
             <div style="min-width:0;flex:1;">
+
               <h2 style="font-size:18px;font-weight:800;" data-i18n="profileHeading">Teacher Profile</h2>
+
               <p style="font-size:13px;color:var(--text-muted);" id="profileSummarySchool"></p>
+
               <div class="photo-btn-row">
+
                 <button type="button" id="uploadPhotoBtn" class="photo-mini-btn" data-i18n="btnUploadPhoto">ಫೋಟೋ ಹಾಕಿ / Upload Photo</button>
+
                 <button type="button" id="removePhotoBtn" class="photo-mini-btn danger hidden" data-i18n="btnRemovePhoto">Remove</button>
+
               </div>
+
             </div>
+
+          </div>
+
+
+
+          <div class="form-group">
+
+            <label for="profNameInput" data-i18n="labelName">Teacher Name</label>
+
+            <input id="profNameInput" class="form-control" type="text" disabled />
+
           </div>
 
           <div class="form-group">
-            <label for="profNameInput" data-i18n="labelName">Teacher Name</label>
-            <input id="profNameInput" class="form-control" type="text" disabled />
-          </div>
-          <div class="form-group">
+
             <label for="profSchoolInput" data-i18n="labelSchool">School Name</label>
+
             <input id="profSchoolInput" class="form-control" type="text" disabled />
+
           </div>
+
           <div class="form-group">
+
             <label for="profMediumDisplay" data-i18n="labelMediumLocked">Medium (Assigned in Master Sheet)</label>
+
             <input id="profMediumDisplay" class="form-control" type="text" readonly disabled />
+
           </div>
+
           <div class="form-group">
+
             <label for="profEmailInput" data-i18n="labelEmail">Email ID</label>
+
             <input id="profEmailInput" class="form-control" type="email" readonly disabled />
+
           </div>
+
           <div class="form-group">
+
             <label>Device ID</label>
+
             <input id="profDeviceInput" class="form-control" type="text" readonly disabled />
+
           </div>
+
+
 
           <div class="profile-actions">
+
             <button type="button" id="editProfileBtn" class="btn-primary" data-i18n="btnEditProfile">Edit Profile</button>
+
             <button type="button" id="saveProfileBtn" class="btn-primary hidden" data-i18n="btnSaveChanges">Save Changes</button>
+
             <button type="button" id="cancelProfileBtn" class="btn-secondary hidden" data-i18n="btnCancel">Cancel</button>
+
           </div>
+
+
 
           <div id="profileFeedback" class="alert-box alert-success hidden" role="status"></div>
 
+
+
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+
             <button type="button" id="logoutTriggerBtn" class="btn-danger-outline" data-i18n="btnLogout">Logout</button>
+
           </div>
+
         </div>
+
       </section>
+
     </div>
+
+
 
     <!-- FIXED BOTTOM NAVIGATION: CHAT (1st) -> HOME (Middle) -> PROFILE (Last) -->
+
     <nav class="bottom-nav" aria-label="Primary Navigation">
+
       <div class="bottom-nav-inner">
+
         <button type="button" class="nav-item" data-tab="chat">
+
           <svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+
           <span data-i18n="navChat">Chat</span>
+
         </button>
+
         <button type="button" class="nav-item active" data-tab="home">
+
           <svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+
           <span data-i18n="navHome">Home</span>
+
         </button>
+
         <button type="button" class="nav-item" data-tab="profile">
+
           <span id="navProfileIconSlot" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;">
+
             <svg id="navProfileDefaultSvg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+
             <img id="navProfilePhotoImg" class="nav-photo-thumb hidden" alt="Profile" />
+
           </span>
+
           <span data-i18n="navProfile">Profile</span>
+
         </button>
+
       </div>
+
     </nav>
-  </div>
 
-  <!-- PROTECTED IN-APP VIEWER ("See" — Mobile Full Fit + Rotate + Fullscreen) -->
-  <div id="inAppViewerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div id="viewerCard" class="viewer-card">
-      <div class="viewer-bar">
-        <strong id="viewerModalTitle" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Activity Viewer</strong>
-        <div class="viewer-controls">
-          <button type="button" id="fitViewerBtn" class="btn-secondary" style="padding:5px 10px;font-size:12px;">Fit</button>
-          <button type="button" id="rotateViewerBtn" class="btn-secondary" style="padding:5px 10px;font-size:12px;">Rotate</button>
-          <button type="button" id="fullViewerBtn" class="btn-secondary" style="padding:5px 10px;font-size:12px;">Full</button>
-          <button type="button" id="closeViewerBtn" class="btn-secondary" style="padding:5px 10px;font-size:12px;" data-i18n="btnClose">Close</button>
-        </div>
-      </div>
-      <div id="viewerStage" class="viewer-stage">
-        <iframe id="viewerIframe" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms" allowfullscreen referrerpolicy="no-referrer"></iframe>
-      </div>
-    </div>
-  </div>
+  &lt;/div&gt;
 
-  <!-- FEEDBACK / SUGGESTION MODAL (Sheet-Driven Questions) -->
-  <div id="feedbackModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 style="font-size:17.5px;font-weight:800;margin-bottom:4px;" data-i18n="feedbackTitle">Feedback / ಸಲಹೆ</h3>
-      <p id="feedbackContextLabel" style="font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:4px;" class="hidden"></p>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;" data-i18n="feedbackSub">ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ</p>
-      <form id="feedbackForm">
-        <div id="feedbackQuestionsContainer"></div>
-        <div id="feedbackModalAlert" class="alert-box alert-error hidden"></div>
-        <div class="modal-actions">
-          <button type="button" id="closeFeedbackBtn" class="btn-secondary" data-i18n="btnCancel">Cancel</button>
-          <button type="submit" id="submitFeedbackBtn" class="btn-primary" data-i18n="btnSubmitFeedback">Submit</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- CLEAR CHAT CONFIRMATION DIALOG -->
-  <div id="clearChatModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:360px;">
-      <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;" data-i18n="clearConfirmTitle">Clear Chat History?</h3>
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.45;" data-i18n="clearConfirmBody">
+
+  &lt;!-- PROTECTED IN-APP VIEWER (&quot;See&quot; — Mobile Full Fit + Rotate + Fullscreen) --&gt;
+
+  &lt;div id=&quot;inAppViewerModal&quot; class=&quot;modal-backdrop hidden&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div id=&quot;viewerCard&quot; class=&quot;viewer-card&quot;&gt;
+
+      &lt;div class=&quot;viewer-bar&quot;&gt;
+
+        &lt;strong id=&quot;viewerModalTitle&quot; style=&quot;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;&quot;&gt;Activity Viewer&lt;/strong&gt;
+
+        &lt;div class=&quot;viewer-controls&quot;&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;fitViewerBtn&quot; class=&quot;btn-secondary&quot; style=&quot;padding:5px 10px;font-size:12px;&quot;&gt;Fit&lt;/button&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;rotateViewerBtn&quot; class=&quot;btn-secondary&quot; style=&quot;padding:5px 10px;font-size:12px;&quot;&gt;Rotate&lt;/button&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;fullViewerBtn&quot; class=&quot;btn-secondary&quot; style=&quot;padding:5px 10px;font-size:12px;&quot;&gt;Full&lt;/button&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;closeViewerBtn&quot; class=&quot;btn-secondary&quot; style=&quot;padding:5px 10px;font-size:12px;&quot; data-i18n=&quot;btnClose&quot;&gt;Close&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div id=&quot;viewerStage&quot; class=&quot;viewer-stage&quot;&gt;
+
+        &lt;iframe id=&quot;viewerIframe&quot; class=&quot;viewer-frame&quot; allowfullscreen allow=&quot;autoplay; fullscreen&quot;&gt;&lt;/iframe&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- FEEDBACK / SUGGESTION MODAL (Sheet-Driven Questions) --&gt;
+
+  &lt;div id=&quot;feedbackModal&quot; class=&quot;modal-backdrop hidden&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div class=&quot;modal-card&quot;&gt;
+
+      &lt;h3 style=&quot;font-size:17.5px;font-weight:800;margin-bottom:4px;&quot; data-i18n=&quot;feedbackTitle&quot;&gt;Feedback / ಸಲಹೆ&lt;/h3&gt;
+
+      &lt;p id=&quot;feedbackContextLabel&quot; style=&quot;font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:4px;&quot; class=&quot;hidden&quot;&gt;&lt;/p&gt;
+
+      &lt;p style=&quot;font-size:12.5px;color:var(--text-muted);margin-bottom:14px;&quot; data-i18n=&quot;feedbackSub&quot;&gt;ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ&lt;/p&gt;
+
+      &lt;form id=&quot;feedbackForm&quot;&gt;
+
+        &lt;div id=&quot;feedbackQuestionsContainer&quot;&gt;&lt;/div&gt;
+
+        &lt;div id=&quot;feedbackModalAlert&quot; class=&quot;alert-box alert-error hidden&quot;&gt;&lt;/div&gt;
+
+        &lt;div class=&quot;modal-actions&quot;&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;closeFeedbackBtn&quot; class=&quot;btn-secondary&quot; data-i18n=&quot;btnCancel&quot;&gt;Cancel&lt;/button&gt;
+
+          &lt;button type=&quot;submit&quot; id=&quot;submitFeedbackBtn&quot; class=&quot;btn-primary&quot; data-i18n=&quot;btnSubmitFeedback&quot;&gt;Submit&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/form&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- CLEAR CHAT CONFIRMATION DIALOG --&gt;
+
+  &lt;div id=&quot;clearChatModal&quot; class=&quot;modal-backdrop hidden&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div class=&quot;modal-card&quot; style=&quot;max-width:360px;&quot;&gt;
+
+      &lt;h3 style=&quot;font-size:17px;font-weight:800;margin-bottom:6px;&quot; data-i18n=&quot;clearConfirmTitle&quot;&gt;Clear Chat History?&lt;/h3&gt;
+
+      &lt;p style=&quot;font-size:13.5px;color:var(--text-secondary);line-height:1.45;&quot; data-i18n=&quot;clearConfirmBody&quot;&gt;
+
         ಈ ಡಿವೈಸ್‌ನಲ್ಲಿರುವ ಹಳೆಯ ಎಲ್ಲಾ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಬೇಕೇ?
-      </p>
-      <div class="modal-actions">
-        <button type="button" id="cancelClearChatBtn" class="btn-secondary" data-i18n="btnCancel">Cancel</button>
-        <button type="button" id="confirmClearChatBtn" class="btn-primary" style="background:#dc2626;" data-i18n="btnClearConfirm">Yes, Clear</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- LOGOUT CONFIRMATION DIALOG -->
-  <div id="logoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:360px;">
-      <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;" data-i18n="logoutConfirmTitle">Confirm Logout</h3>
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.45;" data-i18n="logoutConfirmBody">
+      &lt;/p&gt;
+
+      &lt;div class=&quot;modal-actions&quot;&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;cancelClearChatBtn&quot; class=&quot;btn-secondary&quot; data-i18n=&quot;btnCancel&quot;&gt;Cancel&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;confirmClearChatBtn&quot; class=&quot;btn-primary&quot; style=&quot;background:#dc2626;&quot; data-i18n=&quot;btnClearConfirm&quot;&gt;Yes, Clear&lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- LOGOUT CONFIRMATION DIALOG --&gt;
+
+  &lt;div id=&quot;logoutModal&quot; class=&quot;modal-backdrop hidden&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div class=&quot;modal-card&quot; style=&quot;max-width:360px;&quot;&gt;
+
+      &lt;h3 style=&quot;font-size:17px;font-weight:800;margin-bottom:6px;&quot; data-i18n=&quot;logoutConfirmTitle&quot;&gt;Confirm Logout&lt;/h3&gt;
+
+      &lt;p style=&quot;font-size:13.5px;color:var(--text-secondary);line-height:1.45;&quot; data-i18n=&quot;logoutConfirmBody&quot;&gt;
+
         Are you sure you want to log out?
-      </p>
-      <div class="modal-actions">
-        <button type="button" id="cancelLogoutBtn" class="btn-secondary" data-i18n="btnCancel">Cancel</button>
-        <button type="button" id="confirmLogoutBtn" class="btn-primary" style="background:#dc2626;" data-i18n="btnLogout">Logout</button>
-      </div>
-    </div>
-  </div>
 
-  <script>
+      &lt;/p&gt;
+
+      &lt;div class=&quot;modal-actions&quot;&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;cancelLogoutBtn&quot; class=&quot;btn-secondary&quot; data-i18n=&quot;btnCancel&quot;&gt;Cancel&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;confirmLogoutBtn&quot; class=&quot;btn-primary&quot; style=&quot;background:#dc2626;&quot; data-i18n=&quot;btnLogout&quot;&gt;Logout&lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
     (function InstaLabApp() {
-      "use strict";
+
+      &quot;use strict&quot;;
+
+
 
       const APP_CFG = window.INSTALAB_APP_CONFIG || {};
-      const API_URL = APP_CFG.SHEET_WEB_APP_URL || "";
+
+      const API_URL = APP_CFG.SHEET_WEB_APP_URL || &quot;&quot;;
+
       const CLIENT_CACHE_MS = 300000; // 5 minutes in-memory cache
 
+
+
       const STORAGE_KEYS = {
-        THEME: "instalab_v2_theme",
-        LANG: "instalab_v2_lang",
-        SESSION: "instalab_v2_session",
-        DEVICE_ID: "instalab_v2_device_id",
-        CHAT_PREFIX: "instalab_v2_chat_",
-        PHOTO_PREFIX: "instalab_v2_photo_"
+
+        THEME: &quot;instalab_v2_theme&quot;,
+
+        LANG: &quot;instalab_v2_lang&quot;,
+
+        SESSION: &quot;instalab_v2_session&quot;,
+
+        DEVICE_ID: &quot;instalab_v2_device_id&quot;,
+
+        CHAT_PREFIX: &quot;instalab_v2_chat_&quot;,
+
+        PHOTO_PREFIX: &quot;instalab_v2_photo_&quot;
+
       };
+
+
 
       const FALLBACK_FEEDBACK_QUESTIONS = [
-        { id: "Q1", question_kn: "ಈ ವಿಜ್ಞಾನ ಸಿಮ್ಯುಲೇಶನ್‌ಗಳು ತರಗತಿಯಲ್ಲಿ ಕಲಿಸಲು ಎಷ್ಟು ಉಪಯುಕ್ತವಾಗಿವೆ?", question_en: "How useful are these science simulations for classroom teaching?", type: "Rating", options_kn: "1, 2, 3, 4, 5", options_en: "1, 2, 3, 4, 5", order: 1 },
-        { id: "Q2", question_kn: "ನೀವು ಯಾವ ಮಾಧ್ಯಮದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಹೆಚ್ಚಾಗಿ ಬಳಸುತ್ತೀರಿ?", question_en: "Which medium resources do you use the most?", type: "Single_Choice", options_kn: "ಕನ್ನಡ ಮಾಧ್ಯಮ, ಇಂಗ್ಲಿಷ್ ಮಾಧ್ಯಮ, ಎರಡೂ (Both)", options_en: "Kannada Medium, English Medium, Both", order: 2 },
-        { id: "Q3", question_kn: "ತರಗತಿಯಲ್ಲಿ ನೀವು ಯಾವ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ? (ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಆಯ್ಕೆ ಮಾಡಬಹುದು)", question_en: "Which resources did you use in your class? (Select all that apply)", type: "Multi_Select", options_kn: "PPT, Simulation, Worksheet, Today's Special", options_en: "PPT, Simulation, Worksheet, Today's Special", order: 3 }
+
+        { id: &quot;Q1&quot;, question_kn: &quot;ಈ ವಿಜ್ಞಾನ ಸಿಮ್ಯುಲೇಶನ್‌ಗಳು ತರಗತಿಯಲ್ಲಿ ಕಲಿಸಲು ಎಷ್ಟು ಉಪಯುಕ್ತವಾಗಿವೆ?&quot;, question_en: &quot;How useful are these science simulations for classroom teaching?&quot;, type: &quot;Rating&quot;, options_kn: &quot;1, 2, 3, 4, 5&quot;, options_en: &quot;1, 2, 3, 4, 5&quot;, order: 1 },
+
+        { id: &quot;Q2&quot;, question_kn: &quot;ನೀವು ಯಾವ ಮಾಧ್ಯಮದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಹೆಚ್ಚಾಗಿ ಬಳಸುತ್ತೀರಿ?&quot;, question_en: &quot;Which medium resources do you use the most?&quot;, type: &quot;Single_Choice&quot;, options_kn: &quot;ಕನ್ನಡ ಮಾಧ್ಯಮ, ಇಂಗ್ಲಿಷ್ ಮಾಧ್ಯಮ, ಎರಡೂ (Both)&quot;, options_en: &quot;Kannada Medium, English Medium, Both&quot;, order: 2 },
+
+        { id: &quot;Q3&quot;, question_kn: &quot;ತರಗತಿಯಲ್ಲಿ ನೀವು ಯಾವ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ? (ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಆಯ್ಕೆ ಮಾಡಬಹುದು)&quot;, question_en: &quot;Which resources did you use in your class? (Select all that apply)&quot;, type: &quot;Multi_Select&quot;, options_kn: &quot;PPT, Simulation, Worksheet, Today&#39;s Special&quot;, options_en: &quot;PPT, Simulation, Worksheet, Today&#39;s Special&quot;, order: 3 }
+
       ];
 
+
+
       const I18N = {
+
         kn: {
-          tagline: "ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ",
-          intro: "ಅನ್ವೇಷಿಸಿ • ಪ್ರಯೋಗಿಸಿ • ಅನುಭವಿಸಿ • ಕಲಿಯಿರಿ",
-          loginTitle: "ಶಿಕ್ಷಕರ ಪ್ರವೇಶ",
-          loginSub: "ನೋಂದಾಯಿತ Email ID ಮೂಲಕ ಪ್ರವೇಶಿಸಿ (ಮಾಧ್ಯಮವನ್ನು ಶೀಟ್‌ನಲ್ಲಿ ನಿಗದಿಪಡಿಸಲಾಗಿದೆ)",
-          labelName: "ಶಿಕ್ಷಕರ ಹೆಸರು",
-          labelSchool: "ಶಾಲೆಯ ಹೆಸರು",
-          labelEmail: "ಇಮೇಲ್ ಐಡಿ",
-          labelMediumLocked: "ಮಾಧ್ಯಮ (ಶೀಟ್‌ನಲ್ಲಿ ನಿಗದಿಯಾಗಿದೆ - ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ)",
-          phEmail: "teacher@school.edu.in",
-          btnUnlock: "Unlock / ಪ್ರವೇಶಿಸಿ",
-          loggingIn: "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
-          errEmail: "ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ಐಡಿ ನಮೂದಿಸಿ.",
-          errAuth: "ಈ Email ID ನೋಂದಾಯಿಸಲಾಗಿಲ್ಲ ಅಥವಾ ಡಿವೈಸ್ ಮಿತಿ ಪೂರ್ಣವಾಗಿದೆ.",
-          errDeviceCleared: "ನಿರ್ವಾಹಕರು ಈ ಡಿವೈಸ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿದ್ದಾರೆ (Reset). ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.",
-          errBackendMissing: "app-config.js ನಲ್ಲಿ SHEET_WEB_APP_URL ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
-          installPrompt: "ತ್ವರಿತ ಪ್ರವೇಶಕ್ಕಾಗಿ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
-          installBtn: "Install App",
-          installManual: "ಬ್ರೌಸರ್ ಮೆನು (⋮ / Share) ತೆರೆದು 'Add to Home Screen' ಆಯ್ಕೆ ಮಾಡಿ.",
-          wish2LineDefault: "ವಿಜ್ಞಾನವನ್ನು ನೋಡಿ, ಮಾಡಿ, ಅನುಭವಿಸಿ ಕಲಿಯೋಣ!\nಪ್ರತಿ ಪ್ರಯೋಗವೂ ಮಕ್ಕಳಲ್ಲಿ ಹೊಸ ಕುತೂಹಲವನ್ನು ಬೆಳೆಸುತ್ತದೆ.",
-          greetMorning: "ಶುಭೋದಯ ಶಿಕ್ಷಕರೇ!",
-          greetAfternoon: "ಶುಭ ಮಧ್ಯಾಹ್ನ ಶಿಕ್ಷಕರೇ!",
-          greetEvening: "ಶುಭ ಸಂಜೆ ಶಿಕ್ಷಕರೇ!",
-          greetNight: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ!",
-          homeSciTitle: "ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು",
-          homeSciSub: "ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು/ಪ್ರಯೋಗ ಹುಡುಕಿ.",
-          homeSciBtn: "ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ",
-          navHome: "ಮುಖಪುಟ",
-          navChat: "ಚಾಟ್",
-          navProfile: "ಪ್ರೊಫೈಲ್",
-          assistantSub: "ನಿಮ್ಮ ವಿಜ್ಞಾನ ಕಲಿಕಾ ಸಹಾಯಕ",
-          btnClearChat: "Clear",
-          clearConfirmTitle: "ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಬೇಕೇ?",
-          clearConfirmBody: "ಈ ಡಿವೈಸ್‌ನಲ್ಲಿರುವ ಹಳೆಯ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಿದ ನಂತರ ಮತ್ತೆ ತರಲು ಸಾಧ್ಯವಿಲ್ಲ.",
-          btnClearConfirm: "ಹೌದು, ಅಳಿಸಿ",
-          chatClearedMsg: "ಹಳೆಯ ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಹುಡುಕಿ!",
-          chatPlaceholder: "ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: raman, newton, gravity)...",
-          chipToday: "ಇಂದಿನ ವಿಶೇಷ",
-          chipAllTopics: "ಎಲ್ಲಾ ವಿಷಯಗಳು",
-          chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ಚಾಟ್‌ನಲ್ಲಿ ವಿಜ್ಞಾನಿಯ ಹೆಸರು, ಪ್ರಯೋಗ ಅಥವಾ ಸಂಬಂಧಿತ ಪದ ಟೈಪ್ ಮಾಡಿ — ಸಲಹೆಗಳು ಮತ್ತು ಪೂರ್ಣ ಮಾಹಿತಿ ಬರುತ್ತವೆ.",
-          todayHeading: "ಇಂದಿನ ವಿಶೇಷ • Today's Special",
-          noTodaySpecial: "ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ Special_Days ನಲ್ಲಿ ಯಾವುದೇ Active ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
-          resultsHeading: "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
-          scientistsHeading: "ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳು",
-          scientistsSearchHeading: "ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ • Scientists",
-          scientistsMoreHint: "ಹೆಚ್ಚಿನ ವಿಜ್ಞಾನಿಗಳಿಗಾಗಿ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ.",
-          noScientists: "ಈ ತಿಂಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ Active ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
-          sciBiodataLabel: "ಜೀವನ ಪರಿಚಯ (Biodata):",
-          sciFactLabel: "💡 ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ:",
-          sciExpLabel: "🧪 ಪ್ರಮುಖ ಪ್ರಯೋಗ:",
-          btnSciExperiment: "ಪ್ರಯೋಗ ನೋಡಿ",
-          btnSciPdf: "PDF / ಮಾಹಿತಿ",
-          btnSciExplore: "ಚಟುವಟಿಕೆ ಅನ್ವೇಷಿಸಿ",
-          noMatch: "ನಿಮ್ಮ ಮಾಧ್ಯಮಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಅಥವಾ ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.",
-          backendError: "Google Sheet ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-          btnSee: "ನೋಡಿ (See)",
-          btnDownload: "ಡೌನ್‌ಲೋಡ್",
-          btnNoAccess: "ಅನುಮತಿ ಇಲ್ಲ (No Access)",
-          btnClose: "ಮುಚ್ಚಿ",
-          btnSpecialFeedback: "ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ",
-          feedbackEventPrefix: "ವಿಶೇಷ ಸಂದರ್ಭ:",
-          feedbackTitle: "ಫೀಡ್‌ಬ್ಯಾಕ್ / ಸಲಹೆ",
-          feedbackSub: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ",
-          btnSubmitFeedback: "ಸಲ್ಲಿಸಿ (Submit)",
-          feedbackNeedOne: "ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಪ್ರಶ್ನೆಗಾದರೂ ಉತ್ತರ ನೀಡಿ.",
-          feedbackSavedBot: "ಧನ್ಯವಾದಗಳು ಶಿಕ್ಷಕರೇ! ನಿಮ್ಮ ಫೀಡ್‌ಬ್ಯಾಕ್ / ಸಲಹೆಯನ್ನು ಶೀಟ್‌ನಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ.",
-          profileHeading: "ಶಿಕ್ಷಕರ ಪ್ರೊಫೈಲ್",
-          btnUploadPhoto: "ಫೋಟೋ ಹಾಕಿ / Upload Photo",
-          btnRemovePhoto: "ತೆಗೆಯಿರಿ",
-          photoSaved: "ಶಿಕ್ಷಕರ ಫೋಟೋ ಉಳಿಸಲಾಗಿದೆ.",
-          btnEditProfile: "ಹೆಸರು / ಶಾಲೆ ತಿದ್ದುಪಡಿ",
-          btnSaveChanges: "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
-          btnCancel: "ರದ್ದುಮಾಡಿ",
-          btnLogout: "ಲಾಗ್ ಔಟ್",
-          profileSaved: "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಶಾಲೆಯ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
-          profileErr: "ಹೆಸರು ಮತ್ತು ಶಾಲೆಯ ಹೆಸರು ಖಾಲಿ ಇರಬಾರದು.",
-          logoutConfirmTitle: "ಲಾಗ್ ಔಟ್ ದೃಢೀಕರಿಸಿ",
-          logoutConfirmBody: "ನೀವು ಲಾಗ್ ಔಟ್ ಆಗಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?"
+
+          tagline: &quot;ಪ್ರಾಯೋಗಿಕ ವಿಜ್ಞಾನ ಕಲಿಕೆ&quot;,
+
+          intro: &quot;ಅನ್ವೇಷಿಸಿ • ಪ್ರಯೋಗಿಸಿ • ಅನುಭವಿಸಿ • ಕಲಿಯಿರಿ&quot;,
+
+          loginTitle: &quot;ಶಿಕ್ಷಕರ ಪ್ರವೇಶ&quot;,
+
+          loginSub: &quot;ನೋಂದಾಯಿತ Email ID ಮೂಲಕ ಪ್ರವೇಶಿಸಿ (ಮಾಧ್ಯಮವನ್ನು ಶೀಟ್‌ನಲ್ಲಿ ನಿಗದಿಪಡಿಸಲಾಗಿದೆ)&quot;,
+
+          labelName: &quot;ಶಿಕ್ಷಕರ ಹೆಸರು&quot;,
+
+          labelSchool: &quot;ಶಾಲೆಯ ಹೆಸರು&quot;,
+
+          labelEmail: &quot;ಇಮೇಲ್ ಐಡಿ&quot;,
+
+          labelMediumLocked: &quot;ಮಾಧ್ಯಮ (ಶೀಟ್‌ನಲ್ಲಿ ನಿಗದಿಯಾಗಿದೆ - ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ)&quot;,
+
+          phEmail: &quot;teacher@school.edu.in&quot;,
+
+          btnUnlock: &quot;Unlock / ಪ್ರವೇಶಿಸಿ&quot;,
+
+          loggingIn: &quot;ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...&quot;,
+
+          errEmail: &quot;ದಯವಿಟ್ಟು ಸರಿಯಾದ ಇಮೇಲ್ ಐಡಿ ನಮೂದಿಸಿ.&quot;,
+
+          errAuth: &quot;ಈ Email ID ನೋಂದಾಯಿಸಲಾಗಿಲ್ಲ ಅಥವಾ ಡಿವೈಸ್ ಮಿತಿ ಪೂರ್ಣವಾಗಿದೆ.&quot;,
+
+          errDeviceCleared: &quot;ನಿರ್ವಾಹಕರು ಈ ಡಿವೈಸ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿದ್ದಾರೆ (Reset). ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.&quot;,
+
+          errBackendMissing: &quot;app-config.js ನಲ್ಲಿ SHEET_WEB_APP_URL ಹೊಂದಿಸಲಾಗಿಲ್ಲ.&quot;,
+
+          installPrompt: &quot;ತ್ವರಿತ ಪ್ರವೇಶಕ್ಕಾಗಿ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ&quot;,
+
+          installBtn: &quot;Install App&quot;,
+
+          installManual: &quot;ಬ್ರೌಸರ್ ಮೆನು (⋮ / Share) ತೆರೆದು &#39;Add to Home Screen&#39; ಆಯ್ಕೆ ಮಾಡಿ.&quot;,
+
+          wish2LineDefault: &quot;ವಿಜ್ಞಾನವನ್ನು ನೋಡಿ, ಮಾಡಿ, ಅನುಭವಿಸಿ ಕಲಿಯೋಣ!\nಪ್ರತಿ ಪ್ರಯೋಗವೂ ಮಕ್ಕಳಲ್ಲಿ ಹೊಸ ಕುತೂಹಲವನ್ನು ಬೆಳೆಸುತ್ತದೆ.&quot;,
+
+          greetMorning: &quot;ಶುಭೋದಯ ಶಿಕ್ಷಕರೇ!&quot;,
+
+          greetAfternoon: &quot;ಶುಭ ಮಧ್ಯಾಹ್ನ ಶಿಕ್ಷಕರೇ!&quot;,
+
+          greetEvening: &quot;ಶುಭ ಸಂಜೆ ಶಿಕ್ಷಕರೇ!&quot;,
+
+          greetNight: &quot;ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ!&quot;,
+
+          homeSciTitle: &quot;ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ಆವಿಷ್ಕಾರಗಳು&quot;,
+
+          homeSciSub: &quot;ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು/ಪ್ರಯೋಗ ಹುಡುಕಿ.&quot;,
+
+          homeSciBtn: &quot;ವಿಜ್ಞಾನಿಗಳನ್ನು ನೋಡಿ&quot;,
+
+          navHome: &quot;ಮುಖಪುಟ&quot;,
+
+          navChat: &quot;ಚಾಟ್&quot;,
+
+          navProfile: &quot;ಪ್ರೊಫೈಲ್&quot;,
+
+          assistantSub: &quot;ನಿಮ್ಮ ವಿಜ್ಞಾನ ಕಲಿಕಾ ಸಹಾಯಕ&quot;,
+
+          btnClearChat: &quot;Clear&quot;,
+
+          clearConfirmTitle: &quot;ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಬೇಕೇ?&quot;,
+
+          clearConfirmBody: &quot;ಈ ಡಿವೈಸ್‌ನಲ್ಲಿರುವ ಹಳೆಯ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸಿದ ನಂತರ ಮತ್ತೆ ತರಲು ಸಾಧ್ಯವಿಲ್ಲ.&quot;,
+
+          btnClearConfirm: &quot;ಹೌದು, ಅಳಿಸಿ&quot;,
+
+          chatClearedMsg: &quot;ಹಳೆಯ ಚಾಟ್ ಹಿಸ್ಟರಿ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ವಿಷಯ ಅಥವಾ ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಹುಡುಕಿ!&quot;,
+
+          chatPlaceholder: &quot;ವಿಜ್ಞಾನಿಯ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ (ಉದಾ: raman, newton, gravity)...&quot;,
+
+          chipToday: &quot;ಇಂದಿನ ವಿಶೇಷ&quot;,
+
+          chipAllTopics: &quot;ಎಲ್ಲಾ ವಿಷಯಗಳು&quot;,
+
+          chipFeedback: &quot;Feedback / ಸಲಹೆ&quot;,
+
+          chatWelcome: &quot;ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ! ಚಾಟ್‌ನಲ್ಲಿ ವಿಜ್ಞಾನಿಯ ಹೆಸರು, ಪ್ರಯೋಗ ಅಥವಾ ಸಂಬಂಧಿತ ಪದ ಟೈಪ್ ಮಾಡಿ — ಸಲಹೆಗಳು ಮತ್ತು ಪೂರ್ಣ ಮಾಹಿತಿ ಬರುತ್ತವೆ.&quot;,
+
+          todayHeading: &quot;ಇಂದಿನ ವಿಶೇಷ • Today&#39;s Special&quot;,
+
+          noTodaySpecial: &quot;ಇಂದಿನ ದಿನಾಂಕಕ್ಕೆ Special_Days ನಲ್ಲಿ ಯಾವುದೇ Active ಚಟುವಟಿಕೆ ಇಲ್ಲ.&quot;,
+
+          resultsHeading: &quot;ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು&quot;,
+
+          scientistsHeading: &quot;ಈ ತಿಂಗಳ ಹುಟ್ಟುಹಬ್ಬದ ವಿಜ್ಞಾನಿಗಳು&quot;,
+
+          scientistsSearchHeading: &quot;ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ • Scientists&quot;,
+
+          scientistsMoreHint: &quot;ಹೆಚ್ಚಿನ ವಿಜ್ಞಾನಿಗಳಿಗಾಗಿ ಚಾಟ್‌ನಲ್ಲಿ ಹೆಸರು ಅಥವಾ ಪ್ರಯೋಗ ಟೈಪ್ ಮಾಡಿ.&quot;,
+
+          noScientists: &quot;ಈ ತಿಂಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ Active ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.&quot;,
+
+          sciBiodataLabel: &quot;ಜೀವನ ಪರಿಚಯ (Biodata):&quot;,
+
+          sciFactLabel: &quot;💡 ಕುತೂಹಲಕಾರಿ ಸಂಗತಿ:&quot;,
+
+          sciExpLabel: &quot;🧪 ಪ್ರಮುಖ ಪ್ರಯೋಗ:&quot;,
+
+          btnSciExperiment: &quot;ಪ್ರಯೋಗ ನೋಡಿ&quot;,
+
+          btnSciPdf: &quot;PDF / ಮಾಹಿತಿ&quot;,
+
+          btnSciExplore: &quot;ಚಟುವಟಿಕೆ ಅನ್ವೇಷಿಸಿ&quot;,
+
+          noMatch: &quot;ನಿಮ್ಮ ಮಾಧ್ಯಮಕ್ಕೆ ಹೊಂದುವ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಅಥವಾ ವಿಜ್ಞಾನಿ ಮಾಹಿತಿ ಸಿಕ್ಕಿಲ್ಲ.&quot;,
+
+          backendError: &quot;Google Sheet ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.&quot;,
+
+          btnSee: &quot;ನೋಡಿ (See)&quot;,
+
+          btnDownload: &quot;ಡೌನ್‌ಲೋಡ್&quot;,
+
+          btnNoAccess: &quot;ಅನುಮತಿ ಇಲ್ಲ (No Access)&quot;,
+
+          btnClose: &quot;ಮುಚ್ಚಿ&quot;,
+
+          btnSpecialFeedback: &quot;ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ&quot;,
+
+          feedbackEventPrefix: &quot;ವಿಶೇಷ ಸಂದರ್ಭ:&quot;,
+
+          feedbackTitle: &quot;ಫೀಡ್‌ಬ್ಯಾಕ್ / ಸಲಹೆ&quot;,
+
+          feedbackSub: &quot;ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ ನೀಡಿ&quot;,
+
+          btnSubmitFeedback: &quot;ಸಲ್ಲಿಸಿ (Submit)&quot;,
+
+          feedbackNeedOne: &quot;ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಪ್ರಶ್ನೆಗಾದರೂ ಉತ್ತರ ನೀಡಿ.&quot;,
+
+          feedbackSavedBot: &quot;ಧನ್ಯವಾದಗಳು ಶಿಕ್ಷಕರೇ! ನಿಮ್ಮ ಫೀಡ್‌ಬ್ಯಾಕ್ / ಸಲಹೆಯನ್ನು ಶೀಟ್‌ನಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ.&quot;,
+
+          profileHeading: &quot;ಶಿಕ್ಷಕರ ಪ್ರೊಫೈಲ್&quot;,
+
+          btnUploadPhoto: &quot;ಫೋಟೋ ಹಾಕಿ / Upload Photo&quot;,
+
+          btnRemovePhoto: &quot;ತೆಗೆಯಿರಿ&quot;,
+
+          photoSaved: &quot;ಶಿಕ್ಷಕರ ಫೋಟೋ ಉಳಿಸಲಾಗಿದೆ.&quot;,
+
+          btnEditProfile: &quot;ಹೆಸರು / ಶಾಲೆ ತಿದ್ದುಪಡಿ&quot;,
+
+          btnSaveChanges: &quot;ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ&quot;,
+
+          btnCancel: &quot;ರದ್ದುಮಾಡಿ&quot;,
+
+          btnLogout: &quot;ಲಾಗ್ ಔಟ್&quot;,
+
+          profileSaved: &quot;ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಶಾಲೆಯ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.&quot;,
+
+          profileErr: &quot;ಹೆಸರು ಮತ್ತು ಶಾಲೆಯ ಹೆಸರು ಖಾಲಿ ಇರಬಾರದು.&quot;,
+
+          logoutConfirmTitle: &quot;ಲಾಗ್ ಔಟ್ ದೃಢೀಕರಿಸಿ&quot;,
+
+          logoutConfirmBody: &quot;ನೀವು ಲಾಗ್ ಔಟ್ ಆಗಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?&quot;
+
         },
+
         en: {
-          tagline: "Practical Science Learning",
-          intro: "Discover, Explore, Experiment, Learn",
-          loginTitle: "Teacher Login",
-          loginSub: "Enter your registered Email ID (Medium is set in Master Sheet)",
-          labelName: "Teacher Name",
-          labelSchool: "School Name",
-          labelEmail: "Email ID",
-          labelMediumLocked: "Medium (Assigned in Master Sheet)",
-          phEmail: "teacher@school.edu.in",
-          btnUnlock: "Unlock / ಪ್ರವೇಶಿಸಿ",
-          loggingIn: "Verifying...",
-          errEmail: "Please enter a valid Email ID.",
-          errAuth: "Email ID not authorized or max device limit reached.",
-          errDeviceCleared: "This device was reset by admin. Please log in again.",
-          errBackendMissing: "app-config.js ನಲ್ಲಿ SHEET_WEB_APP_URL ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
-          installPrompt: "Install App for quick classroom access",
-          installBtn: "Install App",
-          installManual: "Open browser menu (⋮ / Share) and tap 'Add to Home Screen'.",
-          wish2LineDefault: "Discover, Explore, and Experience Science!\nEvery hands-on experiment sparks curiosity in young minds.",
-          greetMorning: "Good Morning",
-          greetAfternoon: "Good Afternoon",
-          greetEvening: "Good Evening",
-          greetNight: "Welcome",
-          homeSciTitle: "Scientists & Discoveries",
-          homeSciSub: "See this month's birthday scientists or type a name/experiment in chat.",
-          homeSciBtn: "Explore Scientists",
-          navHome: "Home",
-          navChat: "Chat",
-          navProfile: "Profile",
-          assistantSub: "Your Science Learning Assistant",
-          btnClearChat: "Clear",
-          clearConfirmTitle: "Clear Chat History?",
-          clearConfirmBody: "Are you sure you want to clear chat messages on this device?",
-          btnClearConfirm: "Yes, Clear",
-          chatClearedMsg: "Chat history cleared. Search any scientist or experiment!",
-          chatPlaceholder: "Type scientist name, experiment, or keyword (e.g., Raman, Newton)...",
-          chipToday: "Today's Special",
-          chipAllTopics: "All Topics",
-          chipFeedback: "Feedback / ಸಲಹೆ",
-          chatWelcome: "Hello Teacher! Type a scientist name, experiment, or keyword in chat to see 3–4 suggestions and full details.",
-          todayHeading: "Today's Special",
-          noTodaySpecial: "No Active special day activity scheduled for today's date.",
-          resultsHeading: "Matching Topics",
-          scientistsHeading: "This Month's Birthday Scientists",
-          scientistsSearchHeading: "Scientists & Discoveries",
-          scientistsMoreHint: "Type a scientist name or experiment in chat to explore more.",
-          noScientists: "No Active scientist records found for this month.",
-          sciBiodataLabel: "Biodata:",
-          sciFactLabel: "💡 Interesting Fact:",
-          sciExpLabel: "🧪 Experiment:",
-          btnSciExperiment: "Experiment",
-          btnSciPdf: "PDF / Guide",
-          btnSciExplore: "Explore Activity",
-          noMatch: "No matching Active topic or scientist found for your selected medium.",
-          backendError: "Unable to connect to Google Sheet right now. Please try again.",
-          btnSee: "See",
-          btnDownload: "Download",
-          btnNoAccess: "No Access",
-          btnClose: "Close",
-          btnSpecialFeedback: "Give Feedback / ಸಲಹೆ",
-          feedbackEventPrefix: "Special Event:",
-          feedbackTitle: "Feedback / ಸಲಹೆ",
-          feedbackSub: "Share your response / suggestion",
-          btnSubmitFeedback: "Submit",
-          feedbackNeedOne: "Please answer at least one question before submitting.",
-          feedbackSavedBot: "Thank you Teacher! Your feedback / suggestion has been recorded.",
-          profileHeading: "Teacher Profile",
-          btnUploadPhoto: "Upload Photo",
-          btnRemovePhoto: "Remove",
-          photoSaved: "Teacher profile photo saved.",
-          btnEditProfile: "Edit Name / School",
-          btnSaveChanges: "Save Changes",
-          btnCancel: "Cancel",
-          btnLogout: "Logout",
-          profileSaved: "Teacher Name and School Name saved successfully.",
-          profileErr: "Teacher Name and School Name cannot be empty.",
-          logoutConfirmTitle: "Confirm Logout",
-          logoutConfirmBody: "Are you sure you want to log out?"
+
+          tagline: &quot;Practical Science Learning&quot;,
+
+          intro: &quot;Discover, Explore, Experiment, Learn&quot;,
+
+          loginTitle: &quot;Teacher Login&quot;,
+
+          loginSub: &quot;Enter your registered Email ID (Medium is set in Master Sheet)&quot;,
+
+          labelName: &quot;Teacher Name&quot;,
+
+          labelSchool: &quot;School Name&quot;,
+
+          labelEmail: &quot;Email ID&quot;,
+
+          labelMediumLocked: &quot;Medium (Assigned in Master Sheet)&quot;,
+
+          phEmail: &quot;teacher@school.edu.in&quot;,
+
+          btnUnlock: &quot;Unlock / ಪ್ರವೇಶಿಸಿ&quot;,
+
+          loggingIn: &quot;Verifying...&quot;,
+
+          errEmail: &quot;Please enter a valid Email ID.&quot;,
+
+          errAuth: &quot;Email ID not authorized or max device limit reached.&quot;,
+
+          errDeviceCleared: &quot;This device was reset by admin. Please log in again.&quot;,
+
+          errBackendMissing: &quot;app-config.js ನಲ್ಲಿ SHEET_WEB_APP_URL ಹೊಂದಿಸಲಾಗಿಲ್ಲ.&quot;,
+
+          installPrompt: &quot;Install App for quick classroom access&quot;,
+
+          installBtn: &quot;Install App&quot;,
+
+          installManual: &quot;Open browser menu (⋮ / Share) and tap &#39;Add to Home Screen&#39;.&quot;,
+
+          wish2LineDefault: &quot;Discover, Explore, and Experience Science!\nEvery hands-on experiment sparks curiosity in young minds.&quot;,
+
+          greetMorning: &quot;Good Morning&quot;,
+
+          greetAfternoon: &quot;Good Afternoon&quot;,
+
+          greetEvening: &quot;Good Evening&quot;,
+
+          greetNight: &quot;Welcome&quot;,
+
+          homeSciTitle: &quot;Scientists &amp; Discoveries&quot;,
+
+          homeSciSub: &quot;See this month&#39;s birthday scientists or type a name/experiment in chat.&quot;,
+
+          homeSciBtn: &quot;Explore Scientists&quot;,
+
+          navHome: &quot;Home&quot;,
+
+          navChat: &quot;Chat&quot;,
+
+          navProfile: &quot;Profile&quot;,
+
+          assistantSub: &quot;Your Science Learning Assistant&quot;,
+
+          btnClearChat: &quot;Clear&quot;,
+
+          clearConfirmTitle: &quot;Clear Chat History?&quot;,
+
+          clearConfirmBody: &quot;Are you sure you want to clear chat messages on this device?&quot;,
+
+          btnClearConfirm: &quot;Yes, Clear&quot;,
+
+          chatClearedMsg: &quot;Chat history cleared. Search any scientist or experiment!&quot;,
+
+          chatPlaceholder: &quot;Type scientist name, experiment, or keyword (e.g., Raman, Newton)...&quot;,
+
+          chipToday: &quot;Today&#39;s Special&quot;,
+
+          chipAllTopics: &quot;All Topics&quot;,
+
+          chipFeedback: &quot;Feedback / ಸಲಹೆ&quot;,
+
+          chatWelcome: &quot;Hello Teacher! Type a scientist name, experiment, or keyword in chat to see 3–4 suggestions and full details.&quot;,
+
+          todayHeading: &quot;Today&#39;s Special&quot;,
+
+          noTodaySpecial: &quot;No Active special day activity scheduled for today&#39;s date.&quot;,
+
+          resultsHeading: &quot;Matching Topics&quot;,
+
+          scientistsHeading: &quot;This Month&#39;s Birthday Scientists&quot;,
+
+          scientistsSearchHeading: &quot;Scientists &amp; Discoveries&quot;,
+
+          scientistsMoreHint: &quot;Type a scientist name or experiment in chat to explore more.&quot;,
+
+          noScientists: &quot;No Active scientist records found for this month.&quot;,
+
+          sciBiodataLabel: &quot;Biodata:&quot;,
+
+          sciFactLabel: &quot;💡 Interesting Fact:&quot;,
+
+          sciExpLabel: &quot;🧪 Experiment:&quot;,
+
+          btnSciExperiment: &quot;Experiment&quot;,
+
+          btnSciPdf: &quot;PDF / Guide&quot;,
+
+          btnSciExplore: &quot;Explore Activity&quot;,
+
+          noMatch: &quot;No matching Active topic or scientist found for your selected medium.&quot;,
+
+          backendError: &quot;Unable to connect to Google Sheet right now. Please try again.&quot;,
+
+          btnSee: &quot;See&quot;,
+
+          btnDownload: &quot;Download&quot;,
+
+          btnNoAccess: &quot;No Access&quot;,
+
+          btnClose: &quot;Close&quot;,
+
+          btnSpecialFeedback: &quot;Give Feedback / ಸಲಹೆ&quot;,
+
+          feedbackEventPrefix: &quot;Special Event:&quot;,
+
+          feedbackTitle: &quot;Feedback / ಸಲಹೆ&quot;,
+
+          feedbackSub: &quot;Share your response / suggestion&quot;,
+
+          btnSubmitFeedback: &quot;Submit&quot;,
+
+          feedbackNeedOne: &quot;Please answer at least one question before submitting.&quot;,
+
+          feedbackSavedBot: &quot;Thank you Teacher! Your feedback / suggestion has been recorded.&quot;,
+
+          profileHeading: &quot;Teacher Profile&quot;,
+
+          btnUploadPhoto: &quot;Upload Photo&quot;,
+
+          btnRemovePhoto: &quot;Remove&quot;,
+
+          photoSaved: &quot;Teacher profile photo saved.&quot;,
+
+          btnEditProfile: &quot;Edit Name / School&quot;,
+
+          btnSaveChanges: &quot;Save Changes&quot;,
+
+          btnCancel: &quot;Cancel&quot;,
+
+          btnLogout: &quot;Logout&quot;,
+
+          profileSaved: &quot;Teacher Name and School Name saved successfully.&quot;,
+
+          profileErr: &quot;Teacher Name and School Name cannot be empty.&quot;,
+
+          logoutConfirmTitle: &quot;Confirm Logout&quot;,
+
+          logoutConfirmBody: &quot;Are you sure you want to log out?&quot;
+
         }
+
       };
+
+
 
       const state = {
-        theme: safeGet(STORAGE_KEYS.THEME) || APP_CFG.DEFAULT_THEME || "teal",
-        lang: safeGet(STORAGE_KEYS.LANG) || "kn",
+
+        theme: safeGet(STORAGE_KEYS.THEME) || APP_CFG.DEFAULT_THEME || &quot;teal&quot;,
+
+        lang: safeGet(STORAGE_KEYS.LANG) || &quot;kn&quot;,
+
         session: safeGetJSON(STORAGE_KEYS.SESSION),
+
         isLoggingIn: false,
+
         isSendingChat: false,
+
         deferredPrompt: null,
+
         master: { topics: [], special_days: [], today_special: [], scientists: [] },
+
         masterFetchedAt: 0,
+
         feedbackQuestions: [],
-        feedbackEventContext: "",
+
+        feedbackEventContext: &quot;&quot;,
+
         viewerRotated: false
+
       };
 
+
+
       function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
       function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
       function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
       function safeGetJSON(k) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-      function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
+
+      function t(k) { return (I18N[state.lang] &amp;&amp; I18N[state.lang][k]) || I18N.en[k] || k; }
+
       function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+        return String(s || &quot;&quot;).replace(/&amp;/g, &quot;&amp;amp;&quot;).replace(/&lt;/g, &quot;&amp;lt;&quot;).replace(/&gt;/g, &quot;&amp;gt;&quot;).replace(/&quot;/g, &quot;&amp;quot;&quot;);
+
       }
+
       function formatTime(d) {
-        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+
+        return d.toLocaleTimeString([], { hour: &quot;2-digit&quot;, minute: &quot;2-digit&quot;, hour12: true });
+
       }
+
+
 
       /* Strictly block pinch-zoom, double-tap zoom, and Ctrl+wheel/keyboard zoom on main app shell */
+
       let lastTouchEndTime = 0;
 
-      document.addEventListener("touchstart", (e) => {
-        if (e.touches && e.touches.length > 1) {
-          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+
+      document.addEventListener(&quot;touchstart&quot;, (e) =&gt; {
+
+        if (e.touches &amp;&amp; e.touches.length &gt; 1) {
+
+          const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
           if (!inViewer) e.preventDefault();
+
         }
+
       }, { passive: false });
 
-      document.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches.length > 1) {
-          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+
+      document.addEventListener(&quot;touchmove&quot;, (e) =&gt; {
+
+        if (e.touches &amp;&amp; e.touches.length &gt; 1) {
+
+          const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
           if (!inViewer) e.preventDefault();
+
         }
+
       }, { passive: false });
 
-      document.addEventListener("touchend", (e) => {
-        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+
+      document.addEventListener(&quot;touchend&quot;, (e) =&gt; {
+
+        const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
         if (inViewer) return;
+
         const now = Date.now();
-        if (now - lastTouchEndTime <= 300) e.preventDefault();
+
+        if (now - lastTouchEndTime &lt;= 300) e.preventDefault();
+
         lastTouchEndTime = now;
+
       }, { passive: false });
 
-      document.addEventListener("dblclick", (e) => {
-        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+
+      document.addEventListener(&quot;dblclick&quot;, (e) =&gt; {
+
+        const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
         if (!inViewer) e.preventDefault();
+
       }, { passive: false });
 
-      window.addEventListener("gesturestart", (e) => {
-        const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+
+      window.addEventListener(&quot;gesturestart&quot;, (e) =&gt; {
+
+        const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
         if (!inViewer) e.preventDefault();
+
       }, { passive: false });
 
-      window.addEventListener("wheel", (e) => {
+
+
+      window.addEventListener(&quot;wheel&quot;, (e) =&gt; {
+
         if (e.ctrlKey || e.metaKey) {
-          const inViewer = e.target && e.target.closest && e.target.closest("#inAppViewerModal");
+
+          const inViewer = e.target &amp;&amp; e.target.closest &amp;&amp; e.target.closest(&quot;#inAppViewerModal&quot;);
+
           if (!inViewer) e.preventDefault();
+
         }
+
       }, { passive: false });
+
+
 
       /* Deter Right-Click, F12, Ctrl+U/S/P/+/-/0, Ctrl+Shift+I/J/C */
-      document.addEventListener("contextmenu", (e) => {
+
+      document.addEventListener(&quot;contextmenu&quot;, (e) =&gt; {
+
         e.preventDefault();
+
       });
 
-      document.addEventListener("keydown", (e) => {
+
+
+      document.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+
         const key = e.key.toLowerCase();
+
         if (
-          e.key === "F12" ||
-          ((e.ctrlKey || e.metaKey) && ["u", "s", "p", "+", "=", "-", "_", "0"].includes(key)) ||
-          ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key))
+
+          e.key === &quot;F12&quot; ||
+
+          ((e.ctrlKey || e.metaKey) &amp;&amp; [&quot;u&quot;, &quot;s&quot;, &quot;p&quot;, &quot;+&quot;, &quot;=&quot;, &quot;-&quot;, &quot;_&quot;, &quot;0&quot;].includes(key)) ||
+
+          ((e.ctrlKey || e.metaKey) &amp;&amp; e.shiftKey &amp;&amp; [&quot;i&quot;, &quot;j&quot;, &quot;c&quot;].includes(key))
+
         ) {
+
           e.preventDefault();
+
         }
+
       });
+
+
 
       function getDeviceId() {
+
         let id = safeGet(STORAGE_KEYS.DEVICE_ID);
+
         if (!id) {
-          const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-          let code = "DEV-";
-          for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+
+          const chars = &quot;ABCDEFGHJKLMNPQRSTUVWXYZ23456789&quot;;
+
+          let code = &quot;DEV-&quot;;
+
+          for (let i = 0; i &lt; 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+
           id = code;
+
           safeSet(STORAGE_KEYS.DEVICE_ID, id);
+
         }
+
         return id;
+
       }
+
+
 
       function formatMediumLabel(med) {
-        const m = String(med || "Both").trim().toLowerCase();
-        if (m === "kannada") return "ಕನ್ನಡ ಮಾಧ್ಯಮ (Kannada)";
-        if (m === "english") return "English Medium";
-        return "Both / ಎರಡೂ (Kannada & English)";
+
+        const m = String(med || &quot;Both&quot;).trim().toLowerCase();
+
+        if (m === &quot;kannada&quot;) return &quot;ಕನ್ನಡ ಮಾಧ್ಯಮ (Kannada)&quot;;
+
+        if (m === &quot;english&quot;) return &quot;English Medium&quot;;
+
+        return &quot;Both / ಎರಡೂ (Kannada &amp; English)&quot;;
+
       }
+
+
 
       function applyTheme(theme) {
-        const valid = ["teal", "blue", "purple", "orange", "pink", "bw"];
-        const chosen = valid.includes(theme) ? theme : "teal";
+
+        const valid = [&quot;teal&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;orange&quot;, &quot;pink&quot;, &quot;bw&quot;];
+
+        const chosen = valid.includes(theme) ? theme : &quot;teal&quot;;
+
         state.theme = chosen;
-        if (chosen === "teal") document.body.removeAttribute("data-theme");
-        else document.body.setAttribute("data-theme", chosen);
+
+        if (chosen === &quot;teal&quot;) document.body.removeAttribute(&quot;data-theme&quot;);
+
+        else document.body.setAttribute(&quot;data-theme&quot;, chosen);
+
         safeSet(STORAGE_KEYS.THEME, chosen);
-        document.querySelectorAll("[data-theme-choice]").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-theme-choice") === chosen);
+
+        document.querySelectorAll(&quot;[data-theme-choice]&quot;).forEach(b =&gt; {
+
+          b.classList.toggle(&quot;active&quot;, b.getAttribute(&quot;data-theme-choice&quot;) === chosen);
+
         });
+
       }
+
+
 
       function applyLanguage(lang) {
-        state.lang = lang === "en" ? "en" : "kn";
+
+        state.lang = lang === &quot;en&quot; ? &quot;en&quot; : &quot;kn&quot;;
+
         safeSet(STORAGE_KEYS.LANG, state.lang);
+
         document.documentElement.lang = state.lang;
 
-        const logoPath = state.lang === "kn"
-          ? ((APP_CFG.LOGOS && APP_CFG.LOGOS.kn) || "./assets/logo-kn.png")
-          : ((APP_CFG.LOGOS && APP_CFG.LOGOS.en) || "./assets/logo-en.png");
-        document.getElementById("loginBrandLogo").src = logoPath;
-        document.getElementById("dashBrandLogo").src = logoPath;
 
-        document.querySelectorAll("[data-lang-choice]").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-lang-choice") === state.lang);
-        });
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          el.textContent = t(el.getAttribute("data-i18n"));
+
+        const logoPath = state.lang === &quot;kn&quot;
+
+          ? ((APP_CFG.LOGOS &amp;&amp; APP_CFG.LOGOS.kn) || &quot;./assets/logo-kn.png&quot;)
+
+          : ((APP_CFG.LOGOS &amp;&amp; APP_CFG.LOGOS.en) || &quot;./assets/logo-en.png&quot;);
+
+        document.getElementById(&quot;loginBrandLogo&quot;).src = logoPath;
+
+        document.getElementById(&quot;dashBrandLogo&quot;).src = logoPath;
+
+
+
+        document.querySelectorAll(&quot;[data-lang-choice]&quot;).forEach(b =&gt; {
+
+          b.classList.toggle(&quot;active&quot;, b.getAttribute(&quot;data-lang-choice&quot;) === state.lang);
+
         });
 
-        document.getElementById("loginEmail").placeholder = t("phEmail");
-        document.getElementById("chatInput").placeholder = t("chatPlaceholder");
+        document.querySelectorAll(&quot;[data-i18n]&quot;).forEach(el =&gt; {
+
+          el.textContent = t(el.getAttribute(&quot;data-i18n&quot;));
+
+        });
+
+
+
+        document.getElementById(&quot;loginEmail&quot;).placeholder = t(&quot;phEmail&quot;);
+
+        document.getElementById(&quot;chatInput&quot;).placeholder = t(&quot;chatPlaceholder&quot;);
+
+
 
         updateInstallBannerUI();
+
         updateHomeView();
+
         renderChatHistory();
-        renderTypeSuggestions(document.getElementById("chatInput").value);
+
+        renderTypeSuggestions(document.getElementById(&quot;chatInput&quot;).value);
+
       }
+
+
 
       function updateInstallBannerUI() {
-        const banner = document.getElementById("installBanner");
-        const msgEl = document.getElementById("installBannerMsg");
-        const btnEl = document.getElementById("installAppBtn");
-        const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+        const banner = document.getElementById(&quot;installBanner&quot;);
+
+        const msgEl = document.getElementById(&quot;installBannerMsg&quot;);
+
+        const btnEl = document.getElementById(&quot;installAppBtn&quot;);
+
+        const standalone = window.matchMedia(&quot;(display-mode: standalone)&quot;).matches || window.navigator.standalone === true;
+
+
 
         if (state.session || standalone) {
-          banner.classList.add("hidden");
+
+          banner.classList.add(&quot;hidden&quot;);
+
           return;
+
         }
+
         if (state.deferredPrompt) {
-          msgEl.textContent = t("installPrompt");
-          btnEl.textContent = t("installBtn");
-          btnEl.classList.remove("hidden");
-          banner.classList.remove("hidden");
+
+          msgEl.textContent = t(&quot;installPrompt&quot;);
+
+          btnEl.textContent = t(&quot;installBtn&quot;);
+
+          btnEl.classList.remove(&quot;hidden&quot;);
+
+          banner.classList.remove(&quot;hidden&quot;);
+
         } else if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-          msgEl.textContent = t("installManual");
-          btnEl.classList.add("hidden");
-          banner.classList.remove("hidden");
+
+          msgEl.textContent = t(&quot;installManual&quot;);
+
+          btnEl.classList.add(&quot;hidden&quot;);
+
+          banner.classList.remove(&quot;hidden&quot;);
+
         } else {
-          banner.classList.add("hidden");
+
+          banner.classList.add(&quot;hidden&quot;);
+
         }
+
       }
 
-      window.addEventListener("beforeinstallprompt", (e) => {
+
+
+      window.addEventListener(&quot;beforeinstallprompt&quot;, (e) =&gt; {
+
         e.preventDefault();
+
         state.deferredPrompt = e;
+
         updateInstallBannerUI();
+
       });
 
-      document.getElementById("installAppBtn").addEventListener("click", async () => {
+
+
+      document.getElementById(&quot;installAppBtn&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
+
         if (!state.deferredPrompt || state.session) return;
+
         state.deferredPrompt.prompt();
+
         await state.deferredPrompt.userChoice;
+
         state.deferredPrompt = null;
+
         updateInstallBannerUI();
+
       });
+
+
 
       function getSchoolName(sess) {
-        if (!sess) return "";
-        return state.lang === "kn"
-          ? (sess.school_kn || sess.school_en || "")
-          : (sess.school_en || sess.school_kn || "");
+
+        if (!sess) return &quot;&quot;;
+
+        return state.lang === &quot;kn&quot;
+
+          ? (sess.school_kn || sess.school_en || &quot;&quot;)
+
+          : (sess.school_en || sess.school_kn || &quot;&quot;);
+
       }
+
+
 
       function matchesUserMedium(itemMedium) {
-        const userMed = (state.session && state.session.medium) ? state.session.medium.toLowerCase() : "both";
-        const rowMed = String(itemMedium || "both").trim().toLowerCase();
-        if (userMed === "both" || rowMed === "both") return true;
+
+        const userMed = (state.session &amp;&amp; state.session.medium) ? state.session.medium.toLowerCase() : &quot;both&quot;;
+
+        const rowMed = String(itemMedium || &quot;both&quot;).trim().toLowerCase();
+
+        if (userMed === &quot;both&quot; || rowMed === &quot;both&quot;) return true;
+
         return userMed === rowMed;
+
       }
+
+
 
       function getPhotoStorageKey() {
-        const email = (state.session && state.session.email) ? state.session.email.toLowerCase() : "guest";
+
+        const email = (state.session &amp;&amp; state.session.email) ? state.session.email.toLowerCase() : &quot;guest&quot;;
+
         return STORAGE_KEYS.PHOTO_PREFIX + email;
+
       }
+
+
 
       function renderTeacherPhoto() {
+
         const dataUrl = safeGet(getPhotoStorageKey());
-        const imgEl = document.getElementById("profileAvatarImg");
-        const svgEl = document.getElementById("profileAvatarDefaultSvg");
-        const remBtn = document.getElementById("removePhotoBtn");
 
-        const homeImg = document.getElementById("homeWelcomePhotoImg");
-        const homeInit = document.getElementById("homeWelcomeInitial");
-        const nameStr = (state.session && state.session.name) ? String(state.session.name).trim() : "";
-        const initialChar = nameStr ? nameStr.charAt(0).toUpperCase() : "S";
+        const imgEl = document.getElementById(&quot;profileAvatarImg&quot;);
 
-        const navImg = document.getElementById("navProfilePhotoImg");
-        const navSvg = document.getElementById("navProfileDefaultSvg");
+        const svgEl = document.getElementById(&quot;profileAvatarDefaultSvg&quot;);
+
+        const remBtn = document.getElementById(&quot;removePhotoBtn&quot;);
+
+
+
+        const homeImg = document.getElementById(&quot;homeWelcomePhotoImg&quot;);
+
+        const homeInit = document.getElementById(&quot;homeWelcomeInitial&quot;);
+
+        const nameStr = (state.session &amp;&amp; state.session.name) ? String(state.session.name).trim() : &quot;&quot;;
+
+        const initialChar = nameStr ? nameStr.charAt(0).toUpperCase() : &quot;S&quot;;
+
+
+
+        const navImg = document.getElementById(&quot;navProfilePhotoImg&quot;);
+
+        const navSvg = document.getElementById(&quot;navProfileDefaultSvg&quot;);
+
+
 
         if (dataUrl) {
+
           imgEl.src = dataUrl;
-          imgEl.classList.remove("hidden");
-          svgEl.classList.add("hidden");
-          remBtn.classList.remove("hidden");
 
-          if (homeImg && homeInit) {
+          imgEl.classList.remove(&quot;hidden&quot;);
+
+          svgEl.classList.add(&quot;hidden&quot;);
+
+          remBtn.classList.remove(&quot;hidden&quot;);
+
+
+
+          if (homeImg &amp;&amp; homeInit) {
+
             homeImg.src = dataUrl;
-            homeImg.classList.remove("hidden");
-            homeInit.classList.add("hidden");
-          }
-          if (navImg && navSvg) {
-            navImg.src = dataUrl;
-            navImg.classList.remove("hidden");
-            navSvg.classList.add("hidden");
-          }
-        } else {
-          imgEl.src = "";
-          imgEl.classList.add("hidden");
-          svgEl.classList.remove("hidden");
-          remBtn.classList.add("hidden");
 
-          if (homeImg && homeInit) {
-            homeImg.src = "";
-            homeImg.classList.add("hidden");
+            homeImg.classList.remove(&quot;hidden&quot;);
+
+            homeInit.classList.add(&quot;hidden&quot;);
+
+          }
+
+          if (navImg &amp;&amp; navSvg) {
+
+            navImg.src = dataUrl;
+
+            navImg.classList.remove(&quot;hidden&quot;);
+
+            navSvg.classList.add(&quot;hidden&quot;);
+
+          }
+
+        } else {
+
+          imgEl.src = &quot;&quot;;
+
+          imgEl.classList.add(&quot;hidden&quot;);
+
+          svgEl.classList.remove(&quot;hidden&quot;);
+
+          remBtn.classList.add(&quot;hidden&quot;);
+
+
+
+          if (homeImg &amp;&amp; homeInit) {
+
+            homeImg.src = &quot;&quot;;
+
+            homeImg.classList.add(&quot;hidden&quot;);
+
             homeInit.textContent = initialChar;
-            homeInit.classList.remove("hidden");
+
+            homeInit.classList.remove(&quot;hidden&quot;);
+
           }
-          if (navImg && navSvg) {
-            navImg.src = "";
-            navImg.classList.add("hidden");
-            navSvg.classList.remove("hidden");
+
+          if (navImg &amp;&amp; navSvg) {
+
+            navImg.src = &quot;&quot;;
+
+            navImg.classList.add(&quot;hidden&quot;);
+
+            navSvg.classList.remove(&quot;hidden&quot;);
+
           }
+
         }
+
       }
+
+
 
       function compressAndSavePhoto(file) {
-        if (!file || !file.type.startsWith("image/")) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 240;
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
 
-            const canvas = document.createElement("canvas");
+        if (!file || !file.type.startsWith(&quot;image/&quot;)) return;
+
+        const reader = new FileReader();
+
+        reader.onload = (ev) =&gt; {
+
+          const img = new Image();
+
+          img.onload = () =&gt; {
+
+            const maxDim = 240;
+
+            let w = img.width;
+
+            let h = img.height;
+
+            if (w &gt; h &amp;&amp; w &gt; maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+
+            else if (h &gt;= w &amp;&amp; h &gt; maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+
+
+
+            const canvas = document.createElement(&quot;canvas&quot;);
+
             canvas.width = w;
+
             canvas.height = h;
-            const ctx = canvas.getContext("2d");
+
+            const ctx = canvas.getContext(&quot;2d&quot;);
+
             ctx.drawImage(img, 0, 0, w, h);
-            const compressed = canvas.toDataURL("image/jpeg", 0.82);
+
+            const compressed = canvas.toDataURL(&quot;image/jpeg&quot;, 0.82);
+
             safeSet(getPhotoStorageKey(), compressed);
+
             renderTeacherPhoto();
 
-            const profFb = document.getElementById("profileFeedback");
-            profFb.className = "alert-box alert-success";
-            profFb.textContent = t("photoSaved");
-            profFb.classList.remove("hidden");
+
+
+            const profFb = document.getElementById(&quot;profileFeedback&quot;);
+
+            profFb.className = &quot;alert-box alert-success&quot;;
+
+            profFb.textContent = t(&quot;photoSaved&quot;);
+
+            profFb.classList.remove(&quot;hidden&quot;);
+
           };
+
           img.src = ev.target.result;
+
         };
+
         reader.readAsDataURL(file);
+
       }
 
-      const photoInput = document.getElementById("profPhotoFileInput");
-      document.getElementById("profileAvatarBox").addEventListener("click", () => photoInput.click());
-      document.getElementById("profilePhotoCameraBtn").addEventListener("click", () => photoInput.click());
-      document.getElementById("uploadPhotoBtn").addEventListener("click", () => photoInput.click());
-      photoInput.addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) {
+
+
+      const photoInput = document.getElementById(&quot;profPhotoFileInput&quot;);
+
+      document.getElementById(&quot;profileAvatarBox&quot;).addEventListener(&quot;click&quot;, () =&gt; photoInput.click());
+
+      document.getElementById(&quot;profilePhotoCameraBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; photoInput.click());
+
+      document.getElementById(&quot;uploadPhotoBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; photoInput.click());
+
+      photoInput.addEventListener(&quot;change&quot;, (e) =&gt; {
+
+        if (e.target.files &amp;&amp; e.target.files[0]) {
+
           compressAndSavePhoto(e.target.files[0]);
-          e.target.value = "";
+
+          e.target.value = &quot;&quot;;
+
         }
+
       });
-      document.getElementById("removePhotoBtn").addEventListener("click", () => {
+
+      document.getElementById(&quot;removePhotoBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
         safeRemove(getPhotoStorageKey());
+
         renderTeacherPhoto();
+
       });
+
+
 
       function isFeedbackTrigger(linkValue) {
-        const v = String(linkValue || "").trim().toLowerCase();
-        return v === "feedback" || v === "#feedback" || v.startsWith("feedback:");
+
+        const v = String(linkValue || &quot;&quot;).trim().toLowerCase();
+
+        return v === &quot;feedback&quot; || v === &quot;#feedback&quot; || v.startsWith(&quot;feedback:&quot;);
+
       }
+
+
 
       function buildSpecialSlotHTML(label, link, access, eventTitle) {
-        const rawUrl = String(link || "").trim();
-        if (isFeedbackTrigger(rawUrl) && String(access || "").trim().toLowerCase() !== "no access") {
-          return `<button type="button" class="res-btn feedback-btn" data-special-feedback="${esc(eventTitle)}">📝 ${esc(t("btnSpecialFeedback"))}</button>`;
+
+        const rawUrl = String(link || &quot;&quot;).trim();
+
+        if (isFeedbackTrigger(rawUrl) &amp;&amp; String(access || &quot;&quot;).trim().toLowerCase() !== &quot;no access&quot;) {
+
+          return `&lt;button type=&quot;button&quot; class=&quot;res-btn feedback-btn&quot; data-special-feedback=&quot;${esc(eventTitle)}&quot;&gt;📝 ${esc(t(&quot;btnSpecialFeedback&quot;))}&lt;/button&gt;`;
+
         }
+
         return buildResourceButtonHTML(label, rawUrl, access);
+
       }
+
+
 
       function buildResourceButtonHTML(label, link, access, extraClass) {
-        const acc = String(access || "No Access").trim().toLowerCase();
-        const url = String(link || "").trim();
 
-        if (acc === "no access" || !url) {
-          return `<button type="button" class="res-btn locked" disabled>🔒 ${esc(label)}: ${esc(t("btnNoAccess"))}</button>`;
+        const acc = String(access || &quot;No Access&quot;).trim().toLowerCase();
+
+        const url = String(link || &quot;&quot;).trim();
+
+
+
+        if (acc === &quot;no access&quot; || !url) {
+
+          return `&lt;button type=&quot;button&quot; class=&quot;res-btn locked&quot; disabled&gt;🔒 ${esc(label)}: ${esc(t(&quot;btnNoAccess&quot;))}&lt;/button&gt;`;
+
         }
-        if (acc === "download") {
-          return `<a class="res-btn download" href="${esc(url)}" download target="_blank" rel="noopener noreferrer">⬇ ${esc(label)} (${esc(t("btnDownload"))})</a>`;
+
+        if (acc === &quot;download&quot;) {
+
+          return `&lt;a class=&quot;res-btn download&quot; href=&quot;${esc(url)}&quot; download target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;⬇ ${esc(label)} (${esc(t(&quot;btnDownload&quot;))})&lt;/a&gt;`;
+
         }
-        const cls = extraClass ? `res-btn ${extraClass}` : "res-btn see";
-        return `<button type="button" class="${cls}" data-view-url="${esc(url)}" data-view-title="${esc(label)}">👁 ${esc(label)} (${esc(t("btnSee"))})</button>`;
+
+        const cls = extraClass ? `res-btn ${extraClass}` : &quot;res-btn see&quot;;
+
+        return `&lt;button type=&quot;button&quot; class=&quot;${cls}&quot; data-view-url=&quot;${esc(url)}&quot; data-view-title=&quot;${esc(label)}&quot;&gt;👁 ${esc(label)} (${esc(t(&quot;btnSee&quot;))})&lt;/button&gt;`;
+
       }
+
+
 
       function bindViewerButtons(rootEl) {
-        rootEl.querySelectorAll("[data-view-url]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            openProtectedViewer(btn.getAttribute("data-view-url"), btn.getAttribute("data-view-title"));
+
+        rootEl.querySelectorAll(&quot;[data-view-url]&quot;).forEach(btn =&gt; {
+
+          btn.addEventListener(&quot;click&quot;, () =&gt; {
+
+            openProtectedViewer(btn.getAttribute(&quot;data-view-url&quot;), btn.getAttribute(&quot;data-view-title&quot;));
+
           });
+
         });
-        rootEl.querySelectorAll("[data-special-feedback]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            openFeedbackModalWithContext(btn.getAttribute("data-special-feedback") || "");
+
+        rootEl.querySelectorAll(&quot;[data-special-feedback]&quot;).forEach(btn =&gt; {
+
+          btn.addEventListener(&quot;click&quot;, () =&gt; {
+
+            openFeedbackModalWithContext(btn.getAttribute(&quot;data-special-feedback&quot;) || &quot;&quot;);
+
           });
+
         });
+
       }
+
+
 
       function updateHomeView() {
-        const hr = new Date().getHours();
-        const greetKey = (hr >= 5 && hr < 12) ? "greetMorning"
-          : (hr >= 12 && hr < 17) ? "greetAfternoon"
-          : (hr >= 17 && hr < 21) ? "greetEvening" : "greetNight";
 
-        const teacherName = state.session ? state.session.name : "";
+        const hr = new Date().getHours();
+
+        const greetKey = (hr &gt;= 5 &amp;&amp; hr &lt; 12) ? &quot;greetMorning&quot;
+
+          : (hr &gt;= 12 &amp;&amp; hr &lt; 17) ? &quot;greetAfternoon&quot;
+
+          : (hr &gt;= 17 &amp;&amp; hr &lt; 21) ? &quot;greetEvening&quot; : &quot;greetNight&quot;;
+
+
+
+        const teacherName = state.session ? state.session.name : &quot;&quot;;
+
         const schoolName = getSchoolName(state.session);
 
-        document.getElementById("dynamicGreeting").textContent = teacherName
+
+
+        document.getElementById(&quot;dynamicGreeting&quot;).textContent = teacherName
+
           ? `${t(greetKey)}, ${teacherName}`
+
           : t(greetKey);
-        document.getElementById("welcomeSchoolLine").textContent = schoolName;
-        document.getElementById("headerSchoolName").textContent = schoolName;
-        document.getElementById("profileSummarySchool").textContent = schoolName;
+
+        document.getElementById(&quot;welcomeSchoolLine&quot;).textContent = schoolName;
+
+        document.getElementById(&quot;headerSchoolName&quot;).textContent = schoolName;
+
+        document.getElementById(&quot;profileSummarySchool&quot;).textContent = schoolName;
+
         if (state.session) {
-          document.getElementById("profMediumDisplay").value = formatMediumLabel(state.session.medium);
+
+          document.getElementById(&quot;profMediumDisplay&quot;).value = formatMediumLabel(state.session.medium);
+
         }
 
-        const homeInit = document.getElementById("homeWelcomeInitial");
-        const homeImg = document.getElementById("homeWelcomePhotoImg");
-        if (homeInit && homeImg && homeImg.classList.contains("hidden")) {
-          const nameStr = String(teacherName || "").trim();
-          homeInit.textContent = nameStr ? nameStr.charAt(0).toUpperCase() : "S";
+
+
+        const homeInit = document.getElementById(&quot;homeWelcomeInitial&quot;);
+
+        const homeImg = document.getElementById(&quot;homeWelcomePhotoImg&quot;);
+
+        if (homeInit &amp;&amp; homeImg &amp;&amp; homeImg.classList.contains(&quot;hidden&quot;)) {
+
+          const nameStr = String(teacherName || &quot;&quot;).trim();
+
+          homeInit.textContent = nameStr ? nameStr.charAt(0).toUpperCase() : &quot;S&quot;;
+
         }
 
-        const todayList = (state.master.today_special || []).filter(s => matchesUserMedium(s.medium));
-        const todayCard = document.getElementById("homeTodayCard");
-        const wishEl = document.getElementById("welcome2LineWish");
 
-        if (todayList.length > 0) {
+
+        const todayList = (state.master.today_special || []).filter(s =&gt; matchesUserMedium(s.medium));
+
+        const todayCard = document.getElementById(&quot;homeTodayCard&quot;);
+
+        const wishEl = document.getElementById(&quot;welcome2LineWish&quot;);
+
+
+
+        if (todayList.length &gt; 0) {
+
           const firstSp = todayList[0];
-          const firstWish = state.lang === "kn" ? (firstSp.wish_kn || firstSp.wish_en) : (firstSp.wish_en || firstSp.wish_kn);
-          wishEl.textContent = firstWish || t("wish2LineDefault");
 
-          todayCard.innerHTML = todayList.map((sp, idx) => {
-            const evTitle = state.lang === "kn" ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
-            const evWish = state.lang === "kn" ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
+          const firstWish = state.lang === &quot;kn&quot; ? (firstSp.wish_kn || firstSp.wish_en) : (firstSp.wish_en || firstSp.wish_kn);
+
+          wishEl.textContent = firstWish || t(&quot;wish2LineDefault&quot;);
+
+
+
+          todayCard.innerHTML = todayList.map((sp, idx) =&gt; {
+
+            const evTitle = state.lang === &quot;kn&quot; ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
+
+            const evWish = state.lang === &quot;kn&quot; ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
+
             const btnsHTML = [
-              buildSpecialSlotHTML("Simulation", sp.sim_link, sp.sim_access, evTitle),
-              buildSpecialSlotHTML("PDF / Guide", sp.pdf_link, sp.pdf_access, evTitle)
-            ].join("");
+
+              buildSpecialSlotHTML(&quot;Simulation&quot;, sp.sim_link, sp.sim_access, evTitle),
+
+              buildSpecialSlotHTML(&quot;PDF / Guide&quot;, sp.pdf_link, sp.pdf_access, evTitle)
+
+            ].join(&quot;&quot;);
+
+
 
             return `
-              <div style="${idx > 0 ? "margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);" : ""}">
-                <div class="today-home-title">✨ ${esc(t("todayHeading"))}: ${esc(evTitle)}</div>
-                ${evWish ? `<p class="today-home-wish">${esc(evWish)}</p>` : ""}
-                <div class="resource-btn-row">${btnsHTML}</div>
-              </div>
+
+              &lt;div style=&quot;${idx &gt; 0 ? &quot;margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);&quot; : &quot;&quot;}&quot;&gt;
+
+                &lt;div class=&quot;today-home-title&quot;&gt;✨ ${esc(t(&quot;todayHeading&quot;))}: ${esc(evTitle)}&lt;/div&gt;
+
+                ${evWish ? `&lt;p class=&quot;today-home-wish&quot;&gt;${esc(evWish)}&lt;/p&gt;` : &quot;&quot;}
+
+                &lt;div class=&quot;resource-btn-row&quot;&gt;${btnsHTML}&lt;/div&gt;
+
+              &lt;/div&gt;
+
             `;
-          }).join("");
+
+          }).join(&quot;&quot;);
+
+
 
           bindViewerButtons(todayCard);
-          todayCard.classList.remove("hidden");
+
+          todayCard.classList.remove(&quot;hidden&quot;);
+
         } else {
-          wishEl.textContent = t("wish2LineDefault");
-          todayCard.innerHTML = "";
-          todayCard.classList.add("hidden");
+
+          wishEl.textContent = t(&quot;wish2LineDefault&quot;);
+
+          todayCard.innerHTML = &quot;&quot;;
+
+          todayCard.classList.add(&quot;hidden&quot;);
+
         }
+
       }
+
+
 
       /* Mobile-Friendly Viewer Layout + Rotate Button */
+
       function applyViewerZoomFit() {
-        const stage = document.getElementById("viewerStage");
-        const iframe = document.getElementById("viewerIframe");
+
+        const stage = document.getElementById(&quot;viewerStage&quot;);
+
+        const iframe = document.getElementById(&quot;viewerIframe&quot;);
+
         if (!stage || !iframe) return;
 
+
+
         const stageW = stage.clientWidth;
+
         const stageH = stage.clientHeight;
+
         if (!stageW || !stageH) return;
 
+
+
         if (state.viewerRotated) {
+
           iframe.style.width = `${stageH}px`;
+
           iframe.style.height = `${stageW}px`;
-          iframe.style.transform = "rotate(90deg)";
+
+          iframe.style.transform = &quot;rotate(90deg)&quot;;
+
         } else {
-          iframe.style.width = "100%";
-          iframe.style.height = "100%";
-          iframe.style.transform = "none";
+
+          iframe.style.width = &quot;100%&quot;;
+
+          iframe.style.height = &quot;100%&quot;;
+
+          iframe.style.transform = &quot;none&quot;;
+
         }
+
       }
+
+
 
       function openProtectedViewer(url, title) {
-        const modal = document.getElementById("inAppViewerModal");
-        const iframe = document.getElementById("viewerIframe");
+
+        const modal = document.getElementById(&quot;inAppViewerModal&quot;);
+
+        const iframe = document.getElementById(&quot;viewerIframe&quot;);
+
         state.viewerRotated = false;
-        document.getElementById("viewerModalTitle").textContent = title || "Activity Viewer";
-        const cleanUrl = url.toLowerCase().includes(".pdf") && !url.includes("#")
-          ? `${url}#toolbar=0&navpanes=0&view=FitH`
-          : url;
+
+        document.getElementById(&quot;viewerModalTitle&quot;).textContent = title || &quot;Activity Viewer&quot;;
+
+        let embedUrl = String(url || &quot;&quot;).trim();
+
+        if (embedUrl.includes(&quot;drive.google.com/file/d/&quot;)) {
+
+          embedUrl = embedUrl.replace(/\/view.*$/, &quot;/preview&quot;);
+
+        } else if (embedUrl.includes(&quot;docs.google.com/presentation/&quot;) &amp;&amp; embedUrl.includes(&quot;/edit&quot;)) {
+
+          embedUrl = embedUrl.replace(/\/edit.*$/, &quot;/preview&quot;);
+
+        }
+
+        const cleanUrl = embedUrl.toLowerCase().includes(&quot;.pdf&quot;) &amp;&amp; !embedUrl.includes(&quot;#&quot;)
+
+          ? `${embedUrl}#toolbar=0&amp;navpanes=0&amp;view=FitH`
+
+          : embedUrl;
+
         iframe.src = cleanUrl;
-        modal.classList.remove("hidden");
+
+        modal.classList.remove(&quot;hidden&quot;);
+
         requestAnimationFrame(applyViewerZoomFit);
+
       }
 
-      window.addEventListener("resize", () => {
-        if (!document.getElementById("inAppViewerModal").classList.contains("hidden")) {
+
+
+      window.addEventListener(&quot;resize&quot;, () =&gt; {
+
+        if (!document.getElementById(&quot;inAppViewerModal&quot;).classList.contains(&quot;hidden&quot;)) {
+
           applyViewerZoomFit();
+
         }
+
       });
 
-      document.getElementById("fitViewerBtn").addEventListener("click", () => {
+
+
+      document.getElementById(&quot;fitViewerBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
         state.viewerRotated = false;
+
         applyViewerZoomFit();
+
       });
 
-      document.getElementById("rotateViewerBtn").addEventListener("click", () => {
+
+
+      document.getElementById(&quot;rotateViewerBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
         state.viewerRotated = !state.viewerRotated;
+
         applyViewerZoomFit();
+
       });
 
-      document.getElementById("fullViewerBtn").addEventListener("click", () => {
-        const card = document.getElementById("viewerCard");
-        if (!document.fullscreenElement && card.requestFullscreen) {
-          card.requestFullscreen().then(applyViewerZoomFit).catch(() => {});
-        } else if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().then(applyViewerZoomFit).catch(() => {});
+
+
+      document.getElementById(&quot;fullViewerBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        const card = document.getElementById(&quot;viewerCard&quot;);
+
+        if (!document.fullscreenElement &amp;&amp; card.requestFullscreen) {
+
+          card.requestFullscreen().then(applyViewerZoomFit).catch(() =&gt; {});
+
+        } else if (document.fullscreenElement &amp;&amp; document.exitFullscreen) {
+
+          document.exitFullscreen().then(applyViewerZoomFit).catch(() =&gt; {});
+
         }
+
       });
 
-      document.getElementById("closeViewerBtn").addEventListener("click", () => {
+
+
+      document.getElementById(&quot;closeViewerBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
         state.viewerRotated = false;
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
+
+        if (document.fullscreenElement &amp;&amp; document.exitFullscreen) {
+
+          document.exitFullscreen().catch(() =&gt; {});
+
         }
-        document.getElementById("inAppViewerModal").classList.add("hidden");
-        document.getElementById("viewerIframe").src = "about:blank";
+
+        document.getElementById(&quot;inAppViewerModal&quot;).classList.add(&quot;hidden&quot;);
+
+        document.getElementById(&quot;viewerIframe&quot;).src = &quot;about:blank&quot;;
+
       });
+
+
 
       function forceLogout(alertMsg) {
+
         safeRemove(STORAGE_KEYS.SESSION);
+
         state.session = null;
+
         state.masterFetchedAt = 0;
-        document.getElementById("appView").classList.add("hidden");
-        document.getElementById("loginView").classList.remove("hidden");
+
+        document.getElementById(&quot;appView&quot;).classList.add(&quot;hidden&quot;);
+
+        document.getElementById(&quot;loginView&quot;).classList.remove(&quot;hidden&quot;);
+
         updateInstallBannerUI();
+
         if (alertMsg) {
-          const fb = document.getElementById("loginFeedback");
+
+          const fb = document.getElementById(&quot;loginFeedback&quot;);
+
           fb.textContent = alertMsg;
-          fb.classList.remove("hidden");
+
+          fb.classList.remove(&quot;hidden&quot;);
+
         }
+
       }
+
+
 
       async function fetchMasterContent(forceRefresh) {
-        if (!API_URL) throw new Error("NO_API_URL");
+
+        if (!API_URL) throw new Error(&quot;NO_API_URL&quot;);
+
         if (!state.session || !state.session.email) {
-          forceLogout(t("errDeviceCleared"));
-          throw new Error("UNAUTHORIZED");
+
+          forceLogout(t(&quot;errDeviceCleared&quot;));
+
+          throw new Error(&quot;UNAUTHORIZED&quot;);
+
         }
+
+
 
         const now = Date.now();
-        if (!forceRefresh && state.masterFetchedAt && (now - state.masterFetchedAt < CLIENT_CACHE_MS) && Array.isArray(state.master.topics) && state.master.topics.length > 0) {
+
+        if (!forceRefresh &amp;&amp; state.masterFetchedAt &amp;&amp; (now - state.masterFetchedAt &lt; CLIENT_CACHE_MS) &amp;&amp; Array.isArray(state.master.topics) &amp;&amp; state.master.topics.length &gt; 0) {
+
           return state.master;
+
         }
+
+
 
         const email = encodeURIComponent(state.session.email);
+
         const devId = encodeURIComponent(getDeviceId());
-        const res = await fetch(`${API_URL}?action=getActivities&email=${email}&device_id=${devId}&_ts=${now}`);
-        if (!res.ok) throw new Error("HTTP_" + res.status);
+
+        const res = await fetch(`${API_URL}?action=getActivities&amp;email=${email}&amp;device_id=${devId}&amp;_ts=${now}`);
+
+        if (!res.ok) throw new Error(&quot;HTTP_&quot; + res.status);
+
         const data = await res.json();
 
+
+
         if (!data || data.success === false) {
-          if (data && data.unauthorized) {
-            forceLogout(t("errDeviceCleared"));
+
+          if (data &amp;&amp; data.unauthorized) {
+
+            forceLogout(t(&quot;errDeviceCleared&quot;));
+
           }
-          throw new Error("API_ERR");
+
+          throw new Error(&quot;API_ERR&quot;);
+
         }
+
+
 
         if (data.teacher) {
+
           state.session = { ...state.session, ...data.teacher };
+
           safeSet(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+
         }
+
+
 
         state.master = {
-          today_date: data.today_date || "",
+
+          today_date: data.today_date || &quot;&quot;,
+
           topics: Array.isArray(data.topics) ? data.topics : [],
+
           special_days: Array.isArray(data.special_days) ? data.special_days : [],
+
           today_special: Array.isArray(data.today_special) ? data.today_special : [],
+
           scientists: Array.isArray(data.scientists) ? data.scientists : []
+
         };
+
         state.masterFetchedAt = now;
+
         updateHomeView();
-        renderTypeSuggestions(document.getElementById("chatInput").value);
+
+        renderTypeSuggestions(document.getElementById(&quot;chatInput&quot;).value);
+
         return state.master;
+
       }
+
+
 
       async function verifyLiveDeviceOrLogout() {
+
         if (!state.session || !state.session.email || !API_URL) return;
+
         const devId = getDeviceId();
+
         try {
-          const res = await fetch(`${API_URL}?action=checkSession&email=${encodeURIComponent(state.session.email)}&device_id=${encodeURIComponent(devId)}&_ts=${Date.now()}`);
+
+          const res = await fetch(`${API_URL}?action=checkSession&amp;email=${encodeURIComponent(state.session.email)}&amp;device_id=${encodeURIComponent(devId)}&amp;_ts=${Date.now()}`);
+
           if (!res.ok) return;
+
           const data = await res.json();
-          if (data && data.valid === false) {
-            forceLogout(t("errDeviceCleared"));
-          } else if (data && data.valid === true && data.teacher) {
+
+          if (data &amp;&amp; data.valid === false) {
+
+            forceLogout(t(&quot;errDeviceCleared&quot;));
+
+          } else if (data &amp;&amp; data.valid === true &amp;&amp; data.teacher) {
+
             state.session = { ...state.session, ...data.teacher };
+
             safeSet(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+
             updateHomeView();
+
           }
+
         } catch (e) {}
+
       }
+
+
 
       function normalizeMonthValue(rawVal) {
-        const s = String(rawVal || "").trim().toLowerCase();
+
+        const s = String(rawVal || &quot;&quot;).trim().toLowerCase();
+
         if (!s) return 0;
+
         const num = Number(s);
-        if (!isNaN(num) && num >= 1 && num <= 12) return num;
+
+        if (!isNaN(num) &amp;&amp; num &gt;= 1 &amp;&amp; num &lt;= 12) return num;
+
         const monthMap = {
+
           jan: 1, january: 1, ಜನವರಿ: 1,
+
           feb: 2, february: 2, ಫೆಬ್ರವರಿ: 2,
+
           mar: 3, march: 3, ಮಾರ್ಚ್: 3,
+
           apr: 4, april: 4, ಏಪ್ರಿಲ್: 4,
+
           may: 5, ಮೇ: 5,
+
           jun: 6, june: 6, ಜೂನ್: 6,
+
           jul: 7, july: 7, ಜುಲೈ: 7,
+
           aug: 8, august: 8, ಆಗಸ್ಟ್: 8,
+
           sep: 9, sept: 9, september: 9, ಸೆಪ್ಟೆಂಬರ್: 9,
+
           oct: 10, october: 10, ಅಕ್ಟೋಬರ್: 10,
+
           nov: 11, november: 11, ನವೆಂಬರ್: 11,
+
           dec: 12, december: 12, ಡಿಸೆಂಬರ್: 12
+
         };
+
         return monthMap[s] || 0;
+
       }
+
+
 
       function getCurrentMonthNumber() {
-        if (state.master && state.master.today_date) {
-          const parts = String(state.master.today_date).split("-");
-          if (parts.length >= 2) {
+
+        if (state.master &amp;&amp; state.master.today_date) {
+
+          const parts = String(state.master.today_date).split(&quot;-&quot;);
+
+          if (parts.length &gt;= 2) {
+
             const m = Number(parts[1]);
-            if (m >= 1 && m <= 12) return m;
+
+            if (m &gt;= 1 &amp;&amp; m &lt;= 12) return m;
+
           }
+
         }
+
         return new Date().getMonth() + 1;
+
       }
+
+
 
       function getBirthMonthScientists(allScientists, maxCount) {
+
         const curMonth = getCurrentMonthNumber();
-        const eligible = (allScientists || []).filter(s => matchesUserMedium(s.medium));
-        const monthMatches = eligible.filter(s => normalizeMonthValue(s.birth_month) === curMonth);
-        if (monthMatches.length > 0) {
+
+        const eligible = (allScientists || []).filter(s =&gt; matchesUserMedium(s.medium));
+
+        const monthMatches = eligible.filter(s =&gt; normalizeMonthValue(s.birth_month) === curMonth);
+
+        if (monthMatches.length &gt; 0) {
+
           return { rows: monthMatches.slice(0, maxCount), isBirthdayMatch: true };
+
         }
+
         return { rows: eligible.slice(0, maxCount), isBirthdayMatch: false };
+
       }
+
+
 
       function renderTopicRowCardHTML(row) {
-        const title = state.lang === "kn" ? (row.topic_name_kn || row.topic_name_en) : (row.topic_name_en || row.topic_name_kn);
-        const grade = state.lang === "kn" ? (row.grade_kn || row.grade_en) : (row.grade_en || row.grade_kn);
+
+        const title = state.lang === &quot;kn&quot; ? (row.topic_name_kn || row.topic_name_en) : (row.topic_name_en || row.topic_name_kn);
+
+        const grade = state.lang === &quot;kn&quot; ? (row.grade_kn || row.grade_en) : (row.grade_en || row.grade_kn);
+
+
 
         const buttons = [
-          buildResourceButtonHTML("PPT", row.ppt_link, row.ppt_access),
-          buildResourceButtonHTML("Simulation", row.sim_link, row.sim_access),
-          buildResourceButtonHTML("Worksheet", row.worksheet_link, row.worksheet_access),
-          row.extra_link || String(row.extra_access || "").toLowerCase() !== "no access"
-            ? buildResourceButtonHTML(row.extra_type || "Extra", row.extra_link, row.extra_access)
-            : ""
-        ].join("");
+
+          buildResourceButtonHTML(&quot;PPT&quot;, row.ppt_link, row.ppt_access),
+
+          buildResourceButtonHTML(&quot;Simulation&quot;, row.sim_link, row.sim_access),
+
+          buildResourceButtonHTML(&quot;Worksheet&quot;, row.worksheet_link, row.worksheet_access),
+
+          row.extra_link || String(row.extra_access || &quot;&quot;).toLowerCase() !== &quot;no access&quot;
+
+            ? buildResourceButtonHTML(row.extra_type || &quot;Extra&quot;, row.extra_link, row.extra_access)
+
+            : &quot;&quot;
+
+        ].join(&quot;&quot;);
+
+
 
         return `
-          <div class="row-result-card">
-            <div class="row-result-title">${row.topic_id ? `[${esc(row.topic_id)}] ` : ""}${esc(title)}</div>
-            ${grade ? `<div class="row-result-meta">${esc(grade)}</div>` : ""}
-            <div class="resource-btn-row">${buttons}</div>
-          </div>
+
+          &lt;div class=&quot;row-result-card&quot;&gt;
+
+            &lt;div class=&quot;row-result-title&quot;&gt;${row.topic_id ? `[${esc(row.topic_id)}] ` : &quot;&quot;}${esc(title)}&lt;/div&gt;
+
+            ${grade ? `&lt;div class=&quot;row-result-meta&quot;&gt;${esc(grade)}&lt;/div&gt;` : &quot;&quot;}
+
+            &lt;div class=&quot;resource-btn-row&quot;&gt;${buttons}&lt;/div&gt;
+
+          &lt;/div&gt;
+
         `;
+
       }
+
+
 
       function renderScientistCardHTML(sci) {
-        const name = state.lang === "kn" ? (sci.name_kn || sci.name_en) : (sci.name_en || sci.name_kn);
-        const bio = state.lang === "kn" ? (sci.biodata_kn || sci.biodata_en) : (sci.biodata_en || sci.biodata_kn);
-        const fact = state.lang === "kn" ? (sci.interesting_fact_kn || sci.interesting_fact_en) : (sci.interesting_fact_en || sci.interesting_fact_kn);
-        const expTitle = state.lang === "kn" ? (sci.experiment_title_kn || sci.experiment_title_en) : (sci.experiment_title_en || sci.experiment_title_kn);
+
+        const name = state.lang === &quot;kn&quot; ? (sci.name_kn || sci.name_en) : (sci.name_en || sci.name_kn);
+
+        const bio = state.lang === &quot;kn&quot; ? (sci.biodata_kn || sci.biodata_en) : (sci.biodata_en || sci.biodata_kn);
+
+        const fact = state.lang === &quot;kn&quot; ? (sci.interesting_fact_kn || sci.interesting_fact_en) : (sci.interesting_fact_en || sci.interesting_fact_kn);
+
+        const expTitle = state.lang === &quot;kn&quot; ? (sci.experiment_title_kn || sci.experiment_title_en) : (sci.experiment_title_en || sci.experiment_title_kn);
+
+
 
         const buttons = [
-          buildResourceButtonHTML(t("btnSciExperiment"), sci.experiment_link, sci.experiment_access),
-          buildResourceButtonHTML(t("btnSciPdf"), sci.pdf_link, sci.pdf_access),
-          buildResourceButtonHTML(t("btnSciExplore"), sci.explore_link, sci.explore_access, "explore")
-        ].join("");
+
+          buildResourceButtonHTML(t(&quot;btnSciExperiment&quot;), sci.experiment_link, sci.experiment_access),
+
+          buildResourceButtonHTML(t(&quot;btnSciPdf&quot;), sci.pdf_link, sci.pdf_access),
+
+          buildResourceButtonHTML(t(&quot;btnSciExplore&quot;), sci.explore_link, sci.explore_access, &quot;explore&quot;)
+
+        ].join(&quot;&quot;);
+
+
 
         return `
-          <div class="row-result-card">
-            <div class="row-result-title">🔬 ${esc(name)}</div>
-            ${bio ? `<div class="sci-section-block"><strong>${esc(t("sciBiodataLabel"))}</strong> ${esc(bio)}</div>` : ""}
-            ${fact ? `<div class="sci-fact-box"><strong>${esc(t("sciFactLabel"))}</strong> ${esc(fact)}</div>` : ""}
-            ${expTitle ? `<div class="sci-exp-title">${esc(t("sciExpLabel"))} ${esc(expTitle)}</div>` : ""}
-            <div class="resource-btn-row">${buttons}</div>
-          </div>
+
+          &lt;div class=&quot;row-result-card&quot;&gt;
+
+            &lt;div class=&quot;row-result-title&quot;&gt;🔬 ${esc(name)}&lt;/div&gt;
+
+            ${bio ? `&lt;div class=&quot;sci-section-block&quot;&gt;&lt;strong&gt;${esc(t(&quot;sciBiodataLabel&quot;))}&lt;/strong&gt; ${esc(bio)}&lt;/div&gt;` : &quot;&quot;}
+
+            ${fact ? `&lt;div class=&quot;sci-fact-box&quot;&gt;&lt;strong&gt;${esc(t(&quot;sciFactLabel&quot;))}&lt;/strong&gt; ${esc(fact)}&lt;/div&gt;` : &quot;&quot;}
+
+            ${expTitle ? `&lt;div class=&quot;sci-exp-title&quot;&gt;${esc(t(&quot;sciExpLabel&quot;))} ${esc(expTitle)}&lt;/div&gt;` : &quot;&quot;}
+
+            &lt;div class=&quot;resource-btn-row&quot;&gt;${buttons}&lt;/div&gt;
+
+          &lt;/div&gt;
+
         `;
+
       }
+
+
 
       function renderSpecialCardHTML(sp) {
-        const title = state.lang === "kn" ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
-        const wish = state.lang === "kn" ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
+
+        const title = state.lang === &quot;kn&quot; ? (sp.event_title_kn || sp.event_title_en) : (sp.event_title_en || sp.event_title_kn);
+
+        const wish = state.lang === &quot;kn&quot; ? (sp.wish_kn || sp.wish_en) : (sp.wish_en || sp.wish_kn);
+
         const buttons = [
-          buildSpecialSlotHTML("Simulation", sp.sim_link, sp.sim_access, title),
-          buildSpecialSlotHTML("PDF / Guide", sp.pdf_link, sp.pdf_access, title)
-        ].join("");
+
+          buildSpecialSlotHTML(&quot;Simulation&quot;, sp.sim_link, sp.sim_access, title),
+
+          buildSpecialSlotHTML(&quot;PDF / Guide&quot;, sp.pdf_link, sp.pdf_access, title)
+
+        ].join(&quot;&quot;);
+
+
 
         return `
-          <div class="row-result-card">
-            <div class="row-result-title">${esc(title)}</div>
-            ${wish ? `<div class="row-result-meta" style="color:var(--text-secondary);margin-top:4px;">${esc(wish)}</div>` : ""}
-            <div class="resource-btn-row">${buttons}</div>
-          </div>
+
+          &lt;div class=&quot;row-result-card&quot;&gt;
+
+            &lt;div class=&quot;row-result-title&quot;&gt;${esc(title)}&lt;/div&gt;
+
+            ${wish ? `&lt;div class=&quot;row-result-meta&quot; style=&quot;color:var(--text-secondary);margin-top:4px;&quot;&gt;${esc(wish)}&lt;/div&gt;` : &quot;&quot;}
+
+            &lt;div class=&quot;resource-btn-row&quot;&gt;${buttons}&lt;/div&gt;
+
+          &lt;/div&gt;
+
         `;
+
       }
+
+
 
       function getChatKey() {
-        const email = (state.session && state.session.email) ? state.session.email.toLowerCase() : "guest";
+
+        const email = (state.session &amp;&amp; state.session.email) ? state.session.email.toLowerCase() : &quot;guest&quot;;
+
         return STORAGE_KEYS.CHAT_PREFIX + email;
+
       }
+
+
 
       function loadChatHistory() {
+
         const list = safeGetJSON(getChatKey());
+
         return Array.isArray(list) ? list.slice(-50) : [];
+
       }
+
+
 
       function saveChatHistory(list) {
+
         safeSet(getChatKey(), JSON.stringify(list.slice(-50)));
+
       }
+
+
 
       function renderChatHistory() {
-        const container = document.getElementById("chatMessages");
+
+        const container = document.getElementById(&quot;chatMessages&quot;);
+
         const history = loadChatHistory();
 
+
+
         if (!history.length) {
+
           saveChatHistory([{
-            role: "bot",
-            type: "text",
+
+            role: &quot;bot&quot;,
+
+            type: &quot;text&quot;,
+
             textKn: I18N.kn.chatWelcome,
+
             textEn: I18N.en.chatWelcome,
+
             time: formatTime(new Date())
+
           }]);
+
           return renderChatHistory();
+
         }
 
-        container.innerHTML = history.map(msg => {
-          const isUser = msg.role === "user";
-          let inner = "";
-          if (msg.type === "topic_rows" && Array.isArray(msg.rows)) {
-            inner = `<div><strong>${esc(t("resultsHeading"))} (${msg.rows.length})</strong></div>` +
-              msg.rows.map(renderTopicRowCardHTML).join("");
-          } else if (msg.type === "scientist_rows" && Array.isArray(msg.rows)) {
-            const heading = msg.isBirthdaySpotlight ? t("scientistsHeading") : t("scientistsSearchHeading");
-            const hint = msg.showMoreHint ? `<div style="margin-top:8px;font-size:12px;color:var(--text-muted);">${esc(t("scientistsMoreHint"))}</div>` : "";
-            inner = `<div><strong>${esc(heading)} (${msg.rows.length})</strong></div>` +
-              msg.rows.map(renderScientistCardHTML).join("") + hint;
-          } else if (msg.type === "mixed_rows") {
-            const tPart = (Array.isArray(msg.topicRows) && msg.topicRows.length)
-              ? `<div><strong>${esc(t("resultsHeading"))} (${msg.topicRows.length})</strong></div>` + msg.topicRows.map(renderTopicRowCardHTML).join("")
-              : "";
-            const sPart = (Array.isArray(msg.sciRows) && msg.sciRows.length)
-              ? `<div style="${tPart ? "margin-top:12px;" : ""}"><strong>${esc(t("scientistsSearchHeading"))} (${msg.sciRows.length})</strong></div>` + msg.sciRows.map(renderScientistCardHTML).join("")
-              : "";
+
+
+        container.innerHTML = history.map(msg =&gt; {
+
+          const isUser = msg.role === &quot;user&quot;;
+
+          let inner = &quot;&quot;;
+
+          if (msg.type === &quot;topic_rows&quot; &amp;&amp; Array.isArray(msg.rows)) {
+
+            inner = `&lt;div&gt;&lt;strong&gt;${esc(t(&quot;resultsHeading&quot;))} (${msg.rows.length})&lt;/strong&gt;&lt;/div&gt;` +
+
+              msg.rows.map(renderTopicRowCardHTML).join(&quot;&quot;);
+
+          } else if (msg.type === &quot;scientist_rows&quot; &amp;&amp; Array.isArray(msg.rows)) {
+
+            const heading = msg.isBirthdaySpotlight ? t(&quot;scientistsHeading&quot;) : t(&quot;scientistsSearchHeading&quot;);
+
+            const hint = msg.showMoreHint ? `&lt;div style=&quot;margin-top:8px;font-size:12px;color:var(--text-muted);&quot;&gt;${esc(t(&quot;scientistsMoreHint&quot;))}&lt;/div&gt;` : &quot;&quot;;
+
+            inner = `&lt;div&gt;&lt;strong&gt;${esc(heading)} (${msg.rows.length})&lt;/strong&gt;&lt;/div&gt;` +
+
+              msg.rows.map(renderScientistCardHTML).join(&quot;&quot;) + hint;
+
+          } else if (msg.type === &quot;mixed_rows&quot;) {
+
+            const tPart = (Array.isArray(msg.topicRows) &amp;&amp; msg.topicRows.length)
+
+              ? `&lt;div&gt;&lt;strong&gt;${esc(t(&quot;resultsHeading&quot;))} (${msg.topicRows.length})&lt;/strong&gt;&lt;/div&gt;` + msg.topicRows.map(renderTopicRowCardHTML).join(&quot;&quot;)
+
+              : &quot;&quot;;
+
+            const sPart = (Array.isArray(msg.sciRows) &amp;&amp; msg.sciRows.length)
+
+              ? `&lt;div style=&quot;${tPart ? &quot;margin-top:12px;&quot; : &quot;&quot;}&quot;&gt;&lt;strong&gt;${esc(t(&quot;scientistsSearchHeading&quot;))} (${msg.sciRows.length})&lt;/strong&gt;&lt;/div&gt;` + msg.sciRows.map(renderScientistCardHTML).join(&quot;&quot;)
+
+              : &quot;&quot;;
+
             inner = tPart + sPart;
-          } else if (msg.type === "special_rows" && Array.isArray(msg.rows)) {
-            inner = `<div><strong>${esc(t("todayHeading"))}</strong></div>` +
-              msg.rows.map(renderSpecialCardHTML).join("");
+
+          } else if (msg.type === &quot;special_rows&quot; &amp;&amp; Array.isArray(msg.rows)) {
+
+            inner = `&lt;div&gt;&lt;strong&gt;${esc(t(&quot;todayHeading&quot;))}&lt;/strong&gt;&lt;/div&gt;` +
+
+              msg.rows.map(renderSpecialCardHTML).join(&quot;&quot;);
+
           } else {
-            const txt = isUser ? msg.text : (state.lang === "kn" ? (msg.textKn || msg.text) : (msg.textEn || msg.text));
-            inner = `<div>${esc(txt)}</div>`;
+
+            const txt = isUser ? msg.text : (state.lang === &quot;kn&quot; ? (msg.textKn || msg.text) : (msg.textEn || msg.text));
+
+            inner = `&lt;div&gt;${esc(txt)}&lt;/div&gt;`;
+
           }
+
           return `
-            <div class="msg-row ${isUser ? "user" : "bot"}">
-              <div class="msg-bubble">${inner}</div>
-              <div class="msg-time">${esc(msg.time)}</div>
-            </div>
+
+            &lt;div class=&quot;msg-row ${isUser ? &quot;user&quot; : &quot;bot&quot;}&quot;&gt;
+
+              &lt;div class=&quot;msg-bubble&quot;&gt;${inner}&lt;/div&gt;
+
+              &lt;div class=&quot;msg-time&quot;&gt;${esc(msg.time)}&lt;/div&gt;
+
+            &lt;/div&gt;
+
           `;
-        }).join("");
+
+        }).join(&quot;&quot;);
+
+
 
         bindViewerButtons(container);
+
         container.scrollTop = container.scrollHeight;
+
       }
+
+
 
       function pushChat(entry) {
+
         const h = loadChatHistory();
+
         h.push(entry);
+
         saveChatHistory(h);
+
         renderChatHistory();
+
       }
+
+
 
       /* Typo-tolerant token matcher (exact substring + prefix/edit distance for spelling mistakes) */
+
       function isFuzzyWordMatch(word, hayWords, rawHay) {
+
         if (!word) return true;
+
         if (rawHay.includes(word)) return true;
+
         for (const hw of hayWords) {
-          if (word.length >= 2 && hw.startsWith(word)) return true;
-          if (word.length >= 3 && Math.abs(hw.length - word.length) <= 1) {
+
+          if (word.length &gt;= 2 &amp;&amp; hw.startsWith(word)) return true;
+
+          if (word.length &gt;= 3 &amp;&amp; Math.abs(hw.length - word.length) &lt;= 1) {
+
             let diff = 0;
+
             let i = 0, j = 0;
-            while (i < word.length && j < hw.length) {
+
+            while (i &lt; word.length &amp;&amp; j &lt; hw.length) {
+
               if (word[i] === hw[j]) {
+
                 i++; j++;
+
               } else {
+
                 diff++;
-                if (diff > 1) break;
-                if (word.length > hw.length) i++;
-                else if (hw.length > word.length) j++;
+
+                if (diff &gt; 1) break;
+
+                if (word.length &gt; hw.length) i++;
+
+                else if (hw.length &gt; word.length) j++;
+
                 else { i++; j++; }
+
               }
+
             }
-            if (i < word.length || j < hw.length) diff++;
-            if (diff <= 1) return true;
+
+            if (i &lt; word.length || j &lt; hw.length) diff++;
+
+            if (diff &lt;= 1) return true;
+
           }
+
         }
+
         return false;
+
       }
+
+
 
       function matchesQueryFuzzy(haystackText, query) {
-        const q = String(query || "").trim().toLowerCase();
+
+        const q = String(query || &quot;&quot;).trim().toLowerCase();
+
         if (!q) return false;
-        const rawHay = String(haystackText || "").toLowerCase();
+
+        const rawHay = String(haystackText || &quot;&quot;).toLowerCase();
+
         if (rawHay.includes(q)) return true;
+
         const tokens = q.split(/\s+/).filter(Boolean);
+
         const hayWords = rawHay.split(/[^a-z0-9\u0C80-\u0CFF]+/).filter(Boolean);
-        return tokens.every(tok => isFuzzyWordMatch(tok, hayWords, rawHay));
+
+        return tokens.every(tok =&gt; isFuzzyWordMatch(tok, hayWords, rawHay));
+
       }
+
+
 
       function searchTopicRows(rows, query) {
-        return rows.filter(r => {
+
+        return rows.filter(r =&gt; {
+
           if (!matchesUserMedium(r.medium)) return false;
+
           const hay = [
+
             r.topic_id, r.grade_kn, r.grade_en,
+
             r.topic_name_kn, r.topic_name_en, r.search_keywords
-          ].join(" ");
+
+          ].join(&quot; &quot;);
+
           return matchesQueryFuzzy(hay, query);
+
         });
+
       }
+
+
 
       function searchScientistRows(rows, query) {
-        return rows.filter(s => {
+
+        return rows.filter(s =&gt; {
+
           if (!matchesUserMedium(s.medium)) return false;
+
           const hay = [
+
             s.scientist_id, s.name_kn, s.name_en,
+
             s.experiment_title_kn, s.experiment_title_en,
+
             s.biodata_kn, s.biodata_en,
+
             s.interesting_fact_kn, s.interesting_fact_en,
+
             s.search_keywords
-          ].join(" ");
+
+          ].join(&quot; &quot;);
+
           return matchesQueryFuzzy(hay, query);
+
         });
+
       }
+
+
 
       /* Suggest 3 to 4 related scientists while typing in chat */
+
       function renderTypeSuggestions(rawQuery) {
-        const bar = document.getElementById("typeSuggestionsBar");
-        const q = String(rawQuery || "").trim().toLowerCase();
+
+        const bar = document.getElementById(&quot;typeSuggestionsBar&quot;);
+
+        const q = String(rawQuery || &quot;&quot;).trim().toLowerCase();
+
         if (!q) {
-          bar.classList.add("hidden");
-          bar.innerHTML = "";
+
+          bar.classList.add(&quot;hidden&quot;);
+
+          bar.innerHTML = &quot;&quot;;
+
           return;
+
         }
 
-        const eligibleSci = (state.master.scientists || []).filter(s => matchesUserMedium(s.medium));
+
+
+        const eligibleSci = (state.master.scientists || []).filter(s =&gt; matchesUserMedium(s.medium));
+
         if (!eligibleSci.length) {
-          bar.classList.add("hidden");
-          bar.innerHTML = "";
+
+          bar.classList.add(&quot;hidden&quot;);
+
+          bar.innerHTML = &quot;&quot;;
+
           return;
+
         }
+
+
 
         const seen = new Set();
+
         const suggestions = [];
 
+
+
         for (const s of eligibleSci) {
-          const label = state.lang === "kn"
-            ? (s.name_kn || s.name_en || "")
-            : (s.name_en || s.name_kn || "");
-          const hay = [s.scientist_id, s.name_kn, s.name_en, s.experiment_title_kn, s.experiment_title_en, s.search_keywords].join(" ");
-          if (label && matchesQueryFuzzy(hay, q) && !seen.has(label.toLowerCase())) {
+
+          const label = state.lang === &quot;kn&quot;
+
+            ? (s.name_kn || s.name_en || &quot;&quot;)
+
+            : (s.name_en || s.name_kn || &quot;&quot;);
+
+          const hay = [s.scientist_id, s.name_kn, s.name_en, s.experiment_title_kn, s.experiment_title_en, s.search_keywords].join(&quot; &quot;);
+
+          if (label &amp;&amp; matchesQueryFuzzy(hay, q) &amp;&amp; !seen.has(label.toLowerCase())) {
+
             seen.add(label.toLowerCase());
+
             suggestions.push(label);
-            if (suggestions.length >= 4) break;
+
+            if (suggestions.length &gt;= 4) break;
+
           }
+
         }
+
+
 
         /* Fill up to 3–4 related scientist choices so teachers always see related options */
-        if (suggestions.length < 3) {
+
+        if (suggestions.length &lt; 3) {
+
           for (const s of eligibleSci) {
-            if (suggestions.length >= 4) break;
-            const label = state.lang === "kn"
-              ? (s.name_kn || s.name_en || "")
-              : (s.name_en || s.name_kn || "");
-            if (label && !seen.has(label.toLowerCase())) {
+
+            if (suggestions.length &gt;= 4) break;
+
+            const label = state.lang === &quot;kn&quot;
+
+              ? (s.name_kn || s.name_en || &quot;&quot;)
+
+              : (s.name_en || s.name_kn || &quot;&quot;);
+
+            if (label &amp;&amp; !seen.has(label.toLowerCase())) {
+
               seen.add(label.toLowerCase());
+
               suggestions.push(label);
+
             }
+
           }
+
         }
+
+
 
         const finalList = suggestions.slice(0, 4);
+
         if (!finalList.length) {
-          bar.classList.add("hidden");
-          bar.innerHTML = "";
+
+          bar.classList.add(&quot;hidden&quot;);
+
+          bar.innerHTML = &quot;&quot;;
+
           return;
+
         }
 
-        bar.innerHTML = finalList.map(name =>
-          `<button type="button" class="suggestion-chip" data-suggest-val="${esc(name)}">🔬 ${esc(name)}</button>`
-        ).join("");
-        bar.classList.remove("hidden");
 
-        bar.querySelectorAll("[data-suggest-val]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const chosen = btn.getAttribute("data-suggest-val");
-            document.getElementById("chatInput").value = "";
-            renderTypeSuggestions("");
+
+        bar.innerHTML = finalList.map(name =&gt;
+
+          `&lt;button type=&quot;button&quot; class=&quot;suggestion-chip&quot; data-suggest-val=&quot;${esc(name)}&quot;&gt;🔬 ${esc(name)}&lt;/button&gt;`
+
+        ).join(&quot;&quot;);
+
+        bar.classList.remove(&quot;hidden&quot;);
+
+
+
+        bar.querySelectorAll(&quot;[data-suggest-val]&quot;).forEach(btn =&gt; {
+
+          btn.addEventListener(&quot;click&quot;, () =&gt; {
+
+            const chosen = btn.getAttribute(&quot;data-suggest-val&quot;);
+
+            document.getElementById(&quot;chatInput&quot;).value = &quot;&quot;;
+
+            renderTypeSuggestions(&quot;&quot;);
+
             handleChatSend(chosen);
+
           });
+
         });
+
       }
 
-      document.getElementById("chatInput").addEventListener("input", (e) => {
+
+
+      document.getElementById(&quot;chatInput&quot;).addEventListener(&quot;input&quot;, (e) =&gt; {
+
         renderTypeSuggestions(e.target.value);
+
       });
+
+
 
       async function triggerBirthdayScientistsFromHome() {
-        switchTab("chat");
-        const labelText = state.lang === "kn" ? "ಈ ತಿಂಗಳ ವಿಜ್ಞಾನಿಗಳು" : "This Month's Scientists";
-        pushChat({ role: "user", type: "text", text: labelText, time: formatTime(new Date()) });
+
+        switchTab(&quot;chat&quot;);
+
+        const labelText = state.lang === &quot;kn&quot; ? &quot;ಈ ತಿಂಗಳ ವಿಜ್ಞಾನಿಗಳು&quot; : &quot;This Month&#39;s Scientists&quot;;
+
+        pushChat({ role: &quot;user&quot;, type: &quot;text&quot;, text: labelText, time: formatTime(new Date()) });
+
+
 
         try {
+
           const data = await fetchMasterContent(false);
+
           const replyTime = formatTime(new Date());
+
           const pick = getBirthMonthScientists(data.scientists || [], 2);
+
           if (!pick.rows.length) {
-            pushChat({ role: "bot", type: "text", textKn: I18N.kn.noScientists, textEn: I18N.en.noScientists, time: replyTime });
+
+            pushChat({ role: &quot;bot&quot;, type: &quot;text&quot;, textKn: I18N.kn.noScientists, textEn: I18N.en.noScientists, time: replyTime });
+
           } else {
+
             pushChat({
-              role: "bot",
-              type: "scientist_rows",
+
+              role: &quot;bot&quot;,
+
+              type: &quot;scientist_rows&quot;,
+
               rows: pick.rows,
+
               isBirthdaySpotlight: pick.isBirthdayMatch,
+
               showMoreHint: true,
+
               time: replyTime
+
             });
+
           }
+
         } catch (err) {
-          if (err && err.message === "UNAUTHORIZED") return;
-          pushChat({ role: "bot", type: "text", textKn: I18N.kn.backendError, textEn: I18N.en.backendError, time: formatTime(new Date()) });
+
+          if (err &amp;&amp; err.message === &quot;UNAUTHORIZED&quot;) return;
+
+          pushChat({ role: &quot;bot&quot;, type: &quot;text&quot;, textKn: I18N.kn.backendError, textEn: I18N.en.backendError, time: formatTime(new Date()) });
+
         }
+
       }
+
+
 
       async function handleChatSend(rawText) {
-        const text = String(rawText || "").trim();
+
+        const text = String(rawText || &quot;&quot;).trim();
+
         if (!text || state.isSendingChat) return;
 
-        renderTypeSuggestions("");
+
+
+        renderTypeSuggestions(&quot;&quot;);
+
         state.isSendingChat = true;
-        const sendBtn = document.getElementById("chatSendBtn");
+
+        const sendBtn = document.getElementById(&quot;chatSendBtn&quot;);
+
         sendBtn.disabled = true;
 
-        pushChat({ role: "user", type: "text", text, time: formatTime(new Date()) });
+
+
+        pushChat({ role: &quot;user&quot;, type: &quot;text&quot;, text, time: formatTime(new Date()) });
+
+
 
         try {
-          const data = await fetchMasterContent(false);
-          const replyTime = formatTime(new Date());
-          const cmd = text.toLowerCase().replace(/\s+/g, " ");
 
-          if (cmd === "today" || cmd === "today's special" || cmd === "todays special" || cmd === "today special" || cmd === "ಇಂದಿನ ವಿಶೇಷ") {
-            const specials = (data.today_special || []).filter(s => matchesUserMedium(s.medium));
+          const data = await fetchMasterContent(false);
+
+          const replyTime = formatTime(new Date());
+
+          const cmd = text.toLowerCase().replace(/\s+/g, &quot; &quot;);
+
+
+
+          if (cmd === &quot;today&quot; || cmd === &quot;today&#39;s special&quot; || cmd === &quot;todays special&quot; || cmd === &quot;today special&quot; || cmd === &quot;ಇಂದಿನ ವಿಶೇಷ&quot;) {
+
+            const specials = (data.today_special || []).filter(s =&gt; matchesUserMedium(s.medium));
+
             if (!specials.length) {
-              pushChat({ role: "bot", type: "text", textKn: I18N.kn.noTodaySpecial, textEn: I18N.en.noTodaySpecial, time: replyTime });
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;text&quot;, textKn: I18N.kn.noTodaySpecial, textEn: I18N.en.noTodaySpecial, time: replyTime });
+
             } else {
-              pushChat({ role: "bot", type: "special_rows", rows: specials, time: replyTime });
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;special_rows&quot;, rows: specials, time: replyTime });
+
             }
-          } else if (cmd === "all topics" || cmd === "all" || cmd === "ಎಲ್ಲಾ ವಿಷಯಗಳು") {
-            const visible = (data.topics || []).filter(r => matchesUserMedium(r.medium));
+
+          } else if (cmd === &quot;all topics&quot; || cmd === &quot;all&quot; || cmd === &quot;ಎಲ್ಲಾ ವಿಷಯಗಳು&quot;) {
+
+            const visible = (data.topics || []).filter(r =&gt; matchesUserMedium(r.medium));
+
             if (!visible.length) {
-              pushChat({ role: "bot", type: "text", textKn: I18N.kn.noMatch, textEn: I18N.en.noMatch, time: replyTime });
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;text&quot;, textKn: I18N.kn.noMatch, textEn: I18N.en.noMatch, time: replyTime });
+
             } else {
-              pushChat({ role: "bot", type: "topic_rows", rows: visible, time: replyTime });
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;topic_rows&quot;, rows: visible, time: replyTime });
+
             }
+
           } else {
+
             const matchedTopics = searchTopicRows(data.topics || [], text);
+
             const matchedScientists = searchScientistRows(data.scientists || [], text);
 
-            if (matchedTopics.length > 0 && matchedScientists.length > 0) {
+
+
+            if (matchedTopics.length &gt; 0 &amp;&amp; matchedScientists.length &gt; 0) {
+
               pushChat({
-                role: "bot",
-                type: "mixed_rows",
+
+                role: &quot;bot&quot;,
+
+                type: &quot;mixed_rows&quot;,
+
                 topicRows: matchedTopics,
+
                 sciRows: matchedScientists,
+
                 time: replyTime
+
               });
-            } else if (matchedScientists.length > 0) {
-              pushChat({ role: "bot", type: "scientist_rows", rows: matchedScientists, isBirthdaySpotlight: false, time: replyTime });
-            } else if (matchedTopics.length > 0) {
-              pushChat({ role: "bot", type: "topic_rows", rows: matchedTopics, time: replyTime });
+
+            } else if (matchedScientists.length &gt; 0) {
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;scientist_rows&quot;, rows: matchedScientists, isBirthdaySpotlight: false, time: replyTime });
+
+            } else if (matchedTopics.length &gt; 0) {
+
+              pushChat({ role: &quot;bot&quot;, type: &quot;topic_rows&quot;, rows: matchedTopics, time: replyTime });
+
             } else {
+
               pushChat({
-                role: "bot",
-                type: "text",
-                textKn: `${I18N.kn.noMatch} ("${text}")`,
-                textEn: `${I18N.en.noMatch} ("${text}")`,
+
+                role: &quot;bot&quot;,
+
+                type: &quot;text&quot;,
+
+                textKn: `${I18N.kn.noMatch} (&quot;${text}&quot;)`,
+
+                textEn: `${I18N.en.noMatch} (&quot;${text}&quot;)`,
+
                 time: replyTime
+
               });
+
             }
+
           }
+
         } catch (err) {
-          if (err && err.message === "UNAUTHORIZED") return;
-          pushChat({ role: "bot", type: "text", textKn: I18N.kn.backendError, textEn: I18N.en.backendError, time: formatTime(new Date()) });
+
+          if (err &amp;&amp; err.message === &quot;UNAUTHORIZED&quot;) return;
+
+          pushChat({ role: &quot;bot&quot;, type: &quot;text&quot;, textKn: I18N.kn.backendError, textEn: I18N.en.backendError, time: formatTime(new Date()) });
+
         } finally {
+
           state.isSendingChat = false;
+
           sendBtn.disabled = false;
+
         }
+
       }
 
-      document.getElementById("homeExploreScientistsBtn").addEventListener("click", () => {
+
+
+      document.getElementById(&quot;homeExploreScientistsBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
         triggerBirthdayScientistsFromHome();
+
       });
+
+
 
       /* Clear Chat with Confirmation */
-      const clearChatModal = document.getElementById("clearChatModal");
-      document.getElementById("clearChatBtn").addEventListener("click", () => {
-        clearChatModal.classList.remove("hidden");
+
+      const clearChatModal = document.getElementById(&quot;clearChatModal&quot;);
+
+      document.getElementById(&quot;clearChatBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        clearChatModal.classList.remove(&quot;hidden&quot;);
+
       });
-      document.getElementById("cancelClearChatBtn").addEventListener("click", () => {
-        clearChatModal.classList.add("hidden");
+
+      document.getElementById(&quot;cancelClearChatBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        clearChatModal.classList.add(&quot;hidden&quot;);
+
       });
-      document.getElementById("confirmClearChatBtn").addEventListener("click", () => {
-        clearChatModal.classList.add("hidden");
+
+      document.getElementById(&quot;confirmClearChatBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        clearChatModal.classList.add(&quot;hidden&quot;);
+
         safeRemove(getChatKey());
-        renderTypeSuggestions("");
+
+        renderTypeSuggestions(&quot;&quot;);
+
         saveChatHistory([{
-          role: "bot",
-          type: "text",
+
+          role: &quot;bot&quot;,
+
+          type: &quot;text&quot;,
+
           textKn: I18N.kn.chatClearedMsg,
+
           textEn: I18N.en.chatClearedMsg,
+
           time: formatTime(new Date())
+
         }]);
+
         renderChatHistory();
+
       });
+
+
 
       /* Dynamic Sheet-Driven Feedback / Suggestion (Unlimited Active Rows) */
-      const feedbackModal = document.getElementById("feedbackModal");
-      const feedbackAlert = document.getElementById("feedbackModalAlert");
-      const feedbackCtxEl = document.getElementById("feedbackContextLabel");
+
+      const feedbackModal = document.getElementById(&quot;feedbackModal&quot;);
+
+      const feedbackAlert = document.getElementById(&quot;feedbackModalAlert&quot;);
+
+      const feedbackCtxEl = document.getElementById(&quot;feedbackContextLabel&quot;);
+
+
 
       function splitOptions(rawStr) {
-        const s = String(rawStr || "").trim();
+
+        const s = String(rawStr || &quot;&quot;).trim();
+
         if (!s) return [];
+
         const parts = [];
-        let cur = "";
+
+        let cur = &quot;&quot;;
+
         let parenDepth = 0;
-        for (let i = 0; i < s.length; i++) {
+
+        for (let i = 0; i &lt; s.length; i++) {
+
           const ch = s[i];
-          if (ch === "(") parenDepth++;
-          else if (ch === ")" && parenDepth > 0) parenDepth--;
-          if (ch === "," && parenDepth === 0) {
+
+          if (ch === &quot;(&quot;) parenDepth++;
+
+          else if (ch === &quot;)&quot; &amp;&amp; parenDepth &gt; 0) parenDepth--;
+
+          if (ch === &quot;,&quot; &amp;&amp; parenDepth === 0) {
+
             if (cur.trim()) parts.push(cur.trim());
-            cur = "";
+
+            cur = &quot;&quot;;
+
           } else {
+
             cur += ch;
+
           }
+
         }
+
         if (cur.trim()) parts.push(cur.trim());
+
         return parts;
+
       }
+
+
 
       async function loadFeedbackQuestions() {
+
         if (API_URL) {
+
           try {
-            const res = await fetch(`${API_URL}?action=getFeedbackQuestions&_ts=${Date.now()}`);
+
+            const res = await fetch(`${API_URL}?action=getFeedbackQuestions&amp;_ts=${Date.now()}`);
+
             if (res.ok) {
+
               const data = await res.json();
-              if (data && Array.isArray(data.questions) && data.questions.length > 0) {
+
+              if (data &amp;&amp; Array.isArray(data.questions) &amp;&amp; data.questions.length &gt; 0) {
+
                 return data.questions;
+
               }
+
             }
+
           } catch (e) {}
+
         }
+
         return FALLBACK_FEEDBACK_QUESTIONS;
+
       }
+
+
 
       function renderFeedbackForm(questions) {
-        const box = document.getElementById("feedbackQuestionsContainer");
-        box.innerHTML = questions.map((q, idx) => {
-          const qText = state.lang === "kn" ? (q.question_kn || q.question_en) : (q.question_en || q.question_kn);
-          const qType = String(q.type || "Text").trim().toLowerCase();
+
+        const box = document.getElementById(&quot;feedbackQuestionsContainer&quot;);
+
+        box.innerHTML = questions.map((q, idx) =&gt; {
+
+          const qText = state.lang === &quot;kn&quot; ? (q.question_kn || q.question_en) : (q.question_en || q.question_kn);
+
+          const qType = String(q.type || &quot;Text&quot;).trim().toLowerCase();
+
           const qId = esc(q.id || `Q${idx + 1}`);
-          const rawOpts = state.lang === "kn" ? (q.options_kn || q.options_en) : (q.options_en || q.options_kn);
+
+          const rawOpts = state.lang === &quot;kn&quot; ? (q.options_kn || q.options_en) : (q.options_en || q.options_kn);
+
           const opts = splitOptions(rawOpts);
 
-          if (qType === "rating") {
-            const ratings = opts.length ? opts : ["1", "2", "3", "4", "5"];
+
+
+          if (qType === &quot;rating&quot;) {
+
+            const ratings = opts.length ? opts : [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;];
+
             return `
-              <div class="fb-q-item" data-qid="${qId}" data-qtext="${esc(qText)}" data-qtype="rating">
-                <span class="fb-q-label">${idx + 1}. ${esc(qText)}</span>
-                <div class="fb-rating-row">
-                  ${ratings.map(r => `<button type="button" class="fb-choice-pill" data-fb-val="${esc(r)}">⭐ ${esc(r)}</button>`).join("")}
-                </div>
-              </div>
+
+              &lt;div class=&quot;fb-q-item&quot; data-qid=&quot;${qId}&quot; data-qtext=&quot;${esc(qText)}&quot; data-qtype=&quot;rating&quot;&gt;
+
+                &lt;span class=&quot;fb-q-label&quot;&gt;${idx + 1}. ${esc(qText)}&lt;/span&gt;
+
+                &lt;div class=&quot;fb-rating-row&quot;&gt;
+
+                  ${ratings.map(r =&gt; `&lt;button type=&quot;button&quot; class=&quot;fb-choice-pill&quot; data-fb-val=&quot;${esc(r)}&quot;&gt;⭐ ${esc(r)}&lt;/button&gt;`).join(&quot;&quot;)}
+
+                &lt;/div&gt;
+
+              &lt;/div&gt;
+
             `;
+
           }
 
-          if (qType === "single_choice" || qType === "choice") {
-            const choices = opts.length ? opts : (state.lang === "kn" ? ["ಹೌದು", "ಇಲ್ಲ"] : ["Yes", "No"]);
+
+
+          if (qType === &quot;single_choice&quot; || qType === &quot;choice&quot;) {
+
+            const choices = opts.length ? opts : (state.lang === &quot;kn&quot; ? [&quot;ಹೌದು&quot;, &quot;ಇಲ್ಲ&quot;] : [&quot;Yes&quot;, &quot;No&quot;]);
+
             return `
-              <div class="fb-q-item" data-qid="${qId}" data-qtext="${esc(qText)}" data-qtype="single_choice">
-                <span class="fb-q-label">${idx + 1}. ${esc(qText)}</span>
-                <div class="fb-rating-row">
-                  ${choices.map(op => `<button type="button" class="fb-choice-pill" data-fb-val="${esc(op)}">${esc(op)}</button>`).join("")}
-                </div>
-              </div>
+
+              &lt;div class=&quot;fb-q-item&quot; data-qid=&quot;${qId}&quot; data-qtext=&quot;${esc(qText)}&quot; data-qtype=&quot;single_choice&quot;&gt;
+
+                &lt;span class=&quot;fb-q-label&quot;&gt;${idx + 1}. ${esc(qText)}&lt;/span&gt;
+
+                &lt;div class=&quot;fb-rating-row&quot;&gt;
+
+                  ${choices.map(op =&gt; `&lt;button type=&quot;button&quot; class=&quot;fb-choice-pill&quot; data-fb-val=&quot;${esc(op)}&quot;&gt;${esc(op)}&lt;/button&gt;`).join(&quot;&quot;)}
+
+                &lt;/div&gt;
+
+              &lt;/div&gt;
+
             `;
+
           }
 
-          if (qType === "multi_select" || qType === "multiselect") {
-            const choices = opts.length ? opts : (state.lang === "kn" ? ["PPT", "Simulation", "Worksheet"] : ["PPT", "Simulation", "Worksheet"]);
+
+
+          if (qType === &quot;multi_select&quot; || qType === &quot;multiselect&quot;) {
+
+            const choices = opts.length ? opts : (state.lang === &quot;kn&quot; ? [&quot;PPT&quot;, &quot;Simulation&quot;, &quot;Worksheet&quot;] : [&quot;PPT&quot;, &quot;Simulation&quot;, &quot;Worksheet&quot;]);
+
             return `
-              <div class="fb-q-item" data-qid="${qId}" data-qtext="${esc(qText)}" data-qtype="multi_select">
-                <span class="fb-q-label">${idx + 1}. ${esc(qText)}</span>
-                <div class="fb-rating-row">
-                  ${choices.map(op => `<button type="button" class="fb-choice-pill multi" data-fb-val="${esc(op)}">☑ ${esc(op)}</button>`).join("")}
-                </div>
-              </div>
+
+              &lt;div class=&quot;fb-q-item&quot; data-qid=&quot;${qId}&quot; data-qtext=&quot;${esc(qText)}&quot; data-qtype=&quot;multi_select&quot;&gt;
+
+                &lt;span class=&quot;fb-q-label&quot;&gt;${idx + 1}. ${esc(qText)}&lt;/span&gt;
+
+                &lt;div class=&quot;fb-rating-row&quot;&gt;
+
+                  ${choices.map(op =&gt; `&lt;button type=&quot;button&quot; class=&quot;fb-choice-pill multi&quot; data-fb-val=&quot;${esc(op)}&quot;&gt;☑ ${esc(op)}&lt;/button&gt;`).join(&quot;&quot;)}
+
+                &lt;/div&gt;
+
+              &lt;/div&gt;
+
             `;
+
           }
+
+
 
           return `
-            <div class="fb-q-item" data-qid="${qId}" data-qtext="${esc(qText)}" data-qtype="text">
-              <label class="fb-q-label">${idx + 1}. ${esc(qText)}</label>
-              <input type="text" class="form-control fb-text-input" placeholder="${esc(state.lang === "kn" ? "ನಿಮ್ಮ ಉತ್ತರ ಅಥವಾ ಸಲಹೆ ಬರೆಯಿರಿ..." : "Write your response or suggestion...")}" />
-            </div>
-          `;
-        }).join("");
 
-        box.querySelectorAll(".fb-q-item").forEach(item => {
-          const qtype = item.getAttribute("data-qtype");
-          item.querySelectorAll(".fb-choice-pill").forEach(pill => {
-            pill.addEventListener("click", () => {
-              if (qtype === "multi_select") {
-                pill.classList.toggle("active");
+            &lt;div class=&quot;fb-q-item&quot; data-qid=&quot;${qId}&quot; data-qtext=&quot;${esc(qText)}&quot; data-qtype=&quot;text&quot;&gt;
+
+              &lt;label class=&quot;fb-q-label&quot;&gt;${idx + 1}. ${esc(qText)}&lt;/label&gt;
+
+              &lt;input type=&quot;text&quot; class=&quot;form-control fb-text-input&quot; placeholder=&quot;${esc(state.lang === &quot;kn&quot; ? &quot;ನಿಮ್ಮ ಉತ್ತರ ಅಥವಾ ಸಲಹೆ ಬರೆಯಿರಿ...&quot; : &quot;Write your response or suggestion...&quot;)}&quot; /&gt;
+
+            &lt;/div&gt;
+
+          `;
+
+        }).join(&quot;&quot;);
+
+
+
+        box.querySelectorAll(&quot;.fb-q-item&quot;).forEach(item =&gt; {
+
+          const qtype = item.getAttribute(&quot;data-qtype&quot;);
+
+          item.querySelectorAll(&quot;.fb-choice-pill&quot;).forEach(pill =&gt; {
+
+            pill.addEventListener(&quot;click&quot;, () =&gt; {
+
+              if (qtype === &quot;multi_select&quot;) {
+
+                pill.classList.toggle(&quot;active&quot;);
+
               } else {
-                item.querySelectorAll(".fb-choice-pill").forEach(p => p.classList.remove("active"));
-                pill.classList.add("active");
+
+                item.querySelectorAll(&quot;.fb-choice-pill&quot;).forEach(p =&gt; p.classList.remove(&quot;active&quot;));
+
+                pill.classList.add(&quot;active&quot;);
+
               }
+
             });
+
           });
+
         });
+
       }
+
+
 
       async function openFeedbackModalWithContext(eventTitle) {
-        feedbackAlert.classList.add("hidden");
-        state.feedbackEventContext = String(eventTitle || "").trim();
+
+        feedbackAlert.classList.add(&quot;hidden&quot;);
+
+        state.feedbackEventContext = String(eventTitle || &quot;&quot;).trim();
+
         if (state.feedbackEventContext) {
-          feedbackCtxEl.textContent = `${t("feedbackEventPrefix")} ${state.feedbackEventContext}`;
-          feedbackCtxEl.classList.remove("hidden");
+
+          feedbackCtxEl.textContent = `${t(&quot;feedbackEventPrefix&quot;)} ${state.feedbackEventContext}`;
+
+          feedbackCtxEl.classList.remove(&quot;hidden&quot;);
+
         } else {
-          feedbackCtxEl.textContent = "";
-          feedbackCtxEl.classList.add("hidden");
+
+          feedbackCtxEl.textContent = &quot;&quot;;
+
+          feedbackCtxEl.classList.add(&quot;hidden&quot;);
+
         }
+
         const qs = await loadFeedbackQuestions();
+
         state.feedbackQuestions = qs;
+
         renderFeedbackForm(qs);
-        feedbackModal.classList.remove("hidden");
+
+        feedbackModal.classList.remove(&quot;hidden&quot;);
+
       }
 
-      document.getElementById("openFeedbackBtn").addEventListener("click", () => {
-        openFeedbackModalWithContext("");
+
+
+      document.getElementById(&quot;openFeedbackBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        openFeedbackModalWithContext(&quot;&quot;);
+
       });
 
-      document.getElementById("closeFeedbackBtn").addEventListener("click", () => {
-        feedbackModal.classList.add("hidden");
+
+
+      document.getElementById(&quot;closeFeedbackBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        feedbackModal.classList.add(&quot;hidden&quot;);
+
       });
 
-      document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+
+
+      document.getElementById(&quot;feedbackForm&quot;).addEventListener(&quot;submit&quot;, async (e) =&gt; {
+
         e.preventDefault();
-        feedbackAlert.classList.add("hidden");
+
+        feedbackAlert.classList.add(&quot;hidden&quot;);
+
+
 
         const collected = [];
+
         if (state.feedbackEventContext) {
+
           collected.push({
-            question_id: "EVENT",
-            question: "Special Event / ಸಂದರ್ಭ",
+
+            question_id: &quot;EVENT&quot;,
+
+            question: &quot;Special Event / ಸಂದರ್ಭ&quot;,
+
             answer: state.feedbackEventContext
+
           });
+
         }
 
-        document.querySelectorAll("#feedbackQuestionsContainer .fb-q-item").forEach(item => {
-          const qid = item.getAttribute("data-qid");
-          const qtext = item.getAttribute("data-qtext");
-          const qtype = item.getAttribute("data-qtype");
-          let ans = "";
 
-          if (qtype === "text") {
-            const inp = item.querySelector(".fb-text-input");
-            ans = inp ? inp.value.trim() : "";
-          } else if (qtype === "multi_select") {
-            const vals = Array.from(item.querySelectorAll(".fb-choice-pill.active"))
-              .map(p => p.getAttribute("data-fb-val"))
+
+        document.querySelectorAll(&quot;#feedbackQuestionsContainer .fb-q-item&quot;).forEach(item =&gt; {
+
+          const qid = item.getAttribute(&quot;data-qid&quot;);
+
+          const qtext = item.getAttribute(&quot;data-qtext&quot;);
+
+          const qtype = item.getAttribute(&quot;data-qtype&quot;);
+
+          let ans = &quot;&quot;;
+
+
+
+          if (qtype === &quot;text&quot;) {
+
+            const inp = item.querySelector(&quot;.fb-text-input&quot;);
+
+            ans = inp ? inp.value.trim() : &quot;&quot;;
+
+          } else if (qtype === &quot;multi_select&quot;) {
+
+            const vals = Array.from(item.querySelectorAll(&quot;.fb-choice-pill.active&quot;))
+
+              .map(p =&gt; p.getAttribute(&quot;data-fb-val&quot;))
+
               .filter(Boolean);
-            ans = vals.join(", ");
+
+            ans = vals.join(&quot;, &quot;);
+
           } else {
-            const activePill = item.querySelector(".fb-choice-pill.active");
-            ans = activePill ? activePill.getAttribute("data-fb-val") : "";
+
+            const activePill = item.querySelector(&quot;.fb-choice-pill.active&quot;);
+
+            ans = activePill ? activePill.getAttribute(&quot;data-fb-val&quot;) : &quot;&quot;;
+
           }
+
+
 
           if (ans) {
+
             collected.push({ question_id: qid, question: qtext, answer: ans });
+
           }
+
         });
 
-        const hasQuestionAnswer = collected.some(c => c.question_id !== "EVENT");
+
+
+        const hasQuestionAnswer = collected.some(c =&gt; c.question_id !== &quot;EVENT&quot;);
+
         if (!hasQuestionAnswer) {
-          feedbackAlert.textContent = t("feedbackNeedOne");
-          feedbackAlert.classList.remove("hidden");
+
+          feedbackAlert.textContent = t(&quot;feedbackNeedOne&quot;);
+
+          feedbackAlert.classList.remove(&quot;hidden&quot;);
+
           return;
+
         }
 
-        const submitBtn = document.getElementById("submitFeedbackBtn");
+
+
+        const submitBtn = document.getElementById(&quot;submitFeedbackBtn&quot;);
+
         submitBtn.disabled = true;
 
+
+
         try {
-          if (API_URL && state.session) {
+
+          if (API_URL &amp;&amp; state.session) {
+
             const params = new URLSearchParams({
-              action: "submitFeedback",
-              email: state.session.email || "",
-              name: state.session.name || "",
-              school: getSchoolName(state.session) || "",
-              event_title: state.feedbackEventContext || "",
+
+              action: &quot;submitFeedback&quot;,
+
+              email: state.session.email || &quot;&quot;,
+
+              name: state.session.name || &quot;&quot;,
+
+              school: getSchoolName(state.session) || &quot;&quot;,
+
+              event_title: state.feedbackEventContext || &quot;&quot;,
+
               answers: JSON.stringify(collected)
+
             });
+
             await fetch(`${API_URL}?${params.toString()}`);
+
           }
-          feedbackModal.classList.add("hidden");
-          state.feedbackEventContext = "";
+
+          feedbackModal.classList.add(&quot;hidden&quot;);
+
+          state.feedbackEventContext = &quot;&quot;;
+
           pushChat({
-            role: "bot",
-            type: "text",
+
+            role: &quot;bot&quot;,
+
+            type: &quot;text&quot;,
+
             textKn: I18N.kn.feedbackSavedBot,
+
             textEn: I18N.en.feedbackSavedBot,
+
             time: formatTime(new Date())
+
           });
+
         } finally {
+
           submitBtn.disabled = false;
+
         }
+
       });
+
+
 
       function switchTab(tab) {
-        document.getElementById("tabChat").classList.toggle("hidden", tab !== "chat");
-        document.getElementById("tabHome").classList.toggle("hidden", tab !== "home");
-        document.getElementById("tabProfile").classList.toggle("hidden", tab !== "profile");
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
+
+        document.getElementById(&quot;tabChat&quot;).classList.toggle(&quot;hidden&quot;, tab !== &quot;chat&quot;);
+
+        document.getElementById(&quot;tabHome&quot;).classList.toggle(&quot;hidden&quot;, tab !== &quot;home&quot;);
+
+        document.getElementById(&quot;tabProfile&quot;).classList.toggle(&quot;hidden&quot;, tab !== &quot;profile&quot;);
+
+        document.querySelectorAll(&quot;.nav-item&quot;).forEach(b =&gt; b.classList.toggle(&quot;active&quot;, b.getAttribute(&quot;data-tab&quot;) === tab));
+
       }
+
+
 
       function enterDashboard(sessionData) {
+
         state.session = sessionData;
+
         safeSet(STORAGE_KEYS.SESSION, JSON.stringify(sessionData));
 
-        document.getElementById("installBanner").classList.add("hidden");
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("appView").classList.remove("hidden");
 
-        document.getElementById("profNameInput").value = sessionData.name || "";
-        document.getElementById("profSchoolInput").value = getSchoolName(sessionData);
-        document.getElementById("profMediumDisplay").value = formatMediumLabel(sessionData.medium);
-        document.getElementById("profEmailInput").value = sessionData.email || "";
-        document.getElementById("profDeviceInput").value = getDeviceId();
+
+        document.getElementById(&quot;installBanner&quot;).classList.add(&quot;hidden&quot;);
+
+        document.getElementById(&quot;loginView&quot;).classList.add(&quot;hidden&quot;);
+
+        document.getElementById(&quot;appView&quot;).classList.remove(&quot;hidden&quot;);
+
+
+
+        document.getElementById(&quot;profNameInput&quot;).value = sessionData.name || &quot;&quot;;
+
+        document.getElementById(&quot;profSchoolInput&quot;).value = getSchoolName(sessionData);
+
+        document.getElementById(&quot;profMediumDisplay&quot;).value = formatMediumLabel(sessionData.medium);
+
+        document.getElementById(&quot;profEmailInput&quot;).value = sessionData.email || &quot;&quot;;
+
+        document.getElementById(&quot;profDeviceInput&quot;).value = getDeviceId();
+
+
 
         renderTeacherPhoto();
+
         updateHomeView();
+
         renderChatHistory();
-        switchTab("home");
-        fetchMasterContent(true).catch(() => {});
+
+        switchTab(&quot;home&quot;);
+
+        fetchMasterContent(true).catch(() =&gt; {});
+
         verifyLiveDeviceOrLogout();
+
       }
 
-      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+
+      document.getElementById(&quot;loginForm&quot;).addEventListener(&quot;submit&quot;, async (e) =&gt; {
+
         e.preventDefault();
+
         if (state.isLoggingIn) return;
 
-        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-        const fb = document.getElementById("loginFeedback");
-        const btn = document.getElementById("loginSubmitBtn");
-        fb.classList.add("hidden");
+
+
+        const email = document.getElementById(&quot;loginEmail&quot;).value.trim().toLowerCase();
+
+        const fb = document.getElementById(&quot;loginFeedback&quot;);
+
+        const btn = document.getElementById(&quot;loginSubmitBtn&quot;);
+
+        fb.classList.add(&quot;hidden&quot;);
+
+
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          fb.textContent = t("errEmail");
-          fb.classList.remove("hidden");
+
+          fb.textContent = t(&quot;errEmail&quot;);
+
+          fb.classList.remove(&quot;hidden&quot;);
+
           return;
+
         }
+
         if (!API_URL) {
-          fb.textContent = t("errBackendMissing");
-          fb.classList.remove("hidden");
+
+          fb.textContent = t(&quot;errBackendMissing&quot;);
+
+          fb.classList.remove(&quot;hidden&quot;);
+
           return;
+
         }
+
+
 
         state.isLoggingIn = true;
+
         btn.disabled = true;
-        btn.textContent = t("loggingIn");
+
+        btn.textContent = t(&quot;loggingIn&quot;);
+
+
 
         try {
+
           const devId = getDeviceId();
-          const devInfo = (navigator.platform || "Web").slice(0, 18);
-          const url = `${API_URL}?action=verifyUser&email=${encodeURIComponent(email)}&device_id=${encodeURIComponent(devId)}&device_info=${encodeURIComponent(devInfo)}`;
+
+          const devInfo = (navigator.platform || &quot;Web&quot;).slice(0, 18);
+
+          const url = `${API_URL}?action=verifyUser&amp;email=${encodeURIComponent(email)}&amp;device_id=${encodeURIComponent(devId)}&amp;device_info=${encodeURIComponent(devInfo)}`;
+
           const res = await fetch(url);
-          if (!res.ok) throw new Error("HTTP_ERR");
+
+          if (!res.ok) throw new Error(&quot;HTTP_ERR&quot;);
+
           const data = await res.json();
 
+
+
           if (!data || data.allowed !== true) {
-            throw new Error((data && data.message) || t("errAuth"));
+
+            throw new Error((data &amp;&amp; data.message) || t(&quot;errAuth&quot;));
+
           }
 
+
+
           const teacher = data.teacher || {};
+
           enterDashboard({
+
             email,
-            name: teacher.name || email.split("@")[0],
-            school_kn: teacher.school_kn || "",
-            school_en: teacher.school_en || "",
-            medium: teacher.medium || "Both",
+
+            name: teacher.name || email.split(&quot;@&quot;)[0],
+
+            school_kn: teacher.school_kn || &quot;&quot;,
+
+            school_en: teacher.school_en || &quot;&quot;,
+
+            medium: teacher.medium || &quot;Both&quot;,
+
             device_id: devId
+
           });
+
         } catch (err) {
-          fb.textContent = (err && err.message && !err.message.includes("Failed to fetch")) ? err.message : t("errAuth");
-          fb.classList.remove("hidden");
+
+          fb.textContent = (err &amp;&amp; err.message &amp;&amp; !err.message.includes(&quot;Failed to fetch&quot;)) ? err.message : t(&quot;errAuth&quot;);
+
+          fb.classList.remove(&quot;hidden&quot;);
+
         } finally {
+
           state.isLoggingIn = false;
+
           btn.disabled = false;
-          btn.textContent = t("btnUnlock");
+
+          btn.textContent = t(&quot;btnUnlock&quot;);
+
         }
+
       });
 
-      const editBtn = document.getElementById("editProfileBtn");
-      const saveBtn = document.getElementById("saveProfileBtn");
-      const cancelBtn = document.getElementById("cancelProfileBtn");
-      const nameInp = document.getElementById("profNameInput");
-      const schoolInp = document.getElementById("profSchoolInput");
-      const profFb = document.getElementById("profileFeedback");
+
+
+      const editBtn = document.getElementById(&quot;editProfileBtn&quot;);
+
+      const saveBtn = document.getElementById(&quot;saveProfileBtn&quot;);
+
+      const cancelBtn = document.getElementById(&quot;cancelProfileBtn&quot;);
+
+      const nameInp = document.getElementById(&quot;profNameInput&quot;);
+
+      const schoolInp = document.getElementById(&quot;profSchoolInput&quot;);
+
+      const profFb = document.getElementById(&quot;profileFeedback&quot;);
+
+
 
       function setEditMode(on) {
+
         nameInp.disabled = !on;
+
         schoolInp.disabled = !on;
-        editBtn.classList.toggle("hidden", on);
-        saveBtn.classList.toggle("hidden", !on);
-        cancelBtn.classList.toggle("hidden", !on);
+
+        editBtn.classList.toggle(&quot;hidden&quot;, on);
+
+        saveBtn.classList.toggle(&quot;hidden&quot;, !on);
+
+        cancelBtn.classList.toggle(&quot;hidden&quot;, !on);
+
       }
 
-      editBtn.addEventListener("click", () => { profFb.classList.add("hidden"); setEditMode(true); });
-      cancelBtn.addEventListener("click", () => {
+
+
+      editBtn.addEventListener(&quot;click&quot;, () =&gt; { profFb.classList.add(&quot;hidden&quot;); setEditMode(true); });
+
+      cancelBtn.addEventListener(&quot;click&quot;, () =&gt; {
+
         if (state.session) {
-          nameInp.value = state.session.name || "";
+
+          nameInp.value = state.session.name || &quot;&quot;;
+
           schoolInp.value = getSchoolName(state.session);
+
         }
-        profFb.classList.add("hidden");
+
+        profFb.classList.add(&quot;hidden&quot;);
+
         setEditMode(false);
+
       });
 
-      saveBtn.addEventListener("click", async () => {
+
+
+      saveBtn.addEventListener(&quot;click&quot;, async () =&gt; {
+
         const newName = nameInp.value.trim();
+
         const newSchool = schoolInp.value.trim();
+
         if (!newName || !newSchool) {
-          profFb.className = "alert-box alert-error";
-          profFb.textContent = t("profileErr");
-          profFb.classList.remove("hidden");
+
+          profFb.className = &quot;alert-box alert-error&quot;;
+
+          profFb.textContent = t(&quot;profileErr&quot;);
+
+          profFb.classList.remove(&quot;hidden&quot;);
+
           return;
+
         }
+
         state.session = {
+
           ...state.session,
+
           name: newName,
-          school_kn: state.lang === "kn" ? newSchool : (state.session.school_kn || newSchool),
-          school_en: state.lang === "en" ? newSchool : (state.session.school_en || newSchool)
+
+          school_kn: state.lang === &quot;kn&quot; ? newSchool : (state.session.school_kn || newSchool),
+
+          school_en: state.lang === &quot;en&quot; ? newSchool : (state.session.school_en || newSchool)
+
         };
+
         safeSet(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
 
+
+
         if (API_URL) {
-          fetch(`${API_URL}?action=updateProfile&email=${encodeURIComponent(state.session.email)}&name=${encodeURIComponent(newName)}&school=${encodeURIComponent(newSchool)}`).catch(() => {});
+
+          fetch(`${API_URL}?action=updateProfile&amp;email=${encodeURIComponent(state.session.email)}&amp;name=${encodeURIComponent(newName)}&amp;school=${encodeURIComponent(newSchool)}`).catch(() =&gt; {});
+
         }
+
         renderTeacherPhoto();
+
         updateHomeView();
+
         setEditMode(false);
-        profFb.className = "alert-box alert-success";
-        profFb.textContent = t("profileSaved");
-        profFb.classList.remove("hidden");
+
+        profFb.className = &quot;alert-box alert-success&quot;;
+
+        profFb.textContent = t(&quot;profileSaved&quot;);
+
+        profFb.classList.remove(&quot;hidden&quot;);
+
       });
 
-      const logoutModal = document.getElementById("logoutModal");
-      document.getElementById("logoutTriggerBtn").addEventListener("click", () => logoutModal.classList.remove("hidden"));
-      document.getElementById("cancelLogoutBtn").addEventListener("click", () => logoutModal.classList.add("hidden"));
-      document.getElementById("confirmLogoutBtn").addEventListener("click", () => {
-        logoutModal.classList.add("hidden");
-        forceLogout("");
+
+
+      const logoutModal = document.getElementById(&quot;logoutModal&quot;);
+
+      document.getElementById(&quot;logoutTriggerBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; logoutModal.classList.remove(&quot;hidden&quot;));
+
+      document.getElementById(&quot;cancelLogoutBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; logoutModal.classList.add(&quot;hidden&quot;));
+
+      document.getElementById(&quot;confirmLogoutBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+
+        logoutModal.classList.add(&quot;hidden&quot;);
+
+        forceLogout(&quot;&quot;);
+
       });
 
-      document.querySelectorAll("[data-theme-choice]").forEach(b => b.addEventListener("click", () => applyTheme(b.getAttribute("data-theme-choice"))));
-      document.querySelectorAll("[data-lang-choice]").forEach(b => b.addEventListener("click", () => applyLanguage(b.getAttribute("data-lang-choice"))));
-      document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
 
-      document.getElementById("chatForm").addEventListener("submit", (e) => {
+
+      document.querySelectorAll(&quot;[data-theme-choice]&quot;).forEach(b =&gt; b.addEventListener(&quot;click&quot;, () =&gt; applyTheme(b.getAttribute(&quot;data-theme-choice&quot;))));
+
+      document.querySelectorAll(&quot;[data-lang-choice]&quot;).forEach(b =&gt; b.addEventListener(&quot;click&quot;, () =&gt; applyLanguage(b.getAttribute(&quot;data-lang-choice&quot;))));
+
+      document.querySelectorAll(&quot;.nav-item&quot;).forEach(b =&gt; b.addEventListener(&quot;click&quot;, () =&gt; switchTab(b.getAttribute(&quot;data-tab&quot;))));
+
+
+
+      document.getElementById(&quot;chatForm&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+
         e.preventDefault();
-        const inp = document.getElementById("chatInput");
+
+        const inp = document.getElementById(&quot;chatInput&quot;);
+
         const v = inp.value;
-        inp.value = "";
+
+        inp.value = &quot;&quot;;
+
         handleChatSend(v);
+
       });
 
-      document.querySelectorAll("[data-quick-cmd]").forEach(c => c.addEventListener("click", () => handleChatSend(c.getAttribute("data-quick-cmd"))));
 
-      if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+      document.querySelectorAll(&quot;[data-quick-cmd]&quot;).forEach(c =&gt; c.addEventListener(&quot;click&quot;, () =&gt; handleChatSend(c.getAttribute(&quot;data-quick-cmd&quot;))));
+
+
+
+      if (&quot;serviceWorker&quot; in navigator) navigator.serviceWorker.register(&quot;./sw.js&quot;).catch(() =&gt; {});
+
+
 
       applyTheme(state.theme);
+
       applyLanguage(state.lang);
-      if (state.session && state.session.email) enterDashboard(state.session);
+
+      if (state.session &amp;&amp; state.session.email) enterDashboard(state.session);
+
       else updateInstallBannerUI();
+
     })();
-  </script>
-</body>
-</html>
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
